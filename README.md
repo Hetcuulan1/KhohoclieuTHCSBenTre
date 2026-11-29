@@ -17,7 +17,8 @@
 
 ## ✨ Giới thiệu
 
-**Kho Học Liệu THCS Bến Tre** là giải pháp đồng bộ giữa nền tảng Web và ứng dụng Desktop trên Windows, giúp học sinh và giáo viên dễ dàng tìm kiếm, tải về tài liệu ôn tập cũng như đặt in tài liệu trực tiếp mà không cần thao tác rườm rà.
+**Kho Học Liệu THCS Bến Tre** là giải pháp thứ 2 đồng bộ giữa nền tảng Web và ứng dụng Desktop trên Windows, giúp học sinh dễ dàng tìm kiếm, tải về tài liệu ôn tập cũng như đặt in tài liệu trực tiếp mà không cần thao tác rườm rà.
+Thay vì phải dùng hệ thống LMS, hệ thống này sẽ được cập nhật gần như ngay lập tức những tài liệu được gửi trên LMS về hệ thống.
 
 ## 🚀 Tính năng nổi bật
 
