@@ -4,7 +4,7 @@
 
   <p>
     <a href="https://github.com/Hetcuulan1/KhohoclieuTHCSBenTre/releases">
-      <img src="https://img.shields.io/github/v/release/Hetcuulan1/KhohoclieuTHCSBenTre?style=flat-square&color=0078D4&label=Phiên%20bản" alt="Release">
+      <img src="https://img.shields.io/github/v/release/Hetcuulan1/KhohoclieuTHCSBenTre?style=flat-square&color=0078D4&label=Release" alt="Release">
     </a>
     <img src="https://img.shields.io/badge/Platform-Windows%2010%2F11%20%7C%20Web-blue?style=flat-square" alt="Platform">
     <img src="https://img.shields.io/badge/.NET-8.0%20WinUI%203-512BD4?style=flat-square" alt="WinUI 3">
