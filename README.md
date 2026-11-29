@@ -28,8 +28,6 @@
 
 ## 📸 Giao diện ứng dụng
 
-> *(Chụp màn hình app Windows và trang Web của bạn rồi kéo thả ảnh vào đây)*
-
 | Giao diện Windows App | Giao diện Web Tra Cứu |
 | :---: | :---: |
 | ![Windows App](link-anh-app-windows.png) | ![Web App](link-anh-web.png) |
