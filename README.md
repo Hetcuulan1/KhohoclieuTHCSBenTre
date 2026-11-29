@@ -26,10 +26,11 @@ Thay vì phải dùng hệ thống LMS, hệ thống này sẽ được cập nh
 * **Ứng dụng Windows Native (`AppWindows`):** Giao diện hiện đại chuẩn Windows 11 (Mica), tối ưu hiệu năng khi duyệt và tải hàng loạt tài liệu.
 * **Dịch vụ Thuê In tích hợp:** Gửi lệnh in tài liệu trực tiếp từ hệ thống, tự động tính toán số trang và theo dõi trạng thái đơn in.
 * **Đồng bộ thời gian thực:** Dữ liệu giữa phiên bản Web (`Web/CodeWeb`) và ứng dụng Windows luôn được cập nhật liền mạch qua cơ sở dữ liệu dùng chung.
+* **Đồng bộ tài khoản và dữ liệu:** Chỉ cần tạo tài khoản ở nền tảng App Windows hoặc Web, là có thể dùng cho cả nền tảng còn lại.
 
 ## 📸 Giao diện ứng dụng
 
-| Giao diện Windows App | Giao diện Web Tra Cứu |
+| Giao diện Windows App | Giao diện Web |
 | :---: | :---: |
 | ![Windows App](link-anh-app-windows.png) | ![Web App](link-anh-web.png) |
 
