@@ -1,0 +1,478 @@
+<!-- Lucian UX/UI Prompt #270 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#270 -->
+<!-- Lucian UX/UI Prompt #354 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#354 -->
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#101114">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Kho Học Liệu &amp; Thuê In</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/pages.css">
+  <link rel="stylesheet" href="/floating-nav.css">
+  <link rel="stylesheet" href="/unslop.css">
+</head>
+<body class="home-page">
+  <div class="shell">
+    <main>
+      <header class="intro">
+        <div class="eyebrow">Không gian học tập</div>
+        <h1>Học liệu, gọn trong một nơi.</h1>
+        <p>Chọn nơi bạn muốn bắt đầu.</p>
+
+        <!-- Lucian UX/UI Prompt #354 · Pill Navigation Bar -->
+        <div class="ux u354" id="home-u354">
+          <nav class="u354-nav" aria-label="Menu truy cập nhanh">
+            <span class="u354-pill" aria-hidden="true"></span>
+            <a class="u354-tab is-active" href="/kho-hoc-lieu">Học liệu</a>
+            <a class="u354-tab" href="/thue-in">Thuê in</a>
+            <a class="u354-tab" href="/tai-xuong">Tải xuống</a>
+            <a class="u354-tab" href="/cai-dat">Hệ thống</a>
+          </nav>
+        </div>
+      </header>
+
+      <section class="destinations" aria-label="Lối tắt">
+        <a class="destination ux u270" href="/kho-hoc-lieu" style="--glow:#8ab4f8">
+          <div class="u270-l u270-main-icon" data-z="0.65" style="--t:4.8s">
+            <div>
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M3.5 6.5A1.5 1.5 0 0 1 5 5h5l2 2h7A1.5 1.5 0 0 1 20.5 8.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+          <div class="u270-l u270-main-copy" data-z="0.35">
+            <div>
+              <h2>Kho học liệu</h2>
+              <p>Tìm và tải tài liệu theo từng thư mục.</p>
+            </div>
+          </div>
+          <span class="arrow u270-l u270-main-arrow" data-z="0.85" aria-hidden="true">→</span>
+        </a>
+
+        <a class="destination ux u270" href="/thue-in" style="--glow:#7bdcb5">
+          <div class="u270-l u270-main-icon" data-z="0.65" style="--t:4.5s;--dl:-.6s">
+            <div>
+              <span class="icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M7 8V4.5h10V8M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/>
+                  <path d="M7 14h10v6H7zM17.5 11.5h.01"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+          <div class="u270-l u270-main-copy" data-z="0.35">
+            <div>
+              <h2>Thuê in</h2>
+              <p>Gom tài liệu và chuẩn bị yêu cầu in.</p>
+            </div>
+          </div>
+          <span class="arrow u270-l u270-main-arrow" data-z="0.85" aria-hidden="true">→</span>
+        </a>
+      </section>
+
+      <!-- Tài liệu mới cập nhật / Đề cương nổi bật -->
+      <section class="highlights-section" id="highlights-section" aria-label="Tài liệu mới cập nhật">
+        <div class="bm-head">
+          <div class="bm-title-wrap">
+            <span class="bm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2.5H6.5A1.5 1.5 0 0 0 5 4v16a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20V7.5z"/><path d="M14 2.5v5h5"/><path d="M12 12v4l2.5 1.5"/></svg></span>
+            <h2>Tài liệu mới cập nhật</h2>
+          </div>
+          <a href="/kho-hoc-lieu" class="link-btn bm-browse-link">Xem tất cả →</a>
+        </div>
+        <div class="hl-grid" id="hl-grid">
+          <div class="hl-skeleton" aria-hidden="true"></div>
+          <div class="hl-skeleton" aria-hidden="true"></div>
+          <div class="hl-skeleton" aria-hidden="true"></div>
+          <div class="hl-skeleton" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- Danh sách tài liệu yêu thích (Bookmark) -->
+      <section class="bookmarks-section" aria-label="Tài liệu đã lưu">
+        <div class="bm-head">
+          <div class="bm-title-wrap">
+            <span class="bm-icon" aria-hidden="true">⭐</span>
+            <h2>Tài liệu đã lưu</h2>
+          </div>
+          <a href="/kho-hoc-lieu" class="link-btn bm-browse-link">Khám phá Kho học liệu →</a>
+        </div>
+        <div class="bm-list" id="bm-list">
+          <div class="bm-empty">
+            <div class="bm-empty-icon">⭐</div>
+            <p class="muted">Chưa có tài liệu nào được lưu. Bấm biểu tượng ngôi sao <b>⭐</b> tại bất kỳ tài liệu nào trong <a href="/kho-hoc-lieu" style="color:#8ab4f8">Kho học liệu</a> để ghim vào đây.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Khung chân trang điều khoản & thỏa thuận -->
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <span>© 2026 Kho Học Liệu &amp; Thuê In · THCS Bến Tre</span>
+          <a href="/terms" class="footer-link">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+            <span>Điều khoản dịch vụ &amp; Thỏa thuận (ToS / EULA)</span>
+          </a>
+        </div>
+      </footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+  <script src="/floating-nav.js"></script>
+  <script>
+    // Tải danh sách tài liệu mới cập nhật / đề cương nổi bật trên Trang chủ
+    async function loadHomeHighlights() {
+      const grid = $("#hl-grid");
+      const sec = $("#highlights-section");
+      if (!grid || !sec) return;
+      try {
+        const res = await fetch("/api/highlights?limit=4", {
+          headers: { "ngrok-skip-browser-warning": "true" }
+        });
+        if (!res.ok) throw new Error("fetch highlights failed");
+        const data = await res.json();
+        const items = Array.isArray(data.entries) ? data.entries : [];
+        if (!items.length) {
+          grid.innerHTML = '<p class="muted" style="grid-column:1/-1;margin:0">Chưa có tài liệu mới nào. Khám phá thêm trong <a href="/kho-hoc-lieu" style="color:#8ab4f8">Kho học liệu</a>.</p>';
+          return;
+        }
+        grid.replaceChildren();
+        items.forEach((item) => {
+          const card = h("article", "hl-card");
+          const top = h("div", "hl-card-top");
+          top.append(
+            h("span", "hl-sub", item.subject || "Học liệu"),
+            h("div", "hl-name", item.name)
+          );
+          const actions = h("div", "hl-actions");
+
+          const dlBtn = h("button", "btn sm", "Tải về");
+          dlBtn.type = "button";
+          dlBtn.addEventListener("click", async () => {
+            if (!isUserLoggedIn()) { showAuthRequiredDialog(); return; }
+            dlBtn.disabled = true;
+            try {
+              const r = await fetch(`/api/download?path=${encodeURIComponent(item.path)}`, {
+                headers: { ...authHeader(), "ngrok-skip-browser-warning": "true" }
+              });
+              if (!r.ok) throw new Error(await getApiError(r));
+              const blob = await r.blob();
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement("a");
+              a.href = url;
+              a.download = item.name;
+              a.click();
+              setTimeout(() => URL.revokeObjectURL(url), 1000);
+              postJSON("/api/log-download", { name: item.name, path: item.path }).catch(() => {});
+            } catch (err) {
+              alert(err.message || "Không thể tải tệp.");
+            } finally {
+              dlBtn.disabled = false;
+            }
+          });
+
+          const prBtn = h("button", "btn sm cyan", "+ Thêm vào thuê in");
+          prBtn.type = "button";
+          prBtn.addEventListener("click", () => {
+            if (!isUserLoggedIn()) { showAuthRequiredDialog(); return; }
+            try {
+              const saved = JSON.parse(localStorage.getItem("printRequestFiles") || "[]");
+              const files = Array.isArray(saved) ? saved : [];
+              if (!files.some((f) => f.path === item.path)) {
+                files.push({ name: item.name, path: item.path, qty: 1, sides: "2", finish: "Bấm ghim", type: item.name.toUpperCase().includes("CS") ? "CS" : "NB" });
+                localStorage.setItem("printRequestFiles", JSON.stringify(files));
+              }
+            } catch {}
+            location.href = "/thue-in";
+          });
+
+          actions.append(dlBtn, prBtn);
+          card.append(top, actions);
+          grid.append(card);
+        });
+      } catch {
+        grid.innerHTML = '<p class="muted" style="grid-column:1/-1;margin:0">Không tải được danh sách nổi bật lúc này. Vui lòng mở <a href="/kho-hoc-lieu" style="color:#8ab4f8">Kho học liệu</a>.</p>';
+      }
+    }
+    loadHomeHighlights();
+
+    // Render danh sách tài liệu đã lưu (Bookmark)
+    function renderHomeBookmarks() {
+      const box = $("#bm-list");
+      if (!box) return;
+      box.replaceChildren();
+      let list = [];
+      try { list = JSON.parse(localStorage.getItem("userBookmarks") || "[]"); } catch { list = []; }
+      if (!Array.isArray(list) || !list.length) {
+        const empty = h("div", "bm-empty");
+        empty.innerHTML = '<div class="bm-empty-icon">⭐</div><p class="muted">Chưa có tài liệu nào được lưu. Bấm biểu tượng ngôi sao <b>⭐</b> tại bất kỳ tài liệu nào trong <a href="/kho-hoc-lieu" style="color:#8ab4f8">Kho học liệu</a> để ghim vào đây.</p>';
+        box.append(empty);
+        return;
+      }
+      list.forEach((item, idx) => {
+        const card = h("article", "bm-card");
+        const left = h("div", "bm-card-info");
+        const name = h("div", "bm-card-name", item.name);
+        const path = h("div", "bm-card-path muted", item.path || "");
+        left.append(name, path);
+
+        const actions = h("div", "bm-card-actions");
+        
+        // Tải về
+        const dlBtn = h("button", "btn sm", "Tải về");
+        dlBtn.type = "button";
+        dlBtn.addEventListener("click", () => {
+          if (!isUserLoggedIn()) {
+            showAuthRequiredDialog();
+            return;
+          }
+          window.location.href = `/api/download?path=${encodeURIComponent(item.path)}`;
+        });
+
+        // Thuê in
+        const printBtn = h("button", "btn sm cyan", "Thuê in");
+        printBtn.type = "button";
+        printBtn.addEventListener("click", () => {
+          if (!isUserLoggedIn()) {
+            showAuthRequiredDialog();
+            return;
+          }
+          try {
+            const saved = JSON.parse(localStorage.getItem("printRequestFiles") || "[]");
+            const files = Array.isArray(saved) ? saved : [];
+            if (!files.some(f => f.path === item.path)) {
+              files.push({ name: item.name, path: item.path, qty: 1, sides: "2", finish: "Bấm ghim", type: "NB" });
+              localStorage.setItem("printRequestFiles", JSON.stringify(files));
+            }
+            window.location.href = "/thue-in";
+          } catch {
+            window.location.href = "/thue-in";
+          }
+        });
+
+        // Bỏ lưu
+        const unbmBtn = h("button", "btn sm danger", "Bỏ lưu");
+        unbmBtn.type = "button";
+        unbmBtn.addEventListener("click", () => {
+          list.splice(idx, 1);
+          localStorage.setItem("userBookmarks", JSON.stringify(list));
+          renderHomeBookmarks();
+        });
+
+        actions.append(dlBtn, printBtn, unbmBtn);
+        card.append(left, actions);
+        box.append(card);
+      });
+    }
+    renderHomeBookmarks();
+  </script>
+  <script>
+    // Easter egg: Left Ctrl + Right Alt -> hộp thoại mật khẩu admin
+    const down = new Set();
+    let asking = false;
+    addEventListener("keydown", async (e) => {
+      down.add(e.code);
+      if (asking || !(down.has("ControlLeft") && down.has("AltRight"))) return;
+      e.preventDefault();
+      asking = true;
+      down.clear();
+      const ok = await askCode({
+        title: "Khu vực quản trị",
+        desc: "Nhập mật khẩu để tiếp tục.",
+        verify: async (code) => {
+          await postJSON("/api/verify", { scope: "admin", code });   // mật khẩu được kiểm tra ở server
+          sessionStorage.setItem("adminCode", code);
+        },
+      });
+      asking = false;
+      if (ok) location.href = "/admin";
+    });
+    addEventListener("keyup", (e) => down.delete(e.code));
+    addEventListener("blur", () => down.clear());
+  </script>
+  <script>
+    /* Intro kiểu lời bài hát Apple Music: dòng đang hát sáng rõ, các dòng khác mờ;
+       ánh sáng chạy theo từng từ, nền "xập xình" theo nhịp. Chỉ chạy 1 lần mỗi phiên.
+       Nút "Bỏ qua" lưu vào localStorage (introSkipped) -> các lần tải sau không phải xem lại.
+       Performance Mode bật thì bỏ qua intro luôn. */
+    (function () {
+      if (sessionStorage.getItem("introSeen")) return;
+      const LINES = ["Tìm đúng tài liệu.", "In đúng lúc cần.", "Bắt đầu thôi."];   // tiêu đề chính sẽ được "gõ" bằng con trỏ sau intro
+      const root = h("div", "lyrics");
+      root.innerHTML = '<div class="ly-blob b1"></div><div class="ly-blob b2"></div><div class="ly-blob b3"></div><div class="ly-glow"></div><div class="ly-track"></div>';
+      const skip = h("button", "ly-skip", "Bỏ qua ›");
+      skip.type = "button";
+      skip.setAttribute("aria-label", "Bỏ qua phần giới thiệu");
+      root.append(skip);
+      const track = $(".ly-track", root), glow = $(".ly-glow", root);
+      const lines = LINES.map((text) => {
+        const el = h("div", "ly-line");
+        const words = text.split(" ").map((w) => { const s = h("span", "w", w); el.append(s, " "); return s; });
+        track.append(el);
+        return { el, words };
+      });
+      document.body.append(root);
+      document.body.classList.add("pre");   // ẩn nội dung trang chủ cho tới khi intro xong
+
+      let done = false;
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      function finish() {
+        if (done) return;
+        done = true;
+        sessionStorage.setItem("introSeen", "1");
+        root.classList.add("out");
+        document.body.classList.remove("pre");
+        document.dispatchEvent(new Event("home-reveal"));   // báo cho hiệu ứng tiêu đề bắt đầu
+        setTimeout(() => root.remove(), 900);
+      }
+      root.addEventListener("click", finish);
+      skip.addEventListener("click", (e) => {
+        e.stopPropagation();
+        try { localStorage.setItem("introSkipped", "1"); } catch { /* bị chặn lưu trữ: chỉ bỏ qua lần này */ }
+        finish();
+      });
+      addEventListener("keydown", (e) => { if (["Escape", " ", "Enter"].includes(e.key)) finish(); });
+
+      // Đưa vầng sáng tới đúng từ đang "hát"
+      function moveGlow(line, w) {
+        const lr = line.el.getBoundingClientRect(), wr = w.getBoundingClientRect();
+        const x = wr.left + wr.width / 2;
+        const y = innerHeight / 2 + (wr.top + wr.height / 2) - (lr.top + lr.height / 2);
+        glow.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+      }
+
+      (async () => {
+        await sleep(600);
+        for (const [i, line] of lines.entries()) {
+          if (done) return;
+          lines.forEach((l, k) => { l.el.classList.toggle("active", k === i); l.el.classList.toggle("past", k < i); });
+          track.style.setProperty("--y", -(line.el.offsetTop + line.el.offsetHeight / 2) + "px");   // dòng đang hát luôn ở giữa
+          for (const w of line.words) {
+            if (done) return;
+            w.classList.add("on");
+            moveGlow(line, w);
+            await sleep(240);
+          }
+          await sleep(650);
+        }
+        finish();
+      })();
+    })();
+  </script>
+  <script>
+    /* Tiêu đề: con trỏ | xuất hiện giữa dòng, đi sang trái, rồi quét sang phải;
+       chữ hiện ra (từ giữa thanh con trỏ nở ra) ngay khi con trỏ đi qua.
+       Hết chữ thì con trỏ thu 2 đầu trên-dưới vào giữa rồi biến mất. Chỉ chạy trên PC. */
+    (function () {
+      const pc = matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)").matches;
+      const title = $(".intro h1");
+      if (!pc || !title) return;
+      const text = title.textContent.normalize("NFC");
+      title.setAttribute("aria-label", text);
+      const wrap = h("span", "type-wrap"), caret = h("span", "caret idle");
+      wrap.setAttribute("aria-hidden", "true");
+      const chars = Array.from(text).map((c) => { const s = h("span", "ch", c); wrap.append(s); return s; });
+      wrap.append(caret);
+      title.replaceChildren(wrap);
+
+      const W = wrap.offsetWidth, mid = chars.map((c) => c.offsetLeft + c.offsetWidth / 2);
+      const ease = (t) => (t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+      const setX = (x) => { caret.style.translate = `${x - 1.5}px 0`; };
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      const tween = (from, to, ms, onTick) => new Promise((done) => {
+        const t0 = performance.now();
+        (function frame(now) {
+          const t = Math.min(1, (now - t0) / ms), x = from + (to - from) * ease(t);
+          setX(x);
+          if (onTick) onTick(x);
+          t < 1 ? requestAnimationFrame(frame) : done();
+        })(t0);
+      });
+
+      async function play() {
+        setX(W / 2);
+        await sleep(450);                                  // nhấp nháy giữa dòng
+        caret.classList.remove("idle");
+        await tween(W / 2, -4, 560);                       // đi sang trái
+        caret.classList.add("idle");
+        await sleep(320);
+        caret.classList.remove("idle");
+        let k = 0;
+        await tween(-4, W + 4, 1500, (x) => {              // quét sang phải, chữ hiện theo
+          while (k < chars.length && x >= mid[k]) chars[k++].classList.add("in");
+        });
+        chars.forEach((c) => c.classList.add("in"));
+        await sleep(180);
+        await caret.animate([{ scale: "1 1" }, { scale: "1 0" }], { duration: 320, easing: "cubic-bezier(.6,0,.9,.4)", fill: "forwards" }).finished.catch(() => {});
+        caret.remove();
+      }
+
+      const go = () => setTimeout(play, 450);
+      if (document.body.classList.contains("pre")) document.addEventListener("home-reveal", go, { once: true });   // chờ intro lời bài hát xong
+      else go();
+    })();
+  </script>
+  <script>
+    /* Pill Navigation Bar (#home-u354) - trượt pill mượt mà, chuyển thẳng từng mục */
+    (function () {
+      var root = document.getElementById("home-u354");
+      if (!root) return;
+      var nav = root.querySelector(".u354-nav");
+      var pill = root.querySelector(".u354-pill");
+      var tabs = Array.prototype.slice.call(root.querySelectorAll(".u354-tab"));
+      if (!nav || !pill || !tabs.length) return;
+
+      var activeIdx = 0;
+
+      function movePillTo(idx, animate) {
+        var tab = tabs[idx] || tabs[0];
+        if (!tab) return;
+        tabs.forEach(function (t, k) {
+          t.classList.toggle("is-active", k === idx);
+        });
+        if (!animate) pill.style.transition = "none";
+        pill.style.width = tab.offsetWidth + "px";
+        pill.style.transform = "translateX(" + tab.offsetLeft + "px)";
+        if (!animate) {
+          void pill.offsetWidth;
+          pill.style.transition = "";
+        }
+        pill.classList.add("is-ready");
+      }
+
+      tabs.forEach(function (t, i) {
+        t.addEventListener("pointerenter", function (e) {
+          if (e.pointerType !== "touch") movePillTo(i, true);
+        });
+        t.addEventListener("focus", function () {
+          movePillTo(i, true);
+        });
+        t.addEventListener("click", function (e) {
+          var href = t.getAttribute("href") || "";
+          if (href.startsWith("/thue-in") && typeof isUserLoggedIn === "function" && !isUserLoggedIn()) {
+            e.preventDefault();
+            if (typeof showAuthRequiredDialog === "function") showAuthRequiredDialog();
+          }
+        });
+      });
+
+      nav.addEventListener("pointerleave", function (e) {
+        if (e.pointerType !== "touch") movePillTo(activeIdx, true);
+      });
+
+      requestAnimationFrame(function () { movePillTo(activeIdx, false); });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { movePillTo(activeIdx, false); });
+      }
+      addEventListener("resize", function () { movePillTo(activeIdx, false); });
+    })();
+  </script>
+</body>
+</html>

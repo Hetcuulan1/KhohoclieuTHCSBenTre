@@ -1,0 +1,636 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Kho_Học_Liệu.Views.ShellPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    NavigationCacheMode="Disabled">
+
+    <Grid>
+        <NavigationView
+            x:Name="RootNavView"
+            PaneDisplayMode="Left"
+            CompactPaneLength="48"
+            OpenPaneLength="272"
+            CompactModeThresholdWidth="640"
+            ExpandedModeThresholdWidth="1008"
+            IsBackButtonVisible="Collapsed"
+            IsSettingsVisible="False"
+            SelectionChanged="RootNavView_SelectionChanged"
+            PaneOpened="RootNavView_PaneOpened"
+            PaneClosed="RootNavView_PaneClosed">
+
+            <NavigationView.MenuItems>
+                <NavigationViewItem
+                    x:Name="NavDashboardItem"
+                    Tag="Dashboard"
+                    SelectsOnInvoked="True"
+                    Content="Trang chủ / Dashboard">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE80F;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem
+                    x:Name="NavMaterialsItem"
+                    Tag="Materials"
+                    SelectsOnInvoked="True"
+                    Content="Kho Học Liệu">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE8F1;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem
+                    x:Name="NavPrintItem"
+                    Tag="PrintService"
+                    SelectsOnInvoked="True"
+                    Content="Thuê In Tài Liệu">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE749;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem
+                    x:Name="NavAdminItem"
+                    Tag="AdminDashboard"
+                    SelectsOnInvoked="True"
+                    Content="Admin Dashboard">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE7EF;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.MenuItems>
+
+            <NavigationView.FooterMenuItems>
+                <NavigationViewItem
+                    x:Name="NavAccountItem"
+                    Tag="UserDashboard"
+                    SelectsOnInvoked="True"
+                    Content="Quản lý tài khoản">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE77B;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem
+                    x:Name="NavSettingsItem"
+                    Tag="Settings"
+                    SelectsOnInvoked="True"
+                    Content="Cài đặt">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE713;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem
+                    x:Name="NavTermsItem"
+                    Tag="Terms"
+                    SelectsOnInvoked="True"
+                    Content="Điều khoản">
+                    <NavigationViewItem.Icon>
+                        <FontIcon Glyph="&#xE946;" />
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+            </NavigationView.FooterMenuItems>
+
+            <!-- Compact NavigationView PaneFooter (Never clips at bottom; flyout opens upward) -->
+            <NavigationView.PaneFooter>
+                <Grid>
+                    <!-- Expanded Pane Footer -->
+                    <Border
+                        x:Name="ExpandedFooterPanel"
+                        Margin="8,2,8,8"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="8">
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Clickable Account Pill opening TopEdgeAlignedLeft Flyout -->
+                            <Button
+                                x:Name="ExpandedFooterAccountButton"
+                                Grid.Column="0"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Left"
+                                Padding="4,4"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                CornerRadius="6"
+                                ToolTipService.ToolTip="Tài khoản &amp; Đóng góp">
+                                <Button.Flyout>
+                                    <MenuFlyout Placement="TopEdgeAlignedLeft">
+                                        <MenuFlyoutItem Text="Quản lý tài khoản &amp; Hồ sơ" Click="FlyoutOpenAccount_Click">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE77B;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                        <MenuFlyoutItem Text="Đổi giao diện Sáng / Tối" Click="FooterThemeButton_Click">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE706;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                        <MenuFlyoutSeparator />
+                                        <MenuFlyoutItem x:Name="FlyoutAuthMenuItem" Text="Đăng xuất" Click="FooterAuthActionButton_Click">
+                                            <MenuFlyoutItem.Icon>
+                                                <FontIcon Glyph="&#xE7E8;" />
+                                            </MenuFlyoutItem.Icon>
+                                        </MenuFlyoutItem>
+                                    </MenuFlyout>
+                                </Button.Flyout>
+
+                                <Grid ColumnSpacing="9">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Grid Grid.Column="0" Width="32" Height="32" VerticalAlignment="Center">
+                                        <Border CornerRadius="16" Background="{ThemeResource BrandAccentBrush}">
+                                            <TextBlock
+                                                x:Name="FooterAvatarInitials"
+                                                Text="KH"
+                                                FontSize="12"
+                                                FontWeight="SemiBold"
+                                                Foreground="{ThemeResource BrandAccentInkBrush}"
+                                                HorizontalAlignment="Center"
+                                                VerticalAlignment="Center" />
+                                        </Border>
+                                        <Ellipse x:Name="FooterAvatarEllipse" Visibility="Collapsed">
+                                            <Ellipse.Fill>
+                                                <ImageBrush x:Name="FooterAvatarImageBrush" Stretch="UniformToFill" />
+                                            </Ellipse.Fill>
+                                        </Ellipse>
+                                    </Grid>
+
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                                        <TextBlock
+                                            x:Name="FooterUserNameText"
+                                            Text="Khách"
+                                            FontSize="12"
+                                            FontWeight="SemiBold"
+                                            TextTrimming="CharacterEllipsis" />
+                                        <TextBlock
+                                            x:Name="FooterContributionLineText"
+                                            Text="0 đ · 0 voucher"
+                                            FontSize="11"
+                                            Foreground="{ThemeResource BrandAccentTextBrush}"
+                                            TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </Grid>
+                            </Button>
+
+                            <!-- Quick Theme & Auth Icon Buttons -->
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                                <Button
+                                    x:Name="FooterThemeButton"
+                                    Width="28"
+                                    Height="28"
+                                    Padding="0"
+                                    CornerRadius="4"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    ToolTipService.ToolTip="Chuyển giao diện Sáng / Tối"
+                                    Click="FooterThemeButton_Click">
+                                    <FontIcon x:Name="FooterThemeIcon" Glyph="&#xE708;" FontSize="13" />
+                                </Button>
+
+                                <Button
+                                    x:Name="FooterAuthActionButton"
+                                    Width="28"
+                                    Height="28"
+                                    Padding="0"
+                                    CornerRadius="4"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    ToolTipService.ToolTip="Đăng xuất / Đăng nhập"
+                                    Click="FooterAuthActionButton_Click">
+                                    <FontIcon x:Name="FooterAuthActionIcon" Glyph="&#xE7E8;" FontSize="13" />
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Collapsed Pane Footer Rail (Aligned vertically inside 48px rail) -->
+                    <StackPanel
+                        x:Name="CollapsedFooterPanel"
+                        Visibility="Collapsed"
+                        Width="48"
+                        Margin="0,2,0,8"
+                        Spacing="4"
+                        HorizontalAlignment="Left">
+                        <Button
+                            x:Name="CollapsedAvatarButton"
+                            Width="34"
+                            Height="34"
+                            Padding="0"
+                            CornerRadius="17"
+                            HorizontalAlignment="Center"
+                            Background="{ThemeResource BrandAccentBrush}"
+                            BorderThickness="0"
+                            ToolTipService.ToolTip="Tài khoản &amp; Đóng góp">
+                            <Button.Flyout>
+                                <MenuFlyout Placement="TopEdgeAlignedLeft">
+                                    <MenuFlyoutItem Text="Quản lý tài khoản &amp; Hồ sơ" Click="FlyoutOpenAccount_Click">
+                                        <MenuFlyoutItem.Icon>
+                                            <FontIcon Glyph="&#xE77B;" />
+                                        </MenuFlyoutItem.Icon>
+                                    </MenuFlyoutItem>
+                                    <MenuFlyoutItem Text="Đổi giao diện Sáng / Tối" Click="FooterThemeButton_Click">
+                                        <MenuFlyoutItem.Icon>
+                                            <FontIcon Glyph="&#xE706;" />
+                                        </MenuFlyoutItem.Icon>
+                                    </MenuFlyoutItem>
+                                    <MenuFlyoutSeparator />
+                                    <MenuFlyoutItem x:Name="CollapsedFlyoutAuthItem" Text="Đăng xuất" Click="FooterAuthActionButton_Click">
+                                        <MenuFlyoutItem.Icon>
+                                            <FontIcon Glyph="&#xE7E8;" />
+                                        </MenuFlyoutItem.Icon>
+                                    </MenuFlyoutItem>
+                                </MenuFlyout>
+                            </Button.Flyout>
+                            <TextBlock
+                                x:Name="CollapsedAvatarInitials"
+                                Text="KH"
+                                FontSize="11"
+                                FontWeight="SemiBold"
+                                Foreground="{ThemeResource BrandAccentInkBrush}" />
+                        </Button>
+                        <Button
+                            Width="36"
+                            Height="32"
+                            Padding="0"
+                            CornerRadius="4"
+                            HorizontalAlignment="Center"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            ToolTipService.ToolTip="Chuyển giao diện Sáng / Tối"
+                            Click="FooterThemeButton_Click">
+                            <FontIcon x:Name="CollapsedThemeIcon" Glyph="&#xE708;" FontSize="14" />
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </NavigationView.PaneFooter>
+
+            <!-- Dynamic Content Workspace (Resizes smoothly with sidebar, zero bounce transitions) -->
+            <Grid>
+                <!-- Host Frame for Full Standalone Pages (MaterialsPage, PrintServicePage, UserDashboardPage) -->
+                <Frame
+                    x:Name="ContentHostFrame"
+                    Visibility="Collapsed" />
+
+                <!-- Built-in Core Sections -->
+                <ScrollViewer
+                    x:Name="InlineSectionsScrollViewer"
+                    VerticalScrollBarVisibility="Auto">
+                    <StackPanel Padding="32,26,32,36" Spacing="22" MaxWidth="1120">
+
+                        <!-- Page Header Row -->
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Spacing="3">
+                                <TextBlock
+                                    x:Name="SectionEyebrowText"
+                                    Text="Không gian học tập"
+                                    Style="{ThemeResource CaptionTextBlockStyle}"
+                                    Foreground="{ThemeResource BrandAccentTextBrush}"
+                                    FontWeight="SemiBold" />
+                                <TextBlock
+                                    x:Name="SectionTitleText"
+                                    Text="Trang chủ / Dashboard"
+                                    Style="{ThemeResource TitleTextBlockStyle}"
+                                    FontWeight="SemiBold" />
+                            </StackPanel>
+
+                            <Button
+                                x:Name="SectionRefreshButton"
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                CornerRadius="4"
+                                Click="SectionRefreshButton_Click">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <FontIcon Glyph="&#xE72C;" FontSize="13" />
+                                    <TextBlock Text="Làm mới" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+
+                        <InfoBar
+                            x:Name="ShellInfoBar"
+                            IsOpen="False"
+                            IsClosable="True"
+                            CornerRadius="4" />
+
+                        <!-- 1. DASHBOARD SECTION -->
+                        <StackPanel x:Name="DashboardSection" Spacing="20">
+
+                            <!-- Profile Summary Card -->
+                            <Border Style="{StaticResource Win11CardStyle}" Padding="24">
+                                <Grid ColumnSpacing="18">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border
+                                        Grid.Column="0"
+                                        Width="58"
+                                        Height="58"
+                                        CornerRadius="29"
+                                        Background="{ThemeResource BrandAccentBrush}">
+                                        <TextBlock
+                                            x:Name="DashAvatarInitials"
+                                            Text="KH"
+                                            FontSize="20"
+                                            FontWeight="SemiBold"
+                                            Foreground="{ThemeResource BrandAccentInkBrush}"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center" />
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="5">
+                                        <StackPanel Orientation="Horizontal" Spacing="10">
+                                            <TextBlock
+                                                x:Name="DashFullnameText"
+                                                Text="Khách tham quan"
+                                                Style="{ThemeResource SubtitleTextBlockStyle}"
+                                                FontWeight="SemiBold" />
+                                            <Border
+                                                x:Name="DashRoleBadge"
+                                                CornerRadius="4"
+                                                Padding="8,2"
+                                                VerticalAlignment="Center"
+                                                Background="{ThemeResource BrandAccentSoftBrush}"
+                                                BorderBrush="{ThemeResource BrandAccentTextBrush}"
+                                                BorderThickness="1">
+                                                <TextBlock
+                                                    x:Name="DashRoleText"
+                                                    Text="Khách"
+                                                    Style="{ThemeResource CaptionTextBlockStyle}"
+                                                    Foreground="{ThemeResource BrandAccentTextBrush}" />
+                                            </Border>
+                                        </StackPanel>
+                                        <TextBlock
+                                            x:Name="DashMetaText"
+                                            Text="Đăng nhập để đồng bộ tài liệu, theo dõi đơn in và nhận điểm đóng góp."
+                                            Style="{ThemeResource BodyTextBlockStyle}"
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                        <Button
+                                            x:Name="DashManageAccountButton"
+                                            Content="Quản lý tài khoản"
+                                            CornerRadius="4"
+                                            Visibility="Collapsed"
+                                            Click="DashManageAccountButton_Click" />
+                                        <Button
+                                            x:Name="DashQuickAuthButton"
+                                            Style="{StaticResource AccentButtonStyle}"
+                                            Content="Đăng nhập ngay"
+                                            CornerRadius="4"
+                                            Click="DashQuickAuthButton_Click" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- 4 KPI Stat Cards -->
+                            <Grid ColumnSpacing="14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border Grid.Column="0" Style="{StaticResource Win11CompactCardStyle}" Padding="18">
+                                    <StackPanel Spacing="8">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <FontIcon Glyph="&#xE8C7;" FontSize="14" Foreground="{ThemeResource BrandAccentTextBrush}" />
+                                            <TextBlock Text="Đã quyên góp" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        </StackPanel>
+                                        <TextBlock x:Name="StatSpentText" Text="0 đ" Style="{ThemeResource TitleTextBlockStyle}" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Column="1" Style="{StaticResource Win11CompactCardStyle}" Padding="18">
+                                    <StackPanel Spacing="8">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <FontIcon Glyph="&#xE73E;" FontSize="14" Foreground="{ThemeResource StatusSuccessForegroundBrush}" />
+                                            <TextBlock Text="Đơn đã in" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        </StackPanel>
+                                        <TextBlock x:Name="StatDoneText" Text="0" Style="{ThemeResource TitleTextBlockStyle}" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Column="2" Style="{StaticResource Win11CompactCardStyle}" Padding="18">
+                                    <StackPanel Spacing="8">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <FontIcon Glyph="&#xE823;" FontSize="14" Foreground="{ThemeResource StatusWarningForegroundBrush}" />
+                                            <TextBlock Text="Đang chờ in" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        </StackPanel>
+                                        <TextBlock x:Name="StatPendingText" Text="0" Style="{ThemeResource TitleTextBlockStyle}" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                </Border>
+
+                                <Border Grid.Column="3" Style="{StaticResource Win11CompactCardStyle}" Padding="18">
+                                    <StackPanel Spacing="8">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <FontIcon Glyph="&#xE8EC;" FontSize="14" Foreground="{ThemeResource StatusSuccessForegroundBrush}" />
+                                            <TextBlock Text="Voucher hiện có" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        </StackPanel>
+                                        <TextBlock x:Name="StatVoucherText" Text="0" Style="{ThemeResource TitleTextBlockStyle}" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <!-- Highlights from /api/highlights -->
+                            <Border Style="{StaticResource Win11CardStyle}" Padding="22">
+                                <StackPanel Spacing="14">
+                                    <Grid>
+                                        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                            <FontIcon Glyph="&#xE8A5;" FontSize="16" Foreground="{ThemeResource BrandAccentTextBrush}" />
+                                            <TextBlock Text="Tài liệu mới cập nhật" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                                        </StackPanel>
+                                        <HyperlinkButton
+                                            Content="Mở Kho Học Liệu"
+                                            HorizontalAlignment="Right"
+                                            Padding="0"
+                                            Click="JumpToMaterials_Click" />
+                                    </Grid>
+
+                                    <ListView
+                                        x:Name="HighlightsListView"
+                                        SelectionMode="None"
+                                        IsItemClickEnabled="True"
+                                        ItemClick="HighlightsListView_ItemClick">
+                                        <ListView.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Padding="6,10" ColumnSpacing="12">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <FontIcon
+                                                        Grid.Column="0"
+                                                        Glyph="&#xE8A5;"
+                                                        FontSize="16"
+                                                        Foreground="{ThemeResource BrandAccentTextBrush}"
+                                                        VerticalAlignment="Center" />
+                                                    <StackPanel Grid.Column="1" Spacing="2">
+                                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                                        <TextBlock Text="{Binding Path}" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                                                    </StackPanel>
+                                                    <Border
+                                                        Grid.Column="2"
+                                                        CornerRadius="4"
+                                                        Padding="8,2"
+                                                        VerticalAlignment="Center"
+                                                        Background="{ThemeResource LayerFillColorDefaultBrush}"
+                                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                                        BorderThickness="1">
+                                                        <TextBlock Text="{Binding Subject}" Style="{ThemeResource CaptionTextBlockStyle}" />
+                                                    </Border>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListView.ItemTemplate>
+                                    </ListView>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- 2. ADMIN DASHBOARD SECTION -->
+                        <StackPanel x:Name="AdminSection" Spacing="20" Visibility="Collapsed">
+                            <Grid ColumnSpacing="14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border Grid.Column="0" Style="{StaticResource Win11CompactCardStyle}" Padding="18">
+                                    <StackPanel Spacing="6">
+                                        <TextBlock Text="Tổng tài khoản hệ thống" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        <TextBlock x:Name="AdminTotalUsersText" Text="0" Style="{ThemeResource TitleTextBlockStyle}" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                </Border>
+                                <Border Grid.Column="1" Style="{StaticResource Win11CompactCardStyle}" Padding="18">
+                                    <StackPanel Spacing="6">
+                                        <TextBlock Text="Tổng đơn hàng trên máy chủ" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        <TextBlock x:Name="AdminTotalOrdersText" Text="0" Style="{ThemeResource TitleTextBlockStyle}" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+
+                            <Border Style="{StaticResource Win11CardStyle}" Padding="22">
+                                <StackPanel Spacing="12">
+                                    <TextBlock Text="Đơn hàng gần nhất (Admin)" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                                    <ListView x:Name="AdminOrdersListView" SelectionMode="None" MaxHeight="360">
+                                        <ListView.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid Padding="4,8" ColumnSpacing="12">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="120" />
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Grid.Column="0" Text="{Binding Code}" FontWeight="SemiBold" Foreground="{ThemeResource BrandAccentTextBrush}" />
+                                                    <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock Grid.Column="2" Text="{Binding DisplayTotal}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                                    <TextBlock Grid.Column="3" Text="{Binding DisplayStatus}" FontWeight="SemiBold" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ListView.ItemTemplate>
+                                    </ListView>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- 3. SETTINGS SECTION -->
+                        <StackPanel x:Name="SettingsSection" Spacing="16" Visibility="Collapsed">
+                            <Border Style="{StaticResource Win11CardStyle}" Padding="24">
+                                <StackPanel Spacing="18">
+                                    <Grid>
+                                        <StackPanel Spacing="3" VerticalAlignment="Center">
+                                            <TextBlock Text="Giao diện (Sáng / Tối)" FontWeight="SemiBold" />
+                                            <TextBlock Text="Chuyển đổi giữa chế độ Tối và Sáng chuẩn Windows 11 Mica." Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        </StackPanel>
+                                        <ToggleSwitch
+                                            x:Name="SettingsThemeSwitch"
+                                            HorizontalAlignment="Right"
+                                            OnContent="Sáng"
+                                            OffContent="Tối"
+                                            Toggled="SettingsThemeSwitch_Toggled" />
+                                    </Grid>
+
+                                    <MenuFlyoutSeparator />
+
+                                    <Grid>
+                                        <StackPanel Spacing="3" VerticalAlignment="Center">
+                                            <TextBlock Text="Chế độ tối ưu hiệu năng" FontWeight="SemiBold" />
+                                            <TextBlock Text="Giảm bớt chuyển động trên thiết bị cấu hình thấp." Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        </StackPanel>
+                                        <ToggleSwitch
+                                            x:Name="SettingsPerfSwitch"
+                                            HorizontalAlignment="Right"
+                                            OnContent="Bật"
+                                            OffContent="Tắt"
+                                            Toggled="SettingsPerfSwitch_Toggled" />
+                                    </Grid>
+
+                                    <MenuFlyoutSeparator />
+
+                                    <Grid>
+                                        <StackPanel Spacing="3" VerticalAlignment="Center">
+                                            <TextBlock Text="Development Mode" FontWeight="SemiBold" />
+                                            <TextBlock Text="Mở khóa tùy chọn in phao (yêu cầu mã xác thực Dev)." Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        </StackPanel>
+                                        <ToggleSwitch
+                                            x:Name="SettingsDevSwitch"
+                                            HorizontalAlignment="Right"
+                                            OnContent="Bật"
+                                            OffContent="Tắt"
+                                            Toggled="SettingsDevSwitch_Toggled" />
+                                    </Grid>
+
+                                    <MenuFlyoutSeparator />
+
+                                    <Grid>
+                                        <StackPanel Spacing="3" VerticalAlignment="Center">
+                                            <TextBlock Text="Đóng góp ý kiến" FontWeight="SemiBold" />
+                                            <TextBlock Text="Gửi phản hồi trực tiếp về hệ thống cho quản trị viên." Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        </StackPanel>
+                                        <Button HorizontalAlignment="Right" Content="Gửi góp ý" CornerRadius="4" Click="SettingsFeedbackButton_Click" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- 4. TERMS SECTION -->
+                        <StackPanel x:Name="TermsSection" Spacing="16" Visibility="Collapsed">
+                            <Border Style="{StaticResource Win11CardStyle}" Padding="26">
+                                <TextBlock
+                                    x:Name="TermsContentTextBlock"
+                                    TextWrapping="Wrap"
+                                    IsTextSelectionEnabled="True"
+                                    LineHeight="22" />
+                            </Border>
+                        </StackPanel>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </NavigationView>
+    </Grid>
+</Page>

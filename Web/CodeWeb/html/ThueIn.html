@@ -1,0 +1,956 @@
+<!-- Lucian UX/UI Prompt #018 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#018 -->
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Thuê in</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/pages.css">
+  <link rel="stylesheet" href="/floating-nav.css">
+  <link rel="stylesheet" href="/unslop.css">
+</head>
+<body class="print-page">
+  <div class="shell">
+    <main class="stack">
+      <div class="cutoff-banner" id="cutoff-banner" role="status" aria-live="polite">
+        <div class="cutoff-left">
+          <div class="cutoff-dot"></div>
+          <span class="cutoff-label" id="cutoff-label">Thời gian nhận đơn in hôm nay (trước 21h30')</span>
+        </div>
+        <div class="cutoff-timer" id="cutoff-timer">--:--:--</div>
+      </div>
+      <div class="active-orders-banner" id="active-orders-banner" hidden></div>
+      <div class="seg" id="seg" role="tablist" aria-label="Loại tài liệu in">
+        <span class="pill" id="pill" aria-hidden="true"></span>
+        <button type="button" role="tab" id="tab-general" aria-controls="general" aria-selected="true">Tài liệu có sẵn</button>
+        <button type="button" role="tab" id="tab-custom" aria-controls="custom" aria-selected="false" tabindex="-1">Tài liệu riêng</button>
+        <button type="button" role="tab" id="tab-history" aria-controls="history-panel" aria-selected="false" tabindex="-1">Lịch sử</button>
+      </div>
+      <p class="muted draft-note" id="draft-note" aria-live="polite"></p>
+      <div class="card" id="general" role="tabpanel" aria-labelledby="tab-general">
+        <header>
+          <div class="eyebrow">Yêu cầu in</div>
+          <h1>Thuê in</h1>
+        <div class="wizard-stepper" id="wizard-stepper" role="tablist" aria-label="Tiến trình đặt in">
+          <button type="button" class="w-step active" id="w-tab-1" data-step="1" role="tab" aria-selected="true">
+            <span class="w-num">1</span>
+            <span class="w-title">Chọn tài liệu</span>
+          </button>
+          <div class="w-line" id="w-line-1"></div>
+          <button type="button" class="w-step" id="w-tab-2" data-step="2" role="tab" aria-selected="false">
+            <span class="w-num">2</span>
+            <span class="w-title">Cấu hình in</span>
+          </button>
+          <div class="w-line" id="w-line-2"></div>
+          <button type="button" class="w-step" id="w-tab-3" data-step="3" role="tab" aria-selected="false">
+            <span class="w-num">3</span>
+            <span class="w-title">Xác nhận &amp; Đặt in</span>
+          </button>
+        </div>
+        <div class="w-pane active" id="w-pane-1" role="tabpanel" aria-labelledby="w-tab-1">
+          <section id="lib-section" class="lib-config-card" hidden>
+            <div class="c-head">
+              <h2 id="t-lib">📄 Tài liệu chọn từ Kho học liệu</h2>
+              <button type="button" class="btn sm danger" id="clear-lib-files">Xóa tất cả tệp</button>
+            </div>
+            <p class="muted" style="margin-top:-6px;margin-bottom:14px">Cấu hình số bản in, mặt in và cách đóng cuốn trực tiếp bên dưới:</p>
+            <div class="lib-config-list" id="lib-list"></div>
+          </section>
+          <section aria-labelledby="t-docs">
+            <div class="c-head"><h2 id="t-docs">Tài liệu theo môn</h2><button type="button" class="btn sm" id="clear-subjects" disabled>Xóa lựa chọn</button></div>
+            <div class="subjects" id="subjects">
+              <div class="s-row head"><span>Môn học</span><span>Số lượng</span><span>Loại file</span></div>
+            </div>
+          </section>
+          <div class="wizard-nav">
+            <button type="button" class="btn cyan wizard-next-btn" id="to-step-2">Tiếp tục</button>
+          </div>
+        </div>
+        <div class="w-pane" id="w-pane-2" role="tabpanel" aria-labelledby="w-tab-2" hidden>
+          <section aria-labelledby="t-info">
+            <h2 id="t-info">Thông tin bổ sung</h2>
+            <div class="info-grid">
+              <div class="field"><label for="name">Họ tên</label><input id="name" autocomplete="name"></div>
+              <div class="field"><label for="cls">Lớp</label><input id="cls" placeholder="vd: 9/1"></div>
+            </div>
+            <div class="field" style="margin-top:10px">
+            </div>
+            <p class="muted login-hint" hidden><a href="Auth.html" style="color:#8ab4f8">Đăng nhập</a> để tự điền họ tên và lớp.</p>
+            <div class="field"><label for="note">Yêu cầu riêng (in 2 mặt, bấm ghim, ghi chú thêm...)</label><textarea id="note"></textarea></div>
+            <label class="phao-opt" hidden><input type="checkbox" id="phao1"><span>In phao (Font nhỏ, chia cột)</span></label>
+          </section>
+          <div class="wizard-nav">
+            <button type="button" class="btn" id="back-to-step-1">← Quay lại Chọn tài liệu</button>
+            <button type="button" class="btn cyan wizard-next-btn" id="to-step-3">Tiếp tục</button>
+          </div>
+        </div>
+        <div class="w-pane" id="w-pane-3" role="tabpanel" aria-labelledby="w-tab-3" hidden>
+          <section aria-labelledby="t-confirm">
+            <h2 id="t-confirm">Xác nhận thông tin đơn in</h2>
+            <div class="confirm-overview" id="confirm-overview"></div>
+            <div class="live-price" id="live-price" role="status" aria-live="polite" aria-label="Ước tính thành tiền">
+              <div class="lp-cell"><small>Tạm tính</small><b id="lp-sub">0 đ</b></div>
+              <div class="lp-cell"><small>Voucher</small><b id="lp-vou">- 0 đ</b></div>
+              <div class="lp-cell lp-total"><small>Thành tiền ước tính</small><b id="lp-total">0 đ</b></div>
+              <div class="lp-action">
+                <button class="btn send primary" type="button" id="send">Gửi đơn in</button>
+              </div>
+            </div>
+            <p class="muted lp-note" id="lp-note"></p>
+            <p class="form-msg" id="msg" role="alert"></p>
+          </section>
+          <div class="wizard-nav">
+            <button type="button" class="btn" id="back-to-step-2">← Chỉnh sửa thông tin</button>
+          </div>
+        </div>
+      </div>
+      <div class="card" id="custom" role="tabpanel" aria-labelledby="tab-custom" hidden>
+        <div class="c-head">
+          <h2>Tài liệu in riêng</h2>
+          <span class="c-status" id="c-status"></span>
+        </div>
+        <div class="drop" id="drop">
+          <button type="button" class="btn cyan" id="pick">Chọn tệp (PDF, Word)...</button>
+          <p class="muted" style="margin:0">hoặc kéo thả tệp PDF/Word vào đây</p>
+        </div>
+        <div class="file-grid" id="file-grid" hidden></div>
+        <input type="file" id="file-input" accept=".pdf,.doc,.docx" multiple hidden>
+        <div class="info-grid">
+          <div class="field"><input id="c-name" placeholder="Họ tên..." aria-label="Họ tên" autocomplete="name"></div>
+          <div class="field"><input id="c-cls" placeholder="Lớp..." aria-label="Lớp"></div>
+        </div>
+        <div class="field" style="margin-top:10px">
+        </div>
+        <p class="muted login-hint" hidden><a href="Auth.html" style="color:#8ab4f8">Đăng nhập</a> để tự điền họ tên và lớp.</p>
+        <div class="custom-opts">
+          <div class="field"><label for="c-qty">Số lượng</label>
+            <div class="stepper"><button type="button" data-step="-1" aria-label="Giảm">−</button><input id="c-qty" type="number" min="1" max="99" value="1"><button type="button" data-step="1" aria-label="Tăng">+</button></div></div>
+          <div class="field"><label for="c-note">Yêu cầu riêng</label><textarea id="c-note" placeholder="Yêu cầu riêng (in 2 mặt, bấm ghim, ghi chú thêm...)..."></textarea></div>
+        </div>
+        <label class="phao-opt" hidden><input type="checkbox" id="phao2"><span>In phao (Font nhỏ, chia cột)</span></label>
+        <div class="c-actions"><button class="btn cyan" type="button" id="c-send">Gửi yêu cầu</button></div>
+        <p class="form-msg" id="c-msg" role="alert"></p>
+      </div>
+      <div class="card" id="history-panel" role="tabpanel" aria-labelledby="tab-history" hidden>
+        <div class="c-head"><h2>Đơn in của bạn</h2><span class="c-status" id="h-count"></span></div>
+        <div class="seg sub" id="sub-seg" role="tablist" aria-label="Trạng thái đơn">
+          <span class="pill" aria-hidden="true"></span>
+          <button type="button" role="tab" aria-selected="true">Chờ in</button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1">Lịch sử in</button>
+        </div>
+        <div id="pending-list"></div>
+        <div id="done-list" hidden></div>
+      </div>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+  <script src="/floating-nav.js"></script>
+  <script>
+    const SUBJECTS = ["Toán", "Văn", "Anh", "Lý", "Hóa", "Sinh", "Sử", "Địa", "GDCD", "Công nghệ", "Tin học"];
+    const FILE_TYPES = { NB: "Nguyên bản", CS: "Chỉnh sửa" };
+    const ICON_FILE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v5h5M9 13h6M9 16.5h6"/></svg>';
+    const ICON_INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>';
+    const MAX_FILE = 20 * 1024 * 1024, MAX_FILES = 10;
+    const user = store.get("currentUser", null);
+    const devOn = store.get("devMode", false) === true;
+
+    /* ========== LUCIAN #018 ROLLING QUANTITY STEPPER ========== */
+    function upgradeStepper018(el) {
+      if (!el || el.dataset.u018Ready === "1") return;
+      const input = el.querySelector("input[type=number]");
+      if (!input) return;
+      el.dataset.u018Ready = "1";
+      const min = input.min === "" ? 0 : +input.min;
+      const max = input.max === "" ? 99 : +input.max;
+
+      el.className = "ux u018-step";
+      el.setAttribute("role", "group");
+      el.setAttribute("aria-label", input.getAttribute("aria-label") || "Số lượng");
+      el.tabIndex = 0;
+
+      input.classList.add("u018-sr-input");
+      input.tabIndex = -1;
+
+      const mi = document.createElement("button");
+      mi.type = "button";
+      mi.className = "u018-b mi";
+      mi.setAttribute("aria-label", "Giảm");
+      mi.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg>';
+
+      const num = document.createElement("span");
+      num.className = "u018-num";
+      num.setAttribute("aria-live", "polite");
+      num.setAttribute("aria-atomic", "true");
+      const sr = document.createElement("span");
+      sr.className = "u018-sr";
+      const colT = document.createElement("span");
+      colT.className = "u018-col";
+      colT.setAttribute("aria-hidden", "true");
+      const colO = document.createElement("span");
+      colO.className = "u018-col";
+      colO.setAttribute("aria-hidden", "true");
+      [colT, colO].forEach((c) => {
+        for (let d = 0; d < 10; d++) {
+          const s = document.createElement("span");
+          s.textContent = String(d);
+          c.appendChild(s);
+        }
+      });
+      num.append(sr, colT, colO);
+
+      const pl = document.createElement("button");
+      pl.type = "button";
+      pl.className = "u018-b pl";
+      pl.setAttribute("aria-label", "Tăng");
+      pl.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5v10M5 10h10"/></svg>';
+
+      el.replaceChildren(mi, num, pl, input);
+
+      function sync018() {
+        const q = Math.min(max, Math.max(min, parseInt(input.value, 10) || 0));
+        if (String(q) !== String(input.value)) input.value = String(q);
+        const tens = Math.floor(q / 10), ones = q % 10;
+        colT.style.transform = `translateY(${-tens * 24}px)`;
+        colT.classList.toggle("is-hide", tens === 0);
+        colO.style.transform = `translateY(${-ones * 24}px)`;
+        mi.setAttribute("aria-disabled", String(q <= min));
+        pl.setAttribute("aria-disabled", String(q >= max));
+        sr.textContent = String(q);
+      }
+      function bump(d) {
+        const cur = parseInt(input.value, 10) || 0;
+        const n = cur + d;
+        if (n < min || n > max) {
+          el.classList.remove("is-shake");
+          void el.offsetWidth;
+          el.classList.add("is-shake");
+          return;
+        }
+        input.value = String(n);
+        sync018();
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      mi.addEventListener("click", () => bump(-1));
+      pl.addEventListener("click", () => bump(1));
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowUp" || e.key === "ArrowRight") { e.preventDefault(); bump(1); }
+        if (e.key === "ArrowDown" || e.key === "ArrowLeft") { e.preventDefault(); bump(-1); }
+      });
+      input.addEventListener("input", sync018);
+      input.addEventListener("change", sync018);
+      input._u018Sync = sync018;
+      sync018();
+    }
+    function syncAllSteppers018() {
+      $$("input.u018-sr-input").forEach((inp) => { if (inp._u018Sync) inp._u018Sync(); });
+    }
+    const line = (a, b) => { const d = h("div", "sum-line"); d.append(h("span", null, a), h("span", null, b)); return d; };
+    const keep = (order) => { const all = store.get("myOrders", []); all.unshift(order); store.set("myOrders", all.slice(0, 50)); };
+    /* ========== BỘ ĐẾM NGƯỢC TRƯỚC 21H30' ========== */
+    const CUTOFF_HOUR = 21, CUTOFF_MIN = 30;
+    let isAfterCutoff = false, overtimeAlerted = false;
+    function updateCutoffCountdown() {
+      const now = new Date();
+      const target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), CUTOFF_HOUR, CUTOFF_MIN, 0, 0);
+      const diff = target - now;
+      const banner = $("#cutoff-banner"), label = $("#cutoff-label"), timer = $("#cutoff-timer");
+      if (diff <= 0) {
+        isAfterCutoff = true;
+        banner.classList.add("expired");
+        label.textContent = "Đã quá giờ làm, vui lòng tạo 1 đơn để ngày mai người in có thể in.";
+        timer.textContent = "ĐÃ QUÁ 21:30";
+        if (!overtimeAlerted && isUserLoggedIn()) {
+          overtimeAlerted = true;
+          showWinDialog({
+            type: "warn",
+            title: "Thông báo ngoài giờ làm việc",
+            desc: "Đã quá giờ làm, vui lòng tạo 1 đơn để ngày mai người in có thể in.",
+          });
+        }
+      } else {
+        isAfterCutoff = false;
+        banner.classList.remove("expired");
+        label.textContent = "Thời gian nhận đơn in hôm nay (trước 21h30')";
+        const hh = Math.floor(diff / 3600000);
+        const mm = Math.floor((diff % 3600000) / 60000);
+        const ss = Math.floor((diff % 60000) / 1000);
+        timer.textContent = `Còn ${pad2(hh)}:${pad2(mm)}:${pad2(ss)}`;
+      }
+    }
+    updateCutoffCountdown();
+    setInterval(updateCutoffCountdown, 1000);
+    function showOvertimePopupIfNeeded() {
+      if (!isAfterCutoff) return;
+      showWinDialog({
+        type: "warn",
+        title: "Đã quá 21h30'",
+        desc: "Đã quá giờ làm, vui lòng tạo 1 đơn để ngày mai người in có thể in.",
+      });
+    }
+    /* ---------- Auto-fill + Dev Mode ---------- */
+    if (user) {
+      [["#name", "#cls"], ["#c-name", "#c-cls"]].forEach(([n, c]) => { $(n).value = user.fullname || user.username || ""; $(c).value = user.class || ""; });
+    } else $$(".login-hint").forEach((p) => { p.hidden = false; });
+    $$(".phao-opt").forEach((l) => { l.hidden = !devOn; });   // In phao chỉ hiện khi Dev Mode bật
+    /* ========== XỬ LÝ CHỈNH SỬA / XOÁ ĐƠN & BÁO QUÁ GIỚI HẠN ========== */
+    function triggerEditOrder(order) {
+      openEditOrderModal(order, {
+        admin: false,
+        onSaved: (updated) => {
+          loadOrders();
+          say(`Đã lưu chỉnh sửa cho đơn ${updated.code}.`, true);
+          csay(`Đã lưu chỉnh sửa cho đơn ${updated.code}.`, true);
+        },
+        onDeleted: (deletedOrder) => {
+          loadOrders();
+          say(`Đã xoá đơn ${deletedOrder.code}.`, true);
+          csay(`Đã xoá đơn ${deletedOrder.code}.`, true);
+        },
+      });
+    }
+    function triggerDeleteOrder(order) {
+      confirmDeleteOrder(order, {
+        admin: false,
+        onDeleted: () => {
+          loadOrders();
+          say(`Đã xoá đơn ${order.code}.`, true);
+          csay(`Đã xoá đơn ${order.code}.`, true);
+        },
+      });
+    }
+    function handleOrderError(err, sayFn) {
+      const d = err.detail;
+      if (d && typeof d === "object" && d.code === "LIMIT_EDIT" && d.existingOrder) {
+        sayFn(d.message);
+        showWinDialog({
+          type: "warn",
+          title: "Vượt giới hạn tạo đơn trong ngày",
+          desc: d.message + " Nhấn vào nút bên dưới để mở khung chỉnh sửa đơn vừa tạo.",
+          okText: "Chỉnh sửa đơn vừa tạo",
+          onOk: () => triggerEditOrder(d.existingOrder),
+        });
+        return;
+      }
+      sayFn(err.message);
+    }
+    /* ========== THUÊ IN CHUNG ========== */
+    const boxes = $("#subjects");
+    let libFiles = store.get("printRequestFiles", []);   // tệp thêm từ Kho học liệu
+    if (!Array.isArray(libFiles)) libFiles = [];
+    SUBJECTS.forEach((name) => {
+      const row = h("div", "s-row");
+      row.dataset.subject = name;
+      row.innerHTML = `<label class="s-name"><input type="checkbox"><span>${name}</span></label>
+        <div class="stepper"><button type="button" data-step="-1" aria-label="Giảm">−</button><input type="number" min="0" max="99" value="0" aria-label="Số lượng ${name}"><button type="button" data-step="1" aria-label="Tăng">+</button></div>
+        <select aria-label="Loại file ${name}"${hasTypeChoice(name) ? "" : " hidden"}><option value="NB">Nguyên bản</option><option value="CS">Chỉnh sửa</option></select>`;
+      boxes.append(row);
+      upgradeStepper018(row.querySelector(".stepper"));
+    });
+    upgradeStepper018($("#c-qty")?.closest(".stepper"));
+    const rowsOf = () => $$(".s-row[data-subject]");
+    function collect() {
+      return rowsOf().flatMap((row) => {
+        const qty = Math.max(0, parseInt($("input[type=number]", row).value, 10) || 0);
+        if (!$("input[type=checkbox]", row).checked || !qty) return [];
+        const type = $("select", row).value;
+        const price = (typeof getSubjectPrice === "function") ? getSubjectPrice(row.dataset.subject, type) : (PRICES[type] || 1000);
+        return [{ subject: row.dataset.subject, qty, type, price }];
+      });
+    }
+    // Tự động đồng bộ bảng giá thời gian thực từ server
+    if (typeof api === "function") {
+      api("/api/prices").then((res) => {
+        if (res && res.prices) {
+          if (window.dynamicPrices) Object.assign(window.dynamicPrices, res.prices);
+          renderSummary();
+        }
+      }).catch(() => {});
+    }
+    // Giá hiển thị cho 1 môn: Toán/Văn/Anh không hiện loại file
+    const subjectLabel = (i) => `${i.subject} × ${i.qty}${hasTypeChoice(i.subject) ? ` · ${FILE_TYPES[i.type]}` : ""} (${fmt(i.price)}/bản)`;
+    function renderLivePrice(subtotal, discount, hasLib) {
+      const total = subtotal - discount;
+      $("#lp-sub").textContent = fmt(subtotal);
+      $("#lp-vou").textContent = discount ? "−" + fmt(discount) : "−0 đ";
+      $("#lp-total").textContent = fmt(total);
+      $("#live-price").classList.toggle("has-discount", discount > 0);
+      const note = $("#lp-note"), used = discount / 100;
+      const parts = [];
+      if (!user) parts.push("Đăng nhập để tự động trừ voucher.");
+      else if (voucher > 0) parts.push(`Bạn có ${voucher} voucher (1 voucher = ${fmt(100)}): dùng ${used}, còn lại ${Math.max(0, voucher - used)} sau đơn này.`);
+      else parts.push("Tài khoản hiện chưa có voucher.");
+      if (hasLib) parts.push("Chưa gồm các tệp từ Kho học liệu (chờ báo giá).");
+      note.textContent = parts.join(" ");
+    }
+    function renderSummary() {
+      syncAllSteppers018();
+      const items = collect();
+      const list = $("#sum-list");
+      if (list) {
+        list.replaceChildren();
+        items.forEach((i) => list.append(line(subjectLabel(i), fmt(i.qty * i.price))));
+        if (libFiles.length) list.append(line(`${libFiles.length} tệp từ Kho học liệu`, "chờ báo giá"));
+        if (!list.children.length) list.append(h("p", "muted", "Chưa chọn tài liệu nào."));
+      }
+      const subtotal = items.reduce((s, i) => s + i.qty * i.price, 0);
+      const discount = Math.min(voucher * 100, Math.floor(subtotal / 100) * 100);   // 1 voucher = 100đ
+      const tot = $("#total");
+      if (tot) tot.textContent = fmt(subtotal - discount);
+      renderLivePrice(subtotal, discount, libFiles.length > 0);
+      $("#clear-subjects").disabled = !rowsOf().some((r) => $("input[type=checkbox]", r).checked || +$("input[type=number]", r).value > 0 || $("select", r).value !== "NB");
+    }
+    boxes.addEventListener("change", (e) => {
+      const row = e.target.closest(".s-row[data-subject]");
+      if (!row) return;
+      const box = $("input[type=checkbox]", row), qty = $("input[type=number]", row);
+      if (e.target === box) qty.value = box.checked ? Math.max(1, parseInt(qty.value, 10) || 0) : 0;
+      renderSummary();
+    });
+    boxes.addEventListener("input", (e) => {
+      if (e.target.type !== "number") return;
+      $("input[type=checkbox]", e.target.closest(".s-row")).checked = (parseInt(e.target.value, 10) || 0) > 0;
+      renderSummary();
+    });
+    function renderLib() {
+      $("#lib-section").hidden = !libFiles.length;
+      const list = $("#lib-list");
+      list.replaceChildren();
+      libFiles.forEach((file, i) => {
+        if (!file.qty) file.qty = 1;
+        if (!file.sides) file.sides = "2";
+        if (!file.finish) file.finish = "Bấm ghim";
+        if (!file.type) file.type = "NB";
+        const card = h("div", "lib-config-card-item");
+        const topRow = h("div", "lib-config-top");
+        const titleWrap = h("div", "lib-config-title-wrap");
+        const nameSpan = h("strong", "lib-config-name", file.name);
+        titleWrap.append(nameSpan);
+        if (file.path) {
+          titleWrap.append(h("span", "lib-config-path muted", file.path));
+        }
+        const delBtn = h("button", "btn sm danger lib-del-btn", "🗑️ Xóa");
+        delBtn.type = "button";
+        delBtn.addEventListener("click", () => {
+          libFiles.splice(i, 1);
+          store.set("printRequestFiles", libFiles);
+          renderLib();
+          renderSummary();
+        });
+        topRow.append(titleWrap, delBtn);
+        const controlsRow = h("div", "lib-config-controls");
+        // Stepper số bản
+        const qtyWrap = h("div", "lib-field");
+        qtyWrap.append(h("label", null, "Số bản"));
+        const stepper = h("div", "stepper");
+        const decBtn = h("button", null, "−"); decBtn.type = "button"; decBtn.dataset.step = "-1";
+        const qtyInput = h("input"); qtyInput.type = "number"; qtyInput.min = "1"; qtyInput.max = "99"; qtyInput.value = file.qty;
+        const incBtn = h("button", null, "+"); incBtn.type = "button"; incBtn.dataset.step = "1";
+        qtyInput.addEventListener("input", () => {
+          file.qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+          store.set("printRequestFiles", libFiles);
+          renderSummary();
+        });
+        stepper.append(decBtn, qtyInput, incBtn);
+        qtyWrap.append(stepper);
+        upgradeStepper018(stepper);
+        // Mặt in
+        const sidesWrap = h("div", "lib-field");
+        sidesWrap.append(h("label", null, "Mặt giấy"));
+        const sidesSelect = h("select", "pickup-select");
+        sidesSelect.innerHTML = '<option value="2">In 2 mặt</option><option value="1">In 1 mặt</option>';
+        sidesSelect.value = file.sides || "2";
+        sidesSelect.addEventListener("change", () => {
+          file.sides = sidesSelect.value;
+          store.set("printRequestFiles", libFiles);
+          renderSummary();
+        });
+        sidesWrap.append(sidesSelect);
+        // Đóng cuốn / Bấm ghim
+        const finishWrap = h("div", "lib-field");
+        finishWrap.append(h("label", null, "Quy cách"));
+        const finishSelect = h("select", "pickup-select");
+        finishSelect.innerHTML = '<option value="Bấm ghim">Bấm ghim góc</option><option value="Đóng cuốn">Đóng cuốn</option><option value="Không bấm">Không bấm</option>';
+        finishSelect.value = file.finish || "Bấm ghim";
+        finishSelect.addEventListener("change", () => {
+          file.finish = finishSelect.value;
+          store.set("printRequestFiles", libFiles);
+          renderSummary();
+        });
+        finishWrap.append(finishSelect);
+        // Phân loại
+        const typeWrap = h("div", "lib-field");
+        typeWrap.append(h("label", null, "Phân loại"));
+        const typeSelect = h("select", "pickup-select");
+        typeSelect.innerHTML = '<option value="NB">Nguyên bản</option><option value="CS">Chỉnh sửa</option>';
+        typeSelect.value = file.type || "NB";
+        typeSelect.addEventListener("change", () => {
+          file.type = typeSelect.value;
+          store.set("printRequestFiles", libFiles);
+          renderSummary();
+        });
+        typeWrap.append(typeSelect);
+        controlsRow.append(qtyWrap, sidesWrap, finishWrap, typeWrap);
+        card.append(topRow, controlsRow);
+        list.append(card);
+      });
+    }
+    const clearLibBtn = $("#clear-lib-files");
+    if (clearLibBtn) {
+      clearLibBtn.addEventListener("click", () => {
+        libFiles = [];
+        store.set("printRequestFiles", []);
+        renderLib();
+        renderSummary();
+      });
+    }
+    const say = (t, ok) => { const m = $("#msg"); m.textContent = t; m.classList.toggle("ok", !!ok); };
+    $("#send").addEventListener("click", async () => {
+      if (!isUserLoggedIn()) { showAuthRequiredDialog(); return; }
+      const items = collect(), name = $("#name").value.trim(), cls = $("#cls").value.trim();
+      if (!name || !cls) return say("Vui lòng nhập họ tên và lớp.");
+      if (!items.length && !libFiles.length) return say("Hãy chọn ít nhất một tài liệu.");
+      const btn = $("#send");
+      btn.disabled = true;
+      try {
+        const formattedLibFiles = libFiles.map((f) => `${f.name} × ${f.qty || 1} bản (${f.sides === "1" ? "1 mặt" : "2 mặt"}, ${f.finish || "Bấm ghim"}, ${f.type === "CS" ? "Chỉnh sửa" : "Nguyên bản"})`);
+        // Mã đơn #DIXXXXXX và tổng tiền do server sinh/tính
+        const { order } = await postJSON("/api/orders", {
+          name, cls, note: $("#note").value.trim(), phao: devOn && $("#phao1").checked,
+          items: items.map(({ subject, qty, type }) => ({ subject, qty, type })),
+          libFiles: formattedLibFiles,
+          libPaths: libFiles.map((f) => f.path || ""),
+          pickupTime: $("#pickup-time") ? $("#pickup-time").value : "",
+        });
+        if (!user) keep(order);
+        rowsOf().forEach((r) => { $("input[type=checkbox]", r).checked = false; $("input[type=number]", r).value = 0; $("select", r).value = "NB"; });
+        libFiles = []; store.set("printRequestFiles", []);
+        $("#note").value = ""; $("#phao1").checked = false; saveDraft();
+        renderLib(); renderSummary(); loadOrders();
+        say(order.forTomorrow
+          ? `Đã gửi đơn ${order.code} (Hẹn in ngày mai vì đã quá 21h30').`
+          : `Đã gửi đơn ${order.code}.`, true);
+        showOvertimePopupIfNeeded();
+      } catch (err) { handleOrderError(err, say); }
+      finally { btn.disabled = false; }
+    });
+    /* ========== TÀI LIỆU IN RIÊNG ========== */
+    let picked = [];
+    const grid = $("#file-grid"), input = $("#file-input");
+    const csay = (t, ok) => { const m = $("#c-msg"); m.textContent = t || ""; m.classList.toggle("ok", !!ok); };
+    const fmtSize = (b) => (b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : (b / 1024).toFixed(1) + " KB");
+    function renderFiles() {
+      const has = picked.length > 0;
+      $("#drop").hidden = has;
+      grid.hidden = !has;
+      grid.replaceChildren();
+      const status = $("#c-status");
+      status.replaceChildren();
+      if (has) status.textContent = `${picked.length} file`;
+      else { status.innerHTML = ICON_INFO; status.append("Chưa có tệp"); }
+      if (!has) return;
+      picked.forEach((f, i) => {
+        const card = h("article", "file-card"), icon = h("span"), meta = h("div", "fmeta"), del = h("button", "x", "×");
+        icon.innerHTML = ICON_FILE;
+        del.type = "button"; del.title = "Xóa tệp"; del.setAttribute("aria-label", `Xóa ${f.name}`);
+        del.addEventListener("click", () => { picked.splice(i, 1); renderFiles(); });
+        meta.append(h("span", "fmt", f.name.split(".").pop().toUpperCase()), h("span", null, fmtSize(f.size)));
+        card.append(del, icon, h("div", "fname", f.name), meta);
+        grid.append(card);
+      });
+      const add = h("button", "add-card");
+      add.type = "button";
+      add.append(h("span", null, "+"), "Thêm file");
+      add.addEventListener("click", () => {
+        if (!isUserLoggedIn()) { showAuthRequiredDialog(); return; }
+        input.click();
+      });
+      grid.append(add);
+    }
+    function addFiles(list) {
+      if (!isUserLoggedIn()) { showAuthRequiredDialog(); return; }
+      let err = "";
+      for (const f of list) {
+        if (!/\.(pdf|docx?)$/i.test(f.name)) { err = `"${f.name}" không phải tệp PDF/Word.`; continue; }
+        if (f.size > MAX_FILE) { err = `"${f.name}" vượt quá 20 MB.`; continue; }
+        if (picked.length >= MAX_FILES) { err = `Tối đa ${MAX_FILES} tệp mỗi yêu cầu.`; break; }
+        if (!picked.some((p) => p.name === f.name && p.size === f.size)) picked.push(f);
+      }
+      renderFiles();
+      csay(err);
+    }
+    $("#pick").addEventListener("click", () => {
+      if (!isUserLoggedIn()) { showAuthRequiredDialog(); return; }
+      input.click();
+    });
+    input.addEventListener("change", () => { addFiles([...input.files]); input.value = ""; });
+    $("#c-send").addEventListener("click", async () => {
+      if (!isUserLoggedIn()) { showAuthRequiredDialog(); return; }
+      const name = $("#c-name").value.trim(), cls = $("#c-cls").value.trim();
+      if (!picked.length) return csay("Hãy chọn ít nhất một tệp.");
+      if (!name || !cls) return csay("Vui lòng nhập họ tên và lớp.");
+      const fd = new FormData();
+      fd.append("name", name); fd.append("cls", cls);
+      fd.append("qty", Math.max(1, parseInt($("#c-qty").value, 10) || 1));
+      fd.append("note", $("#c-note").value.trim());
+      fd.append("phao", devOn && $("#phao2").checked);
+      fd.append("pickup_time", $("#c-pickup-time") ? $("#c-pickup-time").value : "");
+      picked.forEach((f) => fd.append("files", f, f.name));
+      const btn = $("#c-send");
+      btn.disabled = true; csay("Đang tải lên...");
+      try {
+        const { order } = await api("/api/orders/custom", { method: "POST", body: fd });
+        if (!user) keep(order);
+        picked = []; $("#c-note").value = ""; $("#c-qty").value = 1; syncAllSteppers018(); $("#phao2").checked = false; saveDraft();
+        renderFiles(); loadOrders();
+        csay(order.forTomorrow
+          ? `Đã gửi yêu cầu ${order.code} (Hẹn in ngày mai vì đã quá 21h30').`
+          : `Đã gửi yêu cầu ${order.code}.`, true);
+        showOvertimePopupIfNeeded();
+      } catch (err) { handleOrderError(err, csay); }
+      finally { btn.disabled = false; }
+    });
+    /* ========== ĐƠN IN: Chờ in / Lịch sử in (cập nhật trực tiếp khi admin bấm "Hoàn thành") ========== */
+    let orders = [], voucher = 0;   // voucher: 1 đơn vị = 100đ, tự trừ vào tiền in
+    let skTimer = null;
+    function flashOrderSkeleton() {
+      clearTimeout(skTimer);
+      renderSkeleton($("#pending-list"), { type: "orders", count: 2 });
+      renderSkeleton($("#done-list"), { type: "orders", count: 2 });
+      skTimer = setTimeout(() => renderOrders(), 320);
+    }
+    const sub = initSeg($("#sub-seg"), [$("#pending-list"), $("#done-list")], 0, () => flashOrderSkeleton());
+    const subTabs = $$("[role=tab]", $("#sub-seg"));
+    function renderActiveOrdersBanner(pending) {
+      const box = $("#active-orders-banner");
+      if (!box) return;
+      box.replaceChildren();
+      if (!pending.length) {
+        box.hidden = true;
+        return;
+      }
+      box.hidden = false;
+      const head = h("div", "active-orders-head");
+      head.append(
+        h("span", "active-orders-title", `Đơn đang chờ in của bạn (${pending.length}) — Giới hạn: 1 đơn TL có sẵn & 2 đơn riêng / ngày`),
+        h("span", "muted", "Nhấn để chỉnh sửa hoặc xoá đơn")
+      );
+      const chips = h("div", "active-orders-chips");
+      pending.forEach((o) => {
+        const chip = h("div", "order-quick-chip");
+        chip.append(
+          h("strong", null, o.code),
+          h("span", "chip-kind", o.kind === "custom" ? "Đơn riêng" : "Đơn tài liệu")
+        );
+        const editBtn = h("button", "btn sm cyan", "✏️ Chỉnh sửa đơn");
+        editBtn.type = "button";
+        editBtn.addEventListener("click", () => triggerEditOrder(o));
+        const delBtn = h("button", "btn sm danger", "🗑️ Xoá đơn");
+        delBtn.type = "button";
+        delBtn.addEventListener("click", () => triggerDeleteOrder(o));
+        chip.append(editBtn, delBtn);
+        chips.append(chip);
+      });
+      box.append(head, chips);
+    }
+    function renderOrders() {
+      const pending = orders.filter((o) => o.status !== "done").reverse();   // cũ nhất lên đầu (hàng đợi)
+      const done = orders.filter((o) => o.status === "done");
+      renderActiveOrdersBanner(pending);
+      subTabs[0].textContent = `Chờ in (${pending.length})`;
+      sub.place();
+      $("#h-count").textContent = pending.length ? `${pending.length} đang chờ` : "";
+      const pbox = $("#pending-list");
+      pbox.replaceChildren();
+      if (!pending.length) pbox.append(h("p", "muted", "Không có đơn nào đang chờ in."));
+      pending.forEach((o) => pbox.append(orderCard(o, { onReorder: reorder, onEdit: triggerEditOrder, onDelete: triggerDeleteOrder })));
+      renderByDay($("#done-list"), done, (o) => orderCard(o, { onReorder: reorder }), "Chưa có đơn nào hoàn thành.");   // chia theo ngày
+    }
+    async function loadOrders(showSk = false) {
+      if (showSk) {
+        renderSkeleton($("#pending-list"), { type: "orders", count: 2 });
+        renderSkeleton($("#done-list"), { type: "orders", count: 2 });
+      }
+      const t0 = performance.now();
+      try {
+        if (user) {
+          orders = (await api("/api/me/orders")).orders;                 // đơn của tài khoản (mọi thiết bị)
+          api("/api/me").then((m) => { voucher = m.voucher; renderSummary(); }).catch(() => {});
+        } else {
+          orders = store.get("myOrders", []);                            // khách: đơn lưu trên máy này
+          if (orders.length) {
+            const { statuses, queues } = await postJSON("/api/orders/status", { codes: orders.map((o) => o.code) });
+            orders.forEach((o) => { if (statuses[o.code]) o.status = statuses[o.code]; o.queue = queues && queues[o.code]; });
+            store.set("myOrders", orders);
+          }
+        }
+      } catch { if (!user) orders = store.get("myOrders", []); }          // mất mạng thì dùng bản đã lưu
+      if (showSk) {
+        const wait = Math.max(0, 320 - (performance.now() - t0));
+        if (wait) await new Promise((r) => setTimeout(r, wait));
+      }
+      renderOrders();
+    }
+    meReady.then((me) => { if (me) { voucher = me.voucher; renderSummary(); } });
+    /* ========== TỰ LƯU NHÁP / XÓA CHỌN / IN LẠI / KÉO THẢ ========== */
+    const DRAFT_KEY = "printDraft";
+    let draftTimer;
+    const collectDraft = () => ({
+      subjects: Object.fromEntries(rowsOf().map((r) => [r.dataset.subject, { on: $("input[type=checkbox]", r).checked, qty: $("input[type=number]", r).value, type: $("select", r).value }])),
+      g: { name: $("#name").value, cls: $("#cls").value, note: $("#note").value, phao: $("#phao1").checked },
+      c: { name: $("#c-name").value, cls: $("#c-cls").value, qty: $("#c-qty").value, note: $("#c-note").value, phao: $("#phao2").checked },
+    });
+    // Lưu sau khi ngừng gõ 0,4 giây. Tệp tải lên (File) không lưu được trong localStorage nên chỉ lưu chữ và lựa chọn
+    function saveDraft() {
+      clearTimeout(draftTimer);
+      draftTimer = setTimeout(() => {
+        if (!store.set(DRAFT_KEY, { ...collectDraft(), at: Date.now() })) return;
+        const t = new Date();
+        $("#draft-note").textContent = `Đã tự lưu bản nháp lúc ${pad2(t.getHours())}:${pad2(t.getMinutes())}`;
+      }, 400);
+    }
+    function restoreDraft() {
+      const d = store.get(DRAFT_KEY, null);
+      if (!d) return;
+      let any = false;
+      rowsOf().forEach((r) => {
+        const s = d.subjects && d.subjects[r.dataset.subject];
+        if (!s) return;
+        $("input[type=checkbox]", r).checked = !!s.on;
+        $("input[type=number]", r).value = Math.max(0, parseInt(s.qty, 10) || 0);
+        $("select", r).value = s.type === "CS" && hasTypeChoice(r.dataset.subject) ? "CS" : "NB";
+        if (s.on) any = true;
+      });
+      const g = d.g || {}, c = d.c || {};
+      if (g.name) $("#name").value = g.name;           // nháp ưu tiên hơn thông tin tự điền từ tài khoản
+      if (g.cls) $("#cls").value = g.cls;
+      $("#note").value = g.note || ""; $("#phao1").checked = !!g.phao && devOn;
+      if (c.name) $("#c-name").value = c.name;
+      if (c.cls) $("#c-cls").value = c.cls;
+      $("#c-qty").value = Math.max(1, parseInt(c.qty, 10) || 1); $("#c-note").value = c.note || ""; $("#phao2").checked = !!c.phao && devOn;
+      if (any || g.note || c.note) $("#draft-note").textContent = "Đã khôi phục bản nháp của bạn.";
+    }
+    ["#general", "#custom"].forEach((sel) => ["input", "change"].forEach((ev) => $(sel).addEventListener(ev, saveDraft)));
+    // Nút xóa nhanh: bỏ chọn môn, số lượng về 0, loại về Nguyên bản
+    function resetSubjects() {
+      rowsOf().forEach((r) => { $("input[type=checkbox]", r).checked = false; $("input[type=number]", r).value = 0; $("select", r).value = "NB"; });
+    }
+    $("#clear-subjects").addEventListener("click", () => { resetSubjects(); renderSummary(); saveDraft(); });
+    // In lại đơn: điền sẵn form (môn, số lượng, loại, tệp, tùy chọn, hẹn giờ) để kiểm tra rồi gửi
+    async function reorder(o) {
+      scrollTo({ top: 0, behavior: "smooth" });
+      if (o.pickupTime) {
+        if ($("#pickup-time")) $("#pickup-time").value = o.pickupTime;
+        if ($("#c-pickup-time")) $("#c-pickup-time").value = o.pickupTime;
+      }
+      if (o.kind === "custom") {
+        selectTab(1);
+        $("#c-qty").value = o.qty || 1; $("#c-note").value = o.note || ""; $("#phao2").checked = !!o.phao && devOn;
+        if (!user) { $("#c-name").value = o.name; $("#c-cls").value = o.cls; }
+        picked = []; renderFiles();
+        if (!user) { csay("Đã điền lại cấu hình. Hãy chọn lại tệp vì bạn chưa đăng nhập."); saveDraft(); return; }
+        csay("Đang lấy lại tệp từ đơn cũ...");
+        try {
+          for (const [i, f] of (o.files || []).entries()) {   // tải lại từ máy chủ (chỉ chủ đơn được tải)
+            const res = await fetch(`/api/me/files/${o.code.slice(1)}/${i}`, { headers: authHeader() });
+            if (!res.ok) throw new Error("file");
+            picked.push(new File([await res.blob()], f.name));
+          }
+          renderFiles(); csay(`Đã điền lại từ đơn ${o.code}. Kiểm tra rồi bấm Gửi yêu cầu.`, true);
+        } catch { renderFiles(); csay("Không lấy lại được tệp từ đơn cũ, bạn hãy chọn lại tệp."); }
+      } else {
+        selectTab(0);
+        setWizardStep(1);
+        resetSubjects();
+        (o.items || []).forEach((it) => {
+          const row = rowsOf().find((r) => r.dataset.subject === it.subject);
+          if (!row) return;
+          $("input[type=checkbox]", row).checked = true; $("input[type=number]", row).value = it.qty;
+          $("select", row).value = it.type === "CS" && hasTypeChoice(it.subject) ? "CS" : "NB";
+        });
+        libFiles = (o.libFiles || []).map((name, k) => {
+          const cleanName = name.split(" × ")[0] || name;
+          return { name: cleanName, path: (o.libPaths || [])[k] || "", qty: 1, sides: "2", finish: "Bấm ghim", type: "NB" };
+        });
+        store.set("printRequestFiles", libFiles); renderLib();
+        $("#note").value = o.note || ""; $("#phao1").checked = !!o.phao && devOn;
+        renderSummary();
+        say(`Đã điền lại từ đơn ${o.code}. Kiểm tra rồi bấm Gửi đơn in.`, true);
+      }
+      saveDraft();
+    }
+    // Kéo thả file PDF/Word vào khung "Tài liệu in riêng"
+    const zone = $("#custom");
+    let dragDepth = 0;
+    const hasFiles = (e) => [...((e.dataTransfer && e.dataTransfer.types) || [])].includes("Files");
+    zone.addEventListener("dragenter", (e) => { if (!hasFiles(e)) return; e.preventDefault(); dragDepth++; zone.classList.add("dragging"); });
+    zone.addEventListener("dragover", (e) => { if (hasFiles(e)) e.preventDefault(); });
+    zone.addEventListener("dragleave", () => { if (--dragDepth <= 0) { dragDepth = 0; zone.classList.remove("dragging"); } });
+    zone.addEventListener("drop", (e) => {
+      if (!hasFiles(e)) return;
+      e.preventDefault(); dragDepth = 0; zone.classList.remove("dragging");
+      addFiles([...e.dataTransfer.files]);
+    });
+    ["dragover", "drop"].forEach((ev) => addEventListener(ev, (e) => { if (hasFiles(e)) e.preventDefault(); }));   // thả ngoài khung thì không bị trình duyệt mở file
+    /* ========== TAB VIÊN THUỐC (kiểu WinUI) ========== */
+    const seg = $("#seg"), pill = $("#pill"), PAD = 4;
+    const tabs = $$("[role=tab]", seg), panels = tabs.map((t) => $("#" + t.getAttribute("aria-controls")));
+    let tabNow = Math.max(0, ["#general", "#custom", "#history"].indexOf(location.hash));   // mở thẳng tab bằng #custom / #history
+    const place = (tab) => { pill.style.width = tab.offsetWidth + "px"; pill.style.transform = `translateX(${tab.offsetLeft}px)`; };
+    const anim = (el, frames, opts) => el.animate(frames, opts).finished.catch(() => {});  // bị hủy giữa chừng thì bỏ qua
+    const movePill = (tab) => morphPill(pill, tab);   // dùng chung với thanh điều hướng (app.js)
+    async function selectTab(i) {
+      if (i === tabNow) return;
+      const dir = i > tabNow ? 1 : -1, out = panels[tabNow], inn = panels[i];
+      tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+      tabNow = i;
+      movePill(tabs[i]);
+      // nội dung cũ mờ + trượt ra, nội dung mới trượt vào từ phía ngược lại
+      await anim(out, [{ opacity: 1, transform: "none", filter: "blur(0)" }, { opacity: 0, transform: `translateX(${-28 * dir}px)`, filter: "blur(6px)" }], { duration: dur(170), easing: "ease-in" });
+      if (tabNow !== i) return;   // người dùng đã bấm tab khác trong lúc chờ
+      out.hidden = true; inn.hidden = false;
+      if (inn.id === "history-panel") {
+        sub.place();   // tab con chỉ đo được kích thước khi đã hiện
+        flashOrderSkeleton();
+      }
+      anim(inn, [{ opacity: 0, transform: `translateX(${28 * dir}px)`, filter: "blur(6px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }], { duration: dur(340), easing: "cubic-bezier(.2,.8,.2,1)" });
+    }
+    tabs.forEach((t, k) => {
+      t.addEventListener("click", () => selectTab(k));
+      t.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const n = (k + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+        selectTab(n); tabs[n].focus();
+      });
+    });
+    // Trạng thái ban đầu (không animation)
+    panels.forEach((p, k) => { p.hidden = k !== tabNow; });
+    tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === tabNow)); t.tabIndex = k === tabNow ? 0 : -1; });
+    place(tabs[tabNow]);
+    if (["#general", "#custom", "#history"].includes(location.hash)) {
+      requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    }
+    document.fonts && document.fonts.ready.then(() => place(tabs[tabNow]));
+    addEventListener("resize", () => { pill.getAnimations().forEach((a) => a.cancel()); place(tabs[tabNow]); });
+    addEventListener("hashchange", () => {
+      const idx = ["#general", "#custom", "#history"].indexOf(location.hash);
+      if (idx >= 0) {
+        selectTab(idx);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+    /* ========== WIZARD STEPPER (FORM IN 3 BƯỚC) ========== */
+    let currentWizardStep = 1;
+    const wSteps = $$(".w-step", $("#wizard-stepper"));
+    const wPanes = [$("#w-pane-1"), $("#w-pane-2"), $("#w-pane-3")];
+    function updateConfirmOverview() {
+      const box = $("#confirm-overview");
+      if (!box) return;
+      box.replaceChildren();
+      const items = collect();
+      const name = $("#name").value.trim() || "(Chưa nhập)", cls = $("#cls").value.trim() || "?";
+      const note = $("#note").value.trim();
+      const pickup = $("#pickup-time") ? $("#pickup-time").value : "Sớm nhất có thể";
+      const uRow = h("div", "co-row");
+      uRow.append(h("span", "co-label", "Người nhận:"), h("strong", null, `${name} · Lớp ${cls}`));
+      box.append(uRow);
+      const pRow = h("div", "co-row");
+      pRow.append(h("span", "co-label", "⏰ Hẹn giờ lấy:"), h("strong", "co-pickup-time", pickup));
+      box.append(pRow);
+      const dRow = h("div", "co-row");
+      const dWrap = h("div", "co-docs");
+      items.forEach((it) => {
+        dWrap.append(h("span", "co-tag", `${it.subject} × ${it.qty}${typeLabel(it.subject, it.type) ? ` (${typeLabel(it.subject, it.type)})` : ""}`));
+      });
+      if (libFiles.length) {
+        libFiles.forEach((lf) => {
+          const sideTxt = lf.sides === "1" ? "1 mặt" : "2 mặt";
+          const finTxt = lf.finish || "Bấm ghim";
+          const typeTxt = lf.type === "CS" ? "Chỉnh sửa" : "Nguyên bản";
+          dWrap.append(h("span", "co-tag lib", `📁 ${lf.name} × ${lf.qty || 1} bản (${sideTxt}, ${finTxt}, ${typeTxt})`));
+        });
+      }
+      dRow.append(h("span", "co-label", "Tài liệu in:"), dWrap);
+      box.append(dRow);
+      if (note) {
+        const nRow = h("div", "co-row");
+        nRow.append(h("span", "co-label", "Yêu cầu riêng:"), h("span", "muted", note));
+        box.append(nRow);
+      }
+      if (devOn && $("#phao1").checked) {
+        const pRow = h("div", "co-row");
+        pRow.append(h("span", "co-label", "Tùy chọn:"), h("span", "co-tag", "In phao"));
+        box.append(pRow);
+      }
+    }
+    async function setWizardStep(targetStep) {
+      if (targetStep === currentWizardStep) return;
+      if (targetStep > currentWizardStep) {
+        if (currentWizardStep === 1) {
+          const items = collect();
+          if (!items.length && !libFiles.length) {
+            say("Vui lòng chọn ít nhất một môn học hoặc tệp từ kho.");
+            return;
+          }
+        } else if (currentWizardStep === 2) {
+          const name = $("#name").value.trim(), cls = $("#cls").value.trim();
+          if (!name || !cls) {
+            say("Vui lòng nhập họ tên và lớp.");
+            if (!name) $("#name").focus();
+            else $("#cls").focus();
+            return;
+          }
+        }
+      }
+      say(""); // xóa thông báo lỗi cũ
+      const outPane = wPanes[currentWizardStep - 1];
+      const inPane = wPanes[targetStep - 1];
+      const dir = targetStep > currentWizardStep ? 1 : -1;
+      currentWizardStep = targetStep;
+      wSteps.forEach((s, idx) => {
+        const stepNum = idx + 1;
+        s.classList.toggle("active", stepNum === currentWizardStep);
+        s.classList.toggle("completed", stepNum < currentWizardStep);
+        s.setAttribute("aria-selected", String(stepNum === currentWizardStep));
+      });
+      const l1 = $("#w-line-1"), l2 = $("#w-line-2");
+      if (l1) l1.classList.toggle("completed", currentWizardStep > 1);
+      if (l2) l2.classList.toggle("completed", currentWizardStep > 2);
+      if (targetStep === 3) {
+        updateConfirmOverview();
+      }
+      if (!isPerf()) {
+        await outPane.animate(
+          [{ opacity: 1, transform: "translateX(0)" }, { opacity: 0, transform: `translateX(${-20 * dir}px)` }],
+          { duration: 150, easing: "ease-in" }
+        ).finished.catch(() => {});
+      }
+      outPane.hidden = true;
+      inPane.hidden = false;
+      if (!isPerf()) {
+        inPane.animate(
+          [{ opacity: 0, transform: `translateX(${24 * dir}px)` }, { opacity: 1, transform: "none" }],
+          { duration: 250, easing: "cubic-bezier(.16, 1, .3, 1)" }
+        );
+      }
+      // Cuộn mượt lên đầu card để tối ưu trên mobile
+      const cardTop = $("#general").getBoundingClientRect().top + window.scrollY - 20;
+      window.scrollTo({ top: cardTop, behavior: "smooth" });
+    }
+    $("#to-step-2").addEventListener("click", () => setWizardStep(2));
+    $("#to-step-3").addEventListener("click", () => setWizardStep(3));
+    $("#back-to-step-1").addEventListener("click", () => setWizardStep(1));
+    $("#back-to-step-2").addEventListener("click", () => setWizardStep(2));
+    wSteps.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = parseInt(btn.dataset.step, 10);
+        if (target <= currentWizardStep || target === currentWizardStep + 1) {
+          setWizardStep(target);
+        }
+      });
+    });
+    restoreDraft(); syncAllSteppers018(); renderLib(); renderSummary(); renderFiles(); loadOrders(true); onLive(() => loadOrders(false)); sub.place();
+  </script>
+</body>
+</html>

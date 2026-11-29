@@ -1,0 +1,442 @@
+{
+  "lastUserSeq": 31,
+  "users": [],
+  "orders": [
+    {
+      "code": "#051126-00002",
+      "kind": "general",
+      "createdAt": "2026-11-05T06:53:33+00:00",
+      "status": "done",
+      "doneAt": "2026-11-16T10:12:41+00:00",
+      "printDay": "2026-11-05",
+      "forTomorrow": false,
+      "username": "HQuan",
+      "userId": "U0007",
+      "name": "nam than 94",
+      "cls": "9/4",
+      "note": "yêu cầu môn sinh phải có đáp án không có nhắn t",
+      "phao": true,
+      "items": [
+        {
+          "subject": "Sinh",
+          "qty": 1,
+          "type": "NB",
+          "price": 1000
+        },
+        {
+          "subject": "Công nghệ",
+          "qty": 1,
+          "type": "NB",
+          "price": 1000
+        }
+      ],
+      "libFiles": [],
+      "libPaths": [],
+      "subtotal": 2000,
+      "discount": 0,
+      "total": 2000
+    },
+    {
+      "code": "#051126-00004",
+      "kind": "general",
+      "createdAt": "2026-11-05T11:48:16+00:00",
+      "status": "done",
+      "doneAt": "2026-11-05T14:29:32+00:00",
+      "printDay": "2026-11-05",
+      "forTomorrow": false,
+      "username": "Fajiru",
+      "userId": "U0006",
+      "name": "Tô Bảo Nam",
+      "cls": "9/13",
+      "note": "",
+      "phao": false,
+      "items": [
+        {
+          "subject": "Lý",
+          "qty": 1,
+          "type": "NB",
+          "price": 1500
+        },
+        {
+          "subject": "Hóa",
+          "qty": 1,
+          "type": "NB",
+          "price": 2000
+        },
+        {
+          "subject": "Sinh",
+          "qty": 1,
+          "type": "NB",
+          "price": 2000
+        }
+      ],
+      "libFiles": [],
+      "libPaths": [],
+      "pickupTime": "Sớm nhất có thể",
+      "subtotal": 5500,
+      "discount": 0,
+      "total": 5500
+    },
+    {
+      "code": "#181126-00001",
+      "kind": "general",
+      "createdAt": "2026-11-18T13:50:00+00:00",
+      "status": "done",
+      "doneAt": "2026-11-19T05:33:53+00:00",
+      "printDay": "2026-11-18",
+      "forTomorrow": false,
+      "username": "votam_9a13",
+      "userId": "U0016",
+      "name": "Võ Tâm",
+      "cls": "9/13",
+      "note": "in 2 mặt nhỏ",
+      "phao": false,
+      "items": [
+        {
+          "subject": "Sử",
+          "qty": 1,
+          "type": "NB",
+          "price": 4000
+        }
+      ],
+      "libFiles": [],
+      "libPaths": [],
+      "pickupTime": "",
+      "subtotal": 4000,
+      "discount": 0,
+      "total": 4000
+    },
+    {
+      "code": "#181126-00002",
+      "kind": "general",
+      "createdAt": "2026-11-18T14:10:08+00:00",
+      "status": "done",
+      "doneAt": "2026-11-19T05:33:57+00:00",
+      "printDay": "2026-11-18",
+      "forTomorrow": false,
+      "username": "lamkhaivy_9a13",
+      "userId": "U0017",
+      "name": "Lâm Khải Vy",
+      "cls": "9/13",
+      "note": "Phần 1",
+      "phao": true,
+      "items": [
+        {
+          "subject": "Sử",
+          "qty": 1,
+          "type": "NB",
+          "price": 4000
+        }
+      ],
+      "libFiles": [],
+      "libPaths": [],
+      "pickupTime": "",
+      "subtotal": 4000,
+      "discount": 0,
+      "total": 4000
+    },
+    {
+      "code": "#181126-00003",
+      "kind": "general",
+      "createdAt": "2026-11-18T14:54:47+00:00",
+      "status": "done",
+      "doneAt": "2026-11-19T05:33:58+00:00",
+      "printDay": "2026-11-18",
+      "forTomorrow": true,
+      "username": "Fajiru",
+      "userId": "U0006",
+      "name": "Tô Bảo Nam",
+      "cls": "9/13",
+      "note": "",
+      "phao": true,
+      "items": [
+        {
+          "subject": "Sử",
+          "qty": 1,
+          "type": "NB",
+          "price": 4000
+        }
+      ],
+      "libFiles": [],
+      "libPaths": [],
+      "pickupTime": "",
+      "subtotal": 4000,
+      "discount": 4000,
+      "total": 0
+    },
+    {
+      "code": "#221126-00001",
+      "kind": "general",
+      "createdAt": "2026-11-22T14:57:54+00:00",
+      "status": "done",
+      "doneAt": "2026-11-22T15:14:47+00:00",
+      "printDay": "2026-11-22",
+      "forTomorrow": true,
+      "username": "votam_9a13",
+      "userId": "U0016",
+      "name": "Võ Tâm",
+      "cls": "9/13",
+      "phone": "",
+      "note": "",
+      "phao": true,
+      "items": [
+        {
+          "subject": "GDCD",
+          "qty": 1,
+          "type": "NB",
+          "price": 4500
+        }
+      ],
+      "libFiles": [],
+      "libPaths": [],
+      "pickupTime": "",
+      "subtotal": 4500,
+      "discount": 0,
+      "total": 4500,
+      "updatedAt": "2026-11-22T15:21:43+00:00"
+    },
+    {
+      "code": "#221126-00002",
+      "kind": "general",
+      "createdAt": "2026-11-22T14:58:02+00:00",
+      "status": "done",
+      "doneAt": "2026-11-22T15:14:49+00:00",
+      "printDay": "2026-11-22",
+      "forTomorrow": true,
+      "username": "Fajiru",
+      "userId": "U0006",
+      "name": "Tô Bảo Nam",
+      "cls": "9/13",
+      "phone": "",
+      "note": "",
+      "phao": true,
+      "items": [
+        {
+          "subject": "GDCD",
+          "qty": 1,
+          "type": "CS",
+          "price": 2500
+        }
+      ],
+      "libFiles": [],
+      "libPaths": [],
+      "pickupTime": "",
+      "subtotal": 2500,
+      "discount": 2500,
+      "total": 0
+    },
+    {
+      "code": "#221126-00003",
+      "kind": "general",
+      "createdAt": "2026-11-22T15:15:44+00:00",
+      "status": "done",
+      "doneAt": "2026-11-22T15:16:41+00:00",
+      "printDay": "2026-11-22",
+      "forTomorrow": true,
+      "username": "lambaongocnguyen_9a1",
+      "userId": "U0027",
+      "name": "Lâm Bảo Ngọc Nguyễn",
+      "cls": "9/1",
+      "phone": "",
+      "note": "",
+      "phao": true,
+      "items": [
+        {
+          "subject": "GDCD",
+          "qty": 1,
+          "type": "NB",
+          "price": 4500
+        }
+      ],
+      "libFiles": [],
+      "libPaths": [],
+      "pickupTime": "",
+      "subtotal": 4500,
+      "discount": 0,
+      "total": 4500
+    },
+    {
+      "code": "#221126-00004",
+      "kind": "general",
+      "createdAt": "2026-11-22T15:23:56+00:00",
+      "status": "done",
+      "doneAt": "2026-11-22T15:25:43+00:00",
+      "printDay": "2026-11-22",
+      "forTomorrow": true,
+      "username": "lamkhaivy_9a13",
+      "userId": "U0017",
+      "name": "Lâm Khải Vy",
+      "cls": "9/13",
+      "phone": "",
+      "note": "",
+      "phao": true,
+      "items": [
+        {
+          "subject": "GDCD",
+          "qty": 1,
+          "type": "NB",
+          "price": 4500
+        }
+      ],
+      "libFiles": [],
+      "libPaths": [],
+      "pickupTime": "",
+      "subtotal": 4500,
+      "discount": 0,
+      "total": 4500,
+      "updatedAt": "2026-11-22T15:25:58+00:00"
+    },
+    {
+      "code": "#241126-00001",
+      "kind": "general",
+      "createdAt": "2026-11-24T11:44:07+00:00",
+      "status": "done",
+      "doneAt": "2026-11-24T15:20:04+00:00",
+      "printDay": "2026-11-24",
+      "forTomorrow": false,
+      "username": "phamtuanvy_9a13",
+      "userId": "U0029",
+      "name": "Phạm Tuấn Vỹ",
+      "cls": "9/13",
+      "phone": "",
+      "note": "",
+      "phao": true,
+      "items": [
+        {
+          "subject": "Địa",
+          "qty": 1,
+          "type": "NB",
+          "price": 4500
+        }
+      ],
+      "libFiles": [],
+      "libPaths": [],
+      "pickupTime": "",
+      "subtotal": 4500,
+      "discount": 0,
+      "total": 4500,
+      "updatedAt": "2026-11-24T14:59:41+00:00"
+    },
+    {
+      "code": "#241126-00002",
+      "kind": "general",
+      "createdAt": "2026-11-24T12:22:43+00:00",
+      "status": "done",
+      "doneAt": "2026-11-24T15:20:03+00:00",
+      "printDay": "2026-11-24",
+      "forTomorrow": false,
+      "username": "Fajiru",
+      "userId": "U0006",
+      "name": "Tô Bảo Nam",
+      "cls": "9/13",
+      "phone": "",
+      "note": "",
+      "phao": true,
+      "items": [
+        {
+          "subject": "Địa",
+          "qty": 1,
+          "type": "NB",
+          "price": 4500
+        }
+      ],
+      "libFiles": [],
+      "libPaths": [],
+      "pickupTime": "",
+      "subtotal": 4500,
+      "discount": 4500,
+      "total": 0
+    },
+    {
+      "code": "#241126-00003",
+      "kind": "general",
+      "createdAt": "2026-11-24T12:32:43+00:00",
+      "status": "done",
+      "doneAt": "2026-11-24T15:20:02+00:00",
+      "printDay": "2026-11-24",
+      "forTomorrow": false,
+      "username": "khueminh_9a18",
+      "userId": "U0030",
+      "name": "Khuê Minh",
+      "cls": "9/13",
+      "phone": "",
+      "note": "",
+      "phao": true,
+      "items": [
+        {
+          "subject": "Địa",
+          "qty": 1,
+          "type": "NB",
+          "price": 4500
+        }
+      ],
+      "libFiles": [],
+      "libPaths": [],
+      "pickupTime": "",
+      "subtotal": 4500,
+      "discount": 0,
+      "total": 4500,
+      "updatedAt": "2026-11-24T15:00:02+00:00"
+    },
+    {
+      "code": "#241126-00004",
+      "kind": "general",
+      "createdAt": "2026-11-24T14:03:45+00:00",
+      "status": "done",
+      "doneAt": "2026-11-24T15:20:04+00:00",
+      "printDay": "2026-11-24",
+      "forTomorrow": false,
+      "username": "lambaongoc_9a1",
+      "userId": "U0031",
+      "name": "Lâm Bảo Ngọc",
+      "cls": "9/13",
+      "phone": "",
+      "note": "",
+      "phao": true,
+      "items": [
+        {
+          "subject": "Địa",
+          "qty": 1,
+          "type": "NB",
+          "price": 4500
+        }
+      ],
+      "libFiles": [],
+      "libPaths": [],
+      "pickupTime": "",
+      "subtotal": 4500,
+      "discount": 0,
+      "total": 4500,
+      "updatedAt": "2026-11-24T15:00:06+00:00"
+    }
+  ],
+  "sessions": {
+    "0c6895f3c3aca339919974a08e654e615ac9aca18ec8743011774bcd8eb94245": "Fajiru",
+    "ec402c7b36ea25fa79ccf44a1d6894cacbc3e09a41b8e1196b10a9435a306787": "Fajiru",
+    "10116709514f7b0f242539b2d091a7ddbb5f3bfba99c636a65c166a80b674dfa": "HQuan",
+    "87685229fd714521e58a5247136470e8c42212bf5b71328bed3e73ff948b7db2": "test_pickup_17938657",
+    "3481dc70cd169d6192b9b54c1358f798d574dd4c6d0d0c5c2350cf6cc207578f": "test_adm_1793866344",
+    "20a38f876ec0290ccd5c28a39808708dd501c8ba18ec2e8d23ea327ef338d71b": "test_adm_1793866412",
+    "da3dd691c48a909253720d0b8a5e18fac8d447a238f58ffcbf84f45395fecdc0": "Fajiru",
+    "ee8b74745389ef0f3b20b400aec2fa0631975cfaec0810345af470b0072055cf": "Fajiru",
+    "040423155e5c1cfcf499e47070c885141d6a1fb2aed3a458672caa8bec037a84": "Fajiru",
+    "c83caa0df3db0848771059908c681678bd417e6ef8305cd3bcdc43bb30f57fb1": "Fajiru",
+    "9f823c0c5aaf34dbf5bc915fa59864ecf57ff96cd5c4751195889eecfc6e852b": "Fajiru",
+    "0255f06f636b1d77a5f0aee34f9cfc6fa7ff0fcb91b72f1e07b2aef155c2dd81": "thanhvinh_9a4",
+    "ba1428d04be0fa0043d4f296443ee5a4afd3dda32036f877e3b11a05b2d51909": "tranquocan_9a8",
+    "54c458549951b04a51a7c52f388bd62e8eee1d2c0b551ddde990c70945120659": "Fajiru",
+    "d71c0d66a3c70bb99be1361bcd3ae4b6b0f105d600a8274c7948db20d5db4f6f": "Fajiru",
+    "92c0aa3a3600f3494117eaae71fc47d6af7dddb387fb7a1c52078df04c66d532": "Fajiru",
+    "a51e76a122707e1c271dc2858dac6ff61591ef6473fe8ffe34247032b0b9657c": "Fajiru",
+    "fe6fe423a85768a673474f1ff001dd1198004812b96cbc3fd3ef4ef40c31113f": "Fajiru",
+    "20e8ae2822fea5d369947234659653ee4a6225ffed673e32930692d012aef300": "Fajiru",
+    "c600a193db874b1d4d0d2adfcf96985048e0a87310451db094cead580c87fb20": "votam_9a13",
+    "7b2e7bea0a569b416b78ce1122cb37e134de26d7b6afba4e8ee010aec093679b": "lambaongocnguyen_9a1",
+    "6524604d914bf5942ce29376cfaef53711a469385d099c775b0a1190380d4007": "tamnguyen_9a13",
+    "20e667f86808645cc9b79058d264b4c6b4bc212cc08aad2628d96af81aaf4168": "phamtuanvy_9a13",
+    "7a1a20ff7f8ffc67df04dcd24a6c1918b22f329a2eeba12a3163aca7e975d32e": "Fajiru",
+    "66c6e72c9e4d282812b1d6df3a4e5db9ba716af184b863cc53dfd8b464790723": "khueminh_9a18",
+    "754cb5ad5f31649cb996966f288341a08785e9373c1fcff955e283af23c07b9e": "Fajiru",
+    "d580e16252c0f982da06a87ca8e4827a386b2b36a8deb0571cfcfb4a5de2d5de": "lambaongoc_9a1"
+  }
+}

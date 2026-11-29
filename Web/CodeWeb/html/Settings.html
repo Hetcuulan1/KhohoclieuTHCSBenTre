@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#101114">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Cài đặt</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/pages.css">
+  <link rel="stylesheet" href="/floating-nav.css">
+  <link rel="stylesheet" href="/unslop.css">
+</head>
+<body class="settings-page">
+  </div>
+  <div class="shell">
+    <main>
+      <header class="page-head">
+        <div class="eyebrow">Tùy chỉnh</div>
+        <h1>Cài đặt</h1>
+      </header>
+
+      <section style="display:grid;gap:8px" aria-label="Danh sách cài đặt">
+        <div class="setting">
+          <div>
+            <strong id="theme-title">Giao diện (Sáng / Tối)</strong>
+            <span class="muted" id="theme-desc">Chuyển đổi giao diện toàn trang giữa Chế độ Sáng và Chế độ Tối</span>
+          </div>
+          <div class="toggle">
+            <span id="theme-state">Tối</span>
+            <button type="button" class="switch" id="theme-switch" role="switch" aria-checked="false" aria-labelledby="theme-title"></button>
+          </div>
+        </div>
+
+        <div class="setting">
+          <div>
+            <strong id="perf-title">Chế độ tối ưu hiệu năng (Giảm animation)</strong>
+            <span class="muted" id="perf-desc">Tắt hiệu ứng nặng (blur, acrylic, bóng đổ, animation chuyển cảnh) và vô hiệu hóa intro khởi động</span>
+          </div>
+          <div class="toggle">
+            <span id="perf-state">Tắt</span>
+            <button type="button" class="switch" id="perf-switch" role="switch" aria-checked="false" aria-labelledby="perf-title"></button>
+          </div>
+        </div>
+
+        <div class="setting">
+          <div>
+            <strong>Thiết bị của bạn</strong>
+            <span class="muted" id="device-info">Đang kiểm tra...</span>
+          </div>
+          <button type="button" class="btn sm" id="perf-auto">Tự động theo thiết bị</button>
+        </div>
+
+        <div class="setting">
+          <div>
+            <strong id="dev-title">Development Mode</strong>
+            <span class="muted">Các tính năng mới đang được phát triển</span>
+          </div>
+          <div class="toggle">
+            <span id="dev-state">Tắt</span>
+            <button type="button" class="switch" id="dev-switch" role="switch" aria-checked="false" aria-labelledby="dev-title"></button>
+          </div>
+        </div>
+
+
+
+        <div class="setting">
+          <div>
+            <strong>Điều khoản dịch vụ &amp; Thỏa thuận (ToS / EULA)</strong>
+            <span class="muted">Xem quy định sử dụng và chính sách dịch vụ</span>
+          </div>
+          <a href="/terms" class="btn sm">Xem điều khoản</a>
+        </div>
+
+        <div class="setting">
+          <div>
+            <strong>Đóng góp ý kiến</strong>
+            <span class="muted">Gửi góp ý, báo lỗi hoặc đề xuất tính năng về hệ thống</span>
+          </div>
+          <button type="button" class="btn cyan" id="feedback-btn">Gửi góp ý</button>
+        </div>
+      </section>
+
+      <!-- Khung chân trang điều khoản & thỏa thuận -->
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <span>© 2026 Kho Học Liệu &amp; Thuê In · THCS Bến Tre</span>
+          <a href="/terms" class="footer-link">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+            <span>Điều khoản dịch vụ &amp; Thỏa thuận (ToS / EULA)</span>
+          </a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+  <script src="/floating-nav.js"></script>
+  <script>
+    /* ---- Giao diện Sáng / Tối (Light / Dark Mode) ---- */
+    const themeSw = $("#theme-switch");
+    function paintTheme() {
+      const isLight = Theme.isLight();
+      themeSw.setAttribute("aria-checked", String(isLight));
+      $("#theme-state").textContent = isLight ? "Sáng" : "Tối";
+    }
+    paintTheme();
+    themeSw.addEventListener("click", () => {
+      Theme.toggleWithReveal(themeSw);
+      paintTheme();
+    });
+    window.addEventListener("themechange", paintTheme);
+
+    /* ---- Chế độ tối ưu hiệu năng + nhận diện thiết bị ---- */
+    const perfSw = $("#perf-switch");
+    function paintPerf() {
+      const on = Device.perfOn(), manual = Device.choice() !== null;
+      perfSw.setAttribute("aria-checked", String(on));
+      $("#perf-state").textContent = on ? "Bật" : "Tắt";
+      const mode = manual
+        ? "Bạn đã chọn thủ công"
+        : (Device.autoPerf ? "Tự động bật cho thiết bị này" : "Tự động tắt (thiết bị đủ mạnh)");
+      $("#device-info").textContent = `${Device.label} · ${mode}`;
+      $("#perf-auto").disabled = !manual;
+    }
+    perfSw.addEventListener("click", () => {
+      const willOn = !Device.perfOn();
+      Device.setPerf(willOn);
+      if (willOn) {
+        try { localStorage.setItem("introSkipped", "1"); } catch {}
+      }
+      paintPerf();
+    });
+    $("#perf-auto").addEventListener("click", () => {
+      Device.setPerf(null);
+      if (Device.perfOn()) {
+        try { localStorage.setItem("introSkipped", "1"); } catch {}
+      }
+      paintPerf();
+    });
+    paintPerf();
+
+    /* ---- Góp ý ---- */
+    $("#feedback-btn").addEventListener("click", () => openFeedback());
+
+    /* ---- Development Mode ---- */
+    const sw = $("#dev-switch");
+    function apply(on) {
+      sw.setAttribute("aria-checked", String(on));
+      $("#dev-state").textContent = on ? "Bật" : "Tắt";
+      document.documentElement.dataset.devMode = on ? "on" : "off";   // các trang khác có thể đọc cờ này
+    }
+    apply(store.get("devMode", false) === true);
+    sw.addEventListener("click", async () => {
+      const on = sw.getAttribute("aria-checked") !== "true";
+      if (on) {
+        // Bật Dev Mode phải nhập đúng mật khẩu (kiểm tra ở server); tắt thì không cần
+        const ok = await askCode({ title: "Development Mode", desc: "Nhập mật khẩu để bật chế độ phát triển.", verify: verifyCode("dev") });
+        if (!ok) return;
+      }
+      store.set("devMode", on);
+      apply(on);
+    });
+  </script>
+</body>
+</html>

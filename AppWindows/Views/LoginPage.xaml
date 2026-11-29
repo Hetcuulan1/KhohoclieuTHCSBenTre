@@ -1,0 +1,579 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Kho_Học_Liệu.Views.LoginPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    NavigationCacheMode="Disabled">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Padding="32,28,32,36">
+            <Border
+                MaxWidth="500"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Padding="28"
+                Style="{StaticResource Win11CardStyle}">
+
+                <StackPanel Spacing="18">
+
+                    <!-- Brand Header -->
+                    <StackPanel Orientation="Horizontal" Spacing="14" HorizontalAlignment="Left">
+                        <Border
+                            Width="44"
+                            Height="44"
+                            CornerRadius="8"
+                            Background="{ThemeResource BrandAccentBrush}">
+                            <FontIcon
+                                Glyph="&#xE8F1;"
+                                FontSize="21"
+                                Foreground="{ThemeResource BrandAccentInkBrush}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel VerticalAlignment="Center" Spacing="3">
+                            <TextBlock
+                                Text="Kho Học Liệu &amp; Thuê In"
+                                Style="{ThemeResource SubtitleTextBlockStyle}"
+                                FontWeight="SemiBold" />
+                            <TextBlock
+                                Text="THCS Bến Tre · Cổng học tập Windows 11"
+                                Style="{ThemeResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Segmented Mode Switcher (Solid flat tabs, no gradients) -->
+                    <Border
+                        Background="{ThemeResource LayerFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="4">
+                        <Grid ColumnSpacing="6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Button
+                                x:Name="TabLoginButton"
+                                Grid.Column="0"
+                                Content="Đăng nhập"
+                                HorizontalAlignment="Stretch"
+                                Height="34"
+                                CornerRadius="4"
+                                BorderThickness="0"
+                                Click="TabLoginButton_Click" />
+                            <Button
+                                x:Name="TabRegisterButton"
+                                Grid.Column="1"
+                                Content="Đăng ký"
+                                HorizontalAlignment="Stretch"
+                                Height="34"
+                                CornerRadius="4"
+                                BorderThickness="0"
+                                Click="TabRegisterButton_Click" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Feedback / Error InfoBar -->
+                    <InfoBar
+                        x:Name="StatusInfoBar"
+                        IsOpen="False"
+                        IsClosable="True"
+                        CornerRadius="4" />
+
+                    <!-- ==================== LOGIN PANEL ==================== -->
+                    <StackPanel x:Name="LoginPanel" Spacing="14">
+
+                        <TextBox
+                            x:Name="LoginIdentityBox"
+                            Header="Mã tài khoản, Tên đăng nhập hoặc Email"
+                            PlaceholderText="Ví dụ: U0006, nguyenvanan_9a1 hoặc email..."
+                            CornerRadius="4"
+                            KeyDown="LoginInput_KeyDown" />
+
+                        <PasswordBox
+                            x:Name="LoginSecretBox"
+                            Header="Mật khẩu hoặc Passcode dự phòng"
+                            PlaceholderText="Nhập mật khẩu hoặc mã 4-8 chữ số"
+                            CornerRadius="4"
+                            KeyDown="LoginInput_KeyDown" />
+
+                        <HyperlinkButton
+                            x:Name="ForgotPasswordButton"
+                            Content="Quên mật khẩu?"
+                            Padding="0"
+                            HorizontalAlignment="Left"
+                            Click="ForgotPasswordButton_Click" />
+
+                        <Button
+                            x:Name="LoginSubmitButton"
+                            Style="{StaticResource AccentButtonStyle}"
+                            HorizontalAlignment="Stretch"
+                            Height="40"
+                            CornerRadius="4"
+                            Click="LoginSubmitButton_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                <ProgressRing
+                                    x:Name="LoginLoadingRing"
+                                    Width="16"
+                                    Height="16"
+                                    IsActive="False"
+                                    Visibility="Collapsed"
+                                    Foreground="{ThemeResource BrandAccentInkBrush}" />
+                                <FontIcon
+                                    x:Name="LoginButtonIcon"
+                                    Glyph="&#xE8D7;"
+                                    FontSize="14" />
+                                <TextBlock x:Name="LoginButtonText" Text="Đăng nhập" FontWeight="SemiBold" />
+                            </StackPanel>
+                        </Button>
+
+                        <Button
+                            x:Name="GuestContinueButton"
+                            HorizontalAlignment="Stretch"
+                            Height="38"
+                            CornerRadius="4"
+                            Click="GuestContinueButton_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                <FontIcon Glyph="&#xE77B;" FontSize="14" />
+                                <TextBlock Text="Tiếp tục với chế độ Khách (Chỉ xem)" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- ==================== REGISTER 3-STEP WIZARD ==================== -->
+                    <StackPanel x:Name="RegisterPanel" Spacing="14" Visibility="Collapsed">
+
+                        <!-- Step Indicator -->
+                        <StackPanel Spacing="6">
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock
+                                    x:Name="RegStepTitleText"
+                                    Grid.Column="0"
+                                    Text="Bước 1 / 3 — Thông tin học sinh"
+                                    Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                                <TextBlock
+                                    x:Name="RegStepPercentText"
+                                    Grid.Column="1"
+                                    Text="1/3"
+                                    Style="{ThemeResource CaptionTextBlockStyle}"
+                                    Foreground="{ThemeResource BrandAccentTextBrush}" />
+                            </Grid>
+                            <ProgressBar
+                                x:Name="RegStepProgressBar"
+                                Minimum="0"
+                                Maximum="100"
+                                Value="33"
+                                CornerRadius="4" />
+                        </StackPanel>
+
+                        <!-- STEP 1: Student Info -->
+                        <StackPanel x:Name="RegStep1Panel" Spacing="12">
+                            <TextBox
+                                x:Name="RegFullnameBox"
+                                Header="Họ và tên *"
+                                PlaceholderText="Ví dụ: Nguyễn Văn An"
+                                CornerRadius="4"
+                                TextChanged="RegStep1Input_TextChanged" />
+
+                            <Grid ColumnSpacing="12">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <ComboBox
+                                    x:Name="RegGradeCombo"
+                                    Grid.Column="0"
+                                    Header="Khối *"
+                                    HorizontalAlignment="Stretch"
+                                    CornerRadius="4"
+                                    SelectionChanged="RegGradeOrClass_Changed">
+                                    <ComboBoxItem Content="Khối 6" Tag="6" />
+                                    <ComboBoxItem Content="Khối 7" Tag="7" />
+                                    <ComboBoxItem Content="Khối 8" Tag="8" />
+                                    <ComboBoxItem Content="Khối 9" Tag="9" IsSelected="True" />
+                                    <ComboBoxItem Content="Khối 10" Tag="10" />
+                                    <ComboBoxItem Content="Khối 11" Tag="11" />
+                                    <ComboBoxItem Content="Khối 12" Tag="12" />
+                                </ComboBox>
+
+                                <NumberBox
+                                    x:Name="RegClassNoBox"
+                                    Grid.Column="1"
+                                    Header="Lớp *"
+                                    Minimum="1"
+                                    Maximum="20"
+                                    Value="1"
+                                    SpinButtonPlacementMode="Inline"
+                                    CornerRadius="4"
+                                    ValueChanged="RegClassNoBox_ValueChanged" />
+                            </Grid>
+
+                            <TextBox
+                                x:Name="RegPhoneBox"
+                                Header="Số điện thoại (Tùy chọn — Zalo nhận OTP)"
+                                PlaceholderText="09xxxxxxxx (có thể bỏ trống)"
+                                CornerRadius="4"
+                                TextChanged="RegPhoneBox_TextChanged" />
+
+                            <TextBox
+                                x:Name="RegEmailBox"
+                                Header="Email (Tùy chọn)"
+                                PlaceholderText="email@example.com"
+                                CornerRadius="4" />
+
+                            <PasswordBox
+                                x:Name="RegPasscodeBox"
+                                Header="Passcode đăng nhập nhanh (Tùy chọn, 4-8 chữ số)"
+                                PlaceholderText="Để trống nếu không dùng"
+                                MaxLength="8"
+                                CornerRadius="4" />
+
+                            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                <CheckBox
+                                    x:Name="RegAgreeTosCheck"
+                                    Content="Tôi đồng ý Điều khoản dịch vụ" />
+                                <HyperlinkButton
+                                    Content="Xem điều khoản"
+                                    Padding="2,0"
+                                    VerticalAlignment="Center"
+                                    Click="ViewTermsDialogButton_Click" />
+                            </StackPanel>
+
+                            <Button
+                                x:Name="BtnStep1Next"
+                                Content="Tiếp tục"
+                                Style="{StaticResource AccentButtonStyle}"
+                                HorizontalAlignment="Stretch"
+                                Height="38"
+                                CornerRadius="4"
+                                Click="BtnStep1Next_Click" />
+                        </StackPanel>
+
+                        <!-- STEP 2: Password Setup -->
+                        <StackPanel x:Name="RegStep2Panel" Spacing="12" Visibility="Collapsed">
+                            <Border
+                                Background="{ThemeResource LayerFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="12,9">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon
+                                        Glyph="&#xE77B;"
+                                        FontSize="14"
+                                        Foreground="{ThemeResource BrandAccentTextBrush}" />
+                                    <TextBlock
+                                        Text="Tên đăng nhập tự động:"
+                                        Style="{ThemeResource CaptionTextBlockStyle}"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        VerticalAlignment="Center" />
+                                    <TextBlock
+                                        x:Name="RegAutoUsernamePreview"
+                                        Text="@hs_9a1"
+                                        Style="{ThemeResource CaptionTextBlockStyle}"
+                                        FontWeight="SemiBold"
+                                        Foreground="{ThemeResource BrandAccentTextBrush}"
+                                        VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Primary Password Input + Strength -->
+                            <StackPanel x:Name="RegPwInputGroup" Spacing="10">
+                                <PasswordBox
+                                    x:Name="RegPasswordBox"
+                                    Header="Mật khẩu chính (tối thiểu 8 ký tự) *"
+                                    PlaceholderText="Nhập mật khẩu ít nhất 8 ký tự..."
+                                    CornerRadius="4"
+                                    PasswordChanged="RegPasswordBox_PasswordChanged" />
+
+                                <StackPanel Spacing="4">
+                                    <Grid>
+                                        <TextBlock
+                                            Text="Độ mạnh mật khẩu"
+                                            Style="{ThemeResource CaptionTextBlockStyle}"
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        <TextBlock
+                                            x:Name="PwStrengthLabel"
+                                            Text="Chưa nhập (tối thiểu 8 ký tự)"
+                                            HorizontalAlignment="Right"
+                                            Style="{ThemeResource CaptionTextBlockStyle}" />
+                                    </Grid>
+                                    <ProgressBar
+                                        x:Name="PwStrengthBar"
+                                        Minimum="0"
+                                        Maximum="100"
+                                        Value="0"
+                                        CornerRadius="4" />
+                                </StackPanel>
+
+                                <Button
+                                    x:Name="BtnLockPassword"
+                                    Content="Xác nhận mật khẩu"
+                                    HorizontalAlignment="Stretch"
+                                    Height="36"
+                                    CornerRadius="4"
+                                    Click="BtnLockPassword_Click" />
+                            </StackPanel>
+
+                            <!-- Locked Password Card + Confirm Input -->
+                            <StackPanel x:Name="RegPwLockedCard" Spacing="12" Visibility="Collapsed">
+                                <Border
+                                    Background="{ThemeResource LayerFillColorDefaultBrush}"
+                                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="4"
+                                    Padding="12,8">
+                                    <Grid>
+                                        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                            <FontIcon
+                                                Glyph="&#xE72E;"
+                                                FontSize="14"
+                                                Foreground="{ThemeResource StatusSuccessForegroundBrush}" />
+                                            <TextBlock
+                                                Text="Mật khẩu đã khóa"
+                                                Style="{ThemeResource BodyTextBlockStyle}" />
+                                        </StackPanel>
+                                        <Button
+                                            x:Name="BtnUnlockPassword"
+                                            Content="Thay đổi"
+                                            HorizontalAlignment="Right"
+                                            Padding="10,4"
+                                            CornerRadius="4"
+                                            Click="BtnUnlockPassword_Click" />
+                                    </Grid>
+                                </Border>
+
+                                <PasswordBox
+                                    x:Name="RegConfirmPasswordBox"
+                                    Header="Nhập lại mật khẩu *"
+                                    PlaceholderText="Nhập lại chính xác mật khẩu vừa tạo..."
+                                    CornerRadius="4"
+                                    PasswordChanged="RegConfirmPasswordBox_PasswordChanged" />
+
+                                <TextBlock
+                                    x:Name="PwMatchHintText"
+                                    Text="Vui lòng nhập lại mật khẩu để xác nhận."
+                                    Style="{ThemeResource CaptionTextBlockStyle}"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
+
+                            <Grid ColumnSpacing="10" Margin="0,4,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="2*" />
+                                </Grid.ColumnDefinitions>
+                                <Button
+                                    Grid.Column="0"
+                                    Content="Quay lại"
+                                    HorizontalAlignment="Stretch"
+                                    Height="38"
+                                    CornerRadius="4"
+                                    Click="BtnStep2Back_Click" />
+                                <Button
+                                    x:Name="BtnStep2Next"
+                                    Grid.Column="1"
+                                    Content="Tiếp tục"
+                                    Style="{StaticResource AccentButtonStyle}"
+                                    HorizontalAlignment="Stretch"
+                                    Height="38"
+                                    CornerRadius="4"
+                                    IsEnabled="False"
+                                    Click="BtnStep2Next_Click" />
+                            </Grid>
+                        </StackPanel>
+
+                        <!-- STEP 3: Review & Optional Zalo OTP -->
+                        <StackPanel x:Name="RegStep3Panel" Spacing="12" Visibility="Collapsed">
+                            <!-- Account Summary -->
+                            <Border
+                                Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="14">
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border
+                                        Grid.Column="0"
+                                        Width="44"
+                                        Height="44"
+                                        CornerRadius="22"
+                                        Background="{ThemeResource BrandAccentBrush}"
+                                        VerticalAlignment="Center">
+                                        <TextBlock
+                                            x:Name="SumAvatarInitials"
+                                            Text="HS"
+                                            FontWeight="SemiBold"
+                                            Foreground="{ThemeResource BrandAccentInkBrush}"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Spacing="3">
+                                        <TextBlock x:Name="SumFullnameText" Text="Học sinh" FontWeight="SemiBold" />
+                                        <TextBlock
+                                            x:Name="SumClassUsernameText"
+                                            Text="Khối 9 - Lớp 9/1 · @hs_9a1"
+                                            Style="{ThemeResource CaptionTextBlockStyle}"
+                                            Foreground="{ThemeResource BrandAccentTextBrush}" />
+                                        <TextBlock
+                                            x:Name="SumPhonePasscodeText"
+                                            Text="SĐT: Không cung cấp · Passcode: Không đặt"
+                                            Style="{ThemeResource CaptionTextBlockStyle}"
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <!-- Zalo OTP Box (Shown only when Phone is provided) -->
+                            <Border
+                                x:Name="RegOtpCardBorder"
+                                Style="{StaticResource Win11CompactCardStyle}"
+                                Background="{ThemeResource LayerFillColorDefaultBrush}">
+                                <StackPanel Spacing="10">
+                                    <Grid ColumnSpacing="8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                            <FontIcon Glyph="&#xE8BD;" FontSize="14" Foreground="{ThemeResource BrandAccentTextBrush}" />
+                                            <TextBlock Text="Xác thực OTP Zalo PC" FontWeight="SemiBold" />
+                                        </StackPanel>
+                                        <Border
+                                            x:Name="OtpStatusBadge"
+                                            Grid.Column="1"
+                                            CornerRadius="4"
+                                            Padding="8,3"
+                                            BorderThickness="1"
+                                            Background="{ThemeResource StatusWarningBackgroundBrush}"
+                                            BorderBrush="{ThemeResource StatusWarningBorderBrush}">
+                                            <TextBlock
+                                                x:Name="OtpStatusText"
+                                                Text="Chưa xác minh"
+                                                Style="{ThemeResource CaptionTextBlockStyle}"
+                                                Foreground="{ThemeResource StatusWarningForegroundBrush}" />
+                                        </Border>
+                                    </Grid>
+
+                                    <TextBlock
+                                        Text="Bấm gửi mã để nhận 6 chữ số OTP qua Zalo. Mã có hiệu lực trong 5 phút."
+                                        Style="{ThemeResource CaptionTextBlockStyle}"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        TextWrapping="Wrap" />
+
+                                    <Button
+                                        x:Name="BtnGenerateOtp"
+                                        HorizontalAlignment="Stretch"
+                                        CornerRadius="4"
+                                        Click="BtnGenerateOtp_Click">
+                                        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                            <ProgressRing
+                                                x:Name="OtpSendRing"
+                                                Width="14"
+                                                Height="14"
+                                                IsActive="False"
+                                                Visibility="Collapsed" />
+                                            <FontIcon Glyph="&#xE724;" FontSize="13" />
+                                            <TextBlock x:Name="BtnGenerateOtpText" Text="Gửi mã OTP qua Zalo" />
+                                        </StackPanel>
+                                    </Button>
+
+                                    <Grid ColumnSpacing="8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox
+                                            x:Name="RegOtpCodeBox"
+                                            Grid.Column="0"
+                                            PlaceholderText="Nhập mã OTP 6 chữ số"
+                                            MaxLength="6"
+                                            CornerRadius="4" />
+                                        <Button
+                                            x:Name="BtnVerifyOtp"
+                                            Grid.Column="1"
+                                            Content="Xác nhận OTP"
+                                            CornerRadius="4"
+                                            Click="BtnVerifyOtp_Click" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <Grid ColumnSpacing="10" Margin="0,4,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="2*" />
+                                </Grid.ColumnDefinitions>
+                                <Button
+                                    Grid.Column="0"
+                                    Content="Sửa lại"
+                                    HorizontalAlignment="Stretch"
+                                    Height="40"
+                                    CornerRadius="4"
+                                    Click="BtnStep3Back_Click" />
+                                <Button
+                                    x:Name="BtnSubmitRegister"
+                                    Grid.Column="1"
+                                    Style="{StaticResource AccentButtonStyle}"
+                                    HorizontalAlignment="Stretch"
+                                    Height="40"
+                                    CornerRadius="4"
+                                    Click="BtnSubmitRegister_Click">
+                                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                                        <ProgressRing
+                                            x:Name="RegSubmitRing"
+                                            Width="16"
+                                            Height="16"
+                                            IsActive="False"
+                                            Visibility="Collapsed"
+                                            Foreground="{ThemeResource BrandAccentInkBrush}" />
+                                        <TextBlock x:Name="BtnSubmitRegisterText" Text="Tạo tài khoản" FontWeight="SemiBold" />
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Clean 2-Column Footer (Never overlaps) -->
+                    <Border
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="0,1,0,0"
+                        Padding="0,12,0,0"
+                        Margin="0,4,0,0">
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                Grid.Column="0"
+                                Text="© 2026 Kho Học Liệu THCS Bến Tre"
+                                Style="{ThemeResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                TextTrimming="CharacterEllipsis"
+                                VerticalAlignment="Center" />
+                            <HyperlinkButton
+                                Grid.Column="1"
+                                Content="Điều khoản dịch vụ"
+                                Padding="4,2"
+                                VerticalAlignment="Center"
+                                Click="ViewTermsDialogButton_Click" />
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</Page>

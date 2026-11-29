@@ -1,0 +1,366 @@
+<!-- Lucian UX/UI Prompt #269 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#269 -->
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#101114">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/pages.css">
+  <link rel="stylesheet" href="/floating-nav.css">
+  <link rel="stylesheet" href="/unslop.css">
+</head>
+<body class="admin-page">
+  </div>
+  <div class="shell">
+    <header class="admin-head">
+      <div><div class="eyebrow">Quản trị</div><h1>Admin Dashboard</h1></div>
+      <div><button class="btn" id="refresh" type="button">Làm mới</button><button class="btn" id="exit" type="button">Thoát</button></div>
+    </header>
+    <p class="form-msg" id="msg" role="alert"></p>
+
+    <main class="stack">
+      <div class="search-row">
+        <input type="search" id="q" placeholder="Tìm theo tên, lớp (vd: 9/1), mã đơn..." aria-label="Tìm kiếm đơn và tài khoản" autocomplete="off">
+        <div class="filters" id="kinds" role="group" aria-label="Lọc loại đơn">
+          <button type="button" data-k="all" aria-pressed="true">Tất cả</button>
+          <button type="button" data-k="general" aria-pressed="false">Thường</button>
+          <button type="button" data-k="custom" aria-pressed="false">In riêng</button>
+        </div>
+      </div>
+      <p class="muted" id="q-count" style="margin:-8px 0 0" aria-live="polite"></p>
+      <div class="seg" id="seg" role="tablist" aria-label="Khu vực quản trị">
+        <span class="pill" aria-hidden="true"></span>
+        <button type="button" role="tab" aria-selected="true">Chờ in</button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1">Lịch sử tổng</button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1">Tài khoản</button>
+      </div>
+      <section class="card" id="p-pending"><div class="c-head"><h2>Đang xử lý</h2><button type="button" class="btn cyan sm" id="batch" title="Tải trọn bộ file đơn hàng (.zip) theo cấu trúc: Môn / Số lượng / Tên người đặt / File">📦 Tải trọn bộ file đơn hàng (.zip)</button></div><div id="pending"></div></section>
+      <section class="card" id="p-done" hidden><h2>Lịch sử tổng</h2><div id="done"></div></section>
+      <section class="card" id="p-users" hidden><h2>Các tài khoản đã đăng ký <span class="muted" id="u-count"></span></h2><div id="users"></div></section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+  <script src="/floating-nav.js"></script>
+  <script>
+    const code = sessionStorage.getItem("adminCode");
+    const currentUser = store.get("currentUser", null);
+    const isUserAdmin = currentUser && (currentUser.isAdmin || (currentUser.role || "").toLowerCase() === "admin");
+    if (!code && !isUserAdmin) {
+      location.replace("Home.html");
+    }
+    const AH = {
+      "X-Admin-Code": code || "",
+      ...(currentUser && currentUser.token ? { "x-auth-token": currentUser.token } : {})
+    };
+    const say = (t, ok) => { const m = $("#msg"); m.textContent = t; m.classList.toggle("ok", !!ok); };
+    const aapi = (path, opts = {}) => api(path, { ...opts, headers: { ...AH, ...(opts.headers || {}) } });
+    const aPost = (path, data = {}) => aapi(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+    const enc = encodeURIComponent;
+    let data = { users: [], orders: [] };
+    let adminSkTimer = null;
+    function flashAdminSkeleton() {
+      clearTimeout(adminSkTimer);
+      renderSkeleton($("#pending"), { type: "orders", count: 2 });
+      renderSkeleton($("#done"), { type: "orders", count: 2 });
+      renderSkeleton($("#users"), { type: "users", count: 3 });
+      adminSkTimer = setTimeout(() => render(), 300);
+    }
+    const seg = initSeg($("#seg"), [$("#p-pending"), $("#p-done"), $("#p-users")], 0, () => flashAdminSkeleton());
+    const tabs = $$("[role=tab]", $("#seg"));
+
+    async function download(order, index, file) {
+      try {
+        const res = await fetch(`/api/admin/files/${order.code.slice(1)}/${index}`, { headers: AH });
+        if (!res.ok) throw new Error("Không tải được tệp.");
+        const url = URL.createObjectURL(await res.blob());
+        const a = h("a"); a.href = url; a.download = file.name; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      } catch (err) { say(err.message); }
+    }
+
+    // Admin bấm "Hoàn thành": đơn rời khu "Chờ in" sang "Lịch sử tổng"; trang người dùng tự đổi trạng thái qua WebSocket
+    async function markDone(order, btn) {
+      btn.disabled = true;
+      try { await aPost(`/api/admin/orders/${order.code.slice(1)}/done`); await load(); }
+      catch (err) { say(err.message); btn.disabled = false; }
+    }
+
+    function adminEditOrder(order) {
+      openEditOrderModal(order, {
+        admin: true,
+        adminHeaders: AH,
+        onSaved: async (updated) => {
+          say(`Đã lưu chỉnh sửa đơn ${updated.code}.`, true);
+          await load();
+        },
+        onDeleted: async (deleted) => {
+          say(`Đã xoá đơn ${deleted.code}.`, true);
+          await load();
+        },
+      });
+    }
+
+    function adminDeleteOrder(order) {
+      confirmDeleteOrder(order, {
+        admin: true,
+        adminHeaders: AH,
+        onDeleted: async () => {
+          say(`Đã xoá đơn ${order.code}.`, true);
+          await load();
+        },
+      });
+    }
+
+    const cardOpts = { admin: true, onDone: markDone, onDownload: download, onEdit: adminEditOrder, onDelete: adminDeleteOrder };
+
+    /* ---------- Tìm kiếm & lọc (không phân biệt hoa/thường, bỏ dấu tiếng Việt) ---------- */
+    let query = "", kind = "all";
+    const norm = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/đ/g, "d").trim();
+    function matches(o) {
+      if (kind !== "all" && o.kind !== kind) return false;
+      const q = norm(query).replace(/^#/, "");
+      if (!q) return true;
+      if (/^\d{1,2}\/\d{1,2}$/.test(q)) return norm(o.cls) === q;          // gõ "9/1" thì khớp đúng lớp 9/1 (không lẫn 9/10)
+      return [o.name, o.cls, o.code, o.username, o.userId].some((f) => norm(f).replace(/^#/, "").includes(q));
+    }
+    const userMatches = (u) => { const q = norm(query); return !q || norm(u.username).includes(q) || norm(u.id).includes(q); };
+    $("#q").addEventListener("input", (e) => { query = e.target.value; render(); });
+    $$("#kinds button").forEach((b) => b.addEventListener("click", () => {
+      kind = b.dataset.k;
+      $$("#kinds button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      render();
+    }));
+
+    // DEMO tải hàng loạt: gom tệp các đơn đang chờ (theo bộ lọc hiện tại) thành 1 file .zip
+    $("#batch").addEventListener("click", async () => {
+      const codes = data.orders.filter((o) => o.status !== "done" && matches(o)).map((o) => o.code);
+      if (!codes.length) return say("Không có đơn nào để tải.");
+      const btn = $("#batch");
+      btn.disabled = true; say("Đang tạo file .zip...", true);
+      try {
+        const res = await fetch("/api/admin/batch-download", { method: "POST", headers: { ...AH, "Content-Type": "application/json" }, body: JSON.stringify({ codes }) });
+        if (!res.ok) { let d = ""; try { d = (await res.json()).detail; } catch { /* không phải JSON */ } throw new Error(typeof d === "string" && d ? d : "Không tải được."); }
+        const url = URL.createObjectURL(await res.blob());
+        const a = h("a"); a.href = url; a.download = (/filename="([^"]+)"/.exec(res.headers.get("Content-Disposition") || "") || [])[1] || "don-in.zip"; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        say(`Đã tải ${codes.length} đơn (kèm danh-sach-don.txt).`, true);
+      } catch (err) { say(err.message); }
+      finally { btn.disabled = false; }
+    });
+
+    function render() {
+      const shown = data.orders.filter(matches);
+      const pending = shown.filter((o) => o.status !== "done").reverse();   // cũ nhất lên đầu (hàng đợi)
+      const done = shown.filter((o) => o.status === "done");
+      const users = data.users.filter(userMatches);
+      $("#q-count").textContent = query.trim() || kind !== "all" ? `${shown.length}/${data.orders.length} đơn · ${users.length}/${data.users.length} tài khoản khớp` : "";
+      tabs[0].textContent = `Chờ in (${pending.length})`;
+      seg.place();
+      const pbox = $("#pending"); pbox.replaceChildren();
+      if (!pending.length) pbox.append(h("p", "muted", "Không có đơn nào đang chờ in."));
+      pending.forEach((o) => pbox.append(orderCard(o, cardOpts)));
+      renderByDay($("#done"), done, (o) => orderCard(o, cardOpts), "Chưa có đơn nào hoàn thành.");
+
+      $("#u-count").textContent = `(${users.length})`;
+      const ubox = $("#users"); ubox.replaceChildren();
+      if (!users.length) ubox.append(h("p", "muted", "Không có tài khoản nào."));
+      users.forEach((u) => {
+        const card = h("article", "a-card"), btn = h("button", "btn", "Chi tiết");
+        btn.type = "button"; btn.addEventListener("click", () => openUser(u.username));
+        
+        const info = h("div", "a-card-info");
+        info.append(
+          h("strong", null, `${u.username} (${u.id || ""})`),
+          h("span", "muted a-card-sub", `${u.fullname || "Chưa đặt tên"} · Lớp ${u.class || "?"} · Đã chi: ${fmt(u.spent || 0)}`)
+        );
+
+        const actions = h("div", "a-card-actions");
+        
+        // Checkbox phân quyền Admin
+        const adminLabel = h("label", "admin-role-toggle");
+        adminLabel.title = "Phân quyền Quản trị viên (Admin)";
+        const adminCheck = h("input", "admin-role-check");
+        adminCheck.type = "checkbox";
+        const isAdm = Boolean(u.isAdmin || (u.role && u.role.toLowerCase() === "admin"));
+        adminCheck.checked = isAdm;
+        const adminText = h("span", "admin-role-text" + (isAdm ? " is-admin" : ""), isAdm ? "Admin" : "Học sinh");
+        adminLabel.append(adminCheck, adminText);
+
+        adminCheck.addEventListener("change", async (e) => {
+          e.stopPropagation();
+          const targetState = adminCheck.checked;
+          adminCheck.disabled = true;
+          try {
+            await aPost(`/api/admin/users/${enc(u.username)}/role`, {
+              role: targetState ? "admin" : "Học sinh",
+              isAdmin: targetState
+            });
+            u.isAdmin = targetState;
+            u.role = targetState ? "admin" : "Học sinh";
+            adminText.textContent = targetState ? "Admin" : "Học sinh";
+            adminText.classList.toggle("is-admin", targetState);
+            say(`Đã ${targetState ? "cấp quyền Admin cho" : "hủy quyền Admin của"} tài khoản ${u.username}.`, true);
+          } catch (err) {
+            adminCheck.checked = !targetState;
+            say(err.message);
+          } finally {
+            adminCheck.disabled = false;
+          }
+        });
+
+        actions.append(adminLabel, btn);
+        card.append(info, actions);
+        ubox.append(card);
+      });
+    }
+
+    async function load(showSk = false) {
+      say("");
+      if (showSk) {
+        renderSkeleton($("#pending"), { type: "orders", count: 2 });
+        renderSkeleton($("#done"), { type: "orders", count: 2 });
+        renderSkeleton($("#users"), { type: "users", count: 3 });
+      }
+      const t0 = performance.now();
+      try {
+        data = await aapi("/api/admin/data");
+        if (showSk) {
+          const wait = Math.max(0, 300 - (performance.now() - t0));
+          if (wait) await new Promise((r) => setTimeout(r, wait));
+        }
+        render();
+      }
+      catch (err) {
+        if (err.status === 401) { sessionStorage.removeItem("adminCode"); location.replace("Home.html"); return; }
+        say(err.message);
+      }
+    }
+
+    /* ---------- Modal chi tiết tài khoản ---------- */
+    async function openUser(username) {
+      const dlg = h("dialog", "code-dialog admin-dialog"), body = h("div");
+      dlg.append(body);
+      document.body.append(dlg);
+      dlg.addEventListener("close", () => dlg.remove());
+      dlg.showModal();
+      renderSkeleton(body, { type: "profile" });
+      const sec = (title, ...kids) => { const s = h("section", "m-sec"); s.append(h("h3", null, title), ...kids); return s; };
+      const lines = (arr, empty) => { const d = h("div", "m-list"); if (!arr.length) d.append(h("div", "muted", empty)); arr.forEach((t) => d.append(h("div", null, t))); return d; };
+
+      async function refresh(note = "") {
+        let d;
+        try { d = await aapi(`/api/admin/users/${enc(username)}`); }
+        catch (err) { body.replaceChildren(h("p", "form-msg", err.message)); return; }
+        const p = d.profile, msg = h("p", note ? "form-msg ok" : "form-msg", note);
+        const close = h("button", "btn", "Đóng");
+        close.type = "button"; close.addEventListener("click", () => dlg.close());
+        const head = h("div", "m-head"); head.append(h("h2", null, p.username), close);
+
+        const info = sec("Thông tin cá nhân", ...[
+          `Mã người dùng: ${p.id}`, `Họ tên: ${p.fullname}`, `Lớp: ${p.class}`, `Email: ${p.email}`, `Số điện thoại: ${p.phone || "(không có)"}`,
+          `Ngày đăng ký: ${fmtDate(p.createdAt)}`, p.mustChangePassword ? "Trạng thái: cần đổi mật khẩu khi đăng nhập" : "Trạng thái: bình thường",
+        ].map((t) => h("div", null, t)));
+
+        // Voucher: 1 đơn vị = 100đ, tự trừ vào tiền in
+        const vrow = h("div", "v-row");
+        vrow.innerHTML = '<div class="stepper"><button type="button" data-step="-1" aria-label="Giảm">−</button><input type="number" min="1" max="100000" value="1" aria-label="Số voucher"><button type="button" data-step="1" aria-label="Tăng">+</button></div>';
+        const add = h("button", "btn cyan", "Thêm Voucher");
+        add.type = "button";
+        add.addEventListener("click", async () => {
+          const n = parseInt($("input", vrow).value, 10);
+          if (!(n >= 1)) return void (msg.textContent = "Nhập số voucher từ 1 trở lên.");
+          try { await aPost(`/api/admin/users/${enc(username)}/voucher`, { amount: n }); await refresh(`Đã thêm ${n} voucher (+${fmt(n * 100)}).`); }
+          catch (err) { msg.className = "form-msg"; msg.textContent = err.message; }
+        });
+        vrow.append(add);
+        const voucher = sec("Voucher", h("div", null, `Hiện có: ${p.voucher} voucher (= ${fmt(p.voucher * 100)} tiền in)`), vrow);
+
+        const logins = sec("Lịch sử đăng nhập", lines(d.loginHistory.map(fmtDate), "Chưa có lượt đăng nhập nào."));
+        const downloads = sec("Lịch sử tải file", lines(d.downloadHistory.map((x) => `${fmtDate(x.at)} — ${x.name}`), "Chưa tải file nào."));
+        const obox = h("div");
+        renderByDay(obox, d.orders, (o) => orderCard(o, {
+          admin: true,
+          onDone: async (ord, btn) => { await markDone(ord, btn); await refresh(); },
+          onDownload: download,
+          onEdit: (ord) => openEditOrderModal(ord, {
+            admin: true,
+            adminHeaders: AH,
+            onSaved: async () => { await refresh("Đã cập nhật đơn in."); await load(); },
+            onDeleted: async () => { await refresh("Đã xoá đơn in."); await load(); },
+          }),
+          onDelete: (ord) => confirmDeleteOrder(ord, {
+            admin: true,
+            adminHeaders: AH,
+            onDeleted: async () => { await refresh("Đã xoá đơn in."); await load(); },
+          }),
+        }), "Chưa có đơn in nào.");
+        const orders = sec("Lịch sử đơn in", obox);
+
+        const act = (label, cls, confirmText, fn) => {
+          const b = h("button", `btn ${cls}`, label);
+          b.type = "button";
+          b.addEventListener("click", () => {
+            showWinDialog({
+              title: label,
+              desc: confirmText,
+              icon: cls && cls.includes("danger") ? "error" : "warning",
+              okText: label,
+              cancelText: "Hủy",
+              dangerOk: Boolean(cls && cls.includes("danger")),
+              onOk: async () => {
+                try { await fn(); } catch (err) { msg.className = "form-msg"; msg.textContent = err.message; }
+              }
+            });
+          });
+          return b;
+        };
+        const delAccBtn = h("button", "btn danger", "Xóa tài khoản");
+        delAccBtn.type = "button";
+        delAccBtn.addEventListener("click", () => {
+          openLucianDeleteAccountModal({
+            fullname: d.fullname || username,
+            username,
+            onConfirm: async () => {
+              await aapi(`/api/admin/users/${enc(username)}`, { method: "DELETE" });
+              dlg.close();
+              await load();
+            }
+          });
+        });
+        const actions = h("div", "dlg-actions wrap");
+        actions.append(
+          act("Reset mật khẩu", "", `Đặt mật khẩu của "${username}" về 0 và bắt đổi mật khẩu ở lần đăng nhập tới?`,
+            async () => { await aPost(`/api/admin/users/${enc(username)}/reset-password`); await refresh('Đã reset mật khẩu về "0". Người dùng sẽ phải đổi mật khẩu khi đăng nhập.'); }),
+          act("Đặt lại tài khoản", "", `Đặt lại tài khoản "${username}"? Voucher về 0, xóa lịch sử đăng nhập và tải file, đăng xuất mọi thiết bị. Thông tin cá nhân và đơn in được giữ nguyên.`,
+            async () => { await aPost(`/api/admin/users/${enc(username)}/reset-account`); await refresh("Đã đặt lại tài khoản."); }),
+          delAccBtn);
+
+        body.replaceChildren(head, msg, info, voucher, logins, orders, downloads, actions);
+      }
+      await refresh();
+    }
+
+    $("#refresh").addEventListener("click", () => load(true));
+    $("#exit").addEventListener("click", () => {
+      showWinDialog({
+        title: "Thoát quản trị",
+        desc: "Bạn có chắc chắn muốn rời khỏi bảng điều khiển Quản trị không?",
+        icon: "warning",
+        okText: "Thoát",
+        cancelText: "Ở lại",
+        onOk: () => { sessionStorage.removeItem("adminCode"); location.href = "/"; }
+      });
+    });
+    load(true);
+    onLive(() => load(false));   // có đơn mới / đổi trạng thái là tự cập nhật
+  </script>
+</body>
+</html>

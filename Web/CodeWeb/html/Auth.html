@@ -1,0 +1,1203 @@
+<!-- Lucian UX/UI Prompt #244 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#244 -->
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#101114">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Đăng nhập &amp; Đăng ký</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/pages.css">
+  <link rel="stylesheet" href="/floating-nav.css">
+  <link rel="stylesheet" href="/unslop.css">
+</head>
+<body class="auth-page">
+  <div class="auth-wrap">
+    <main class="card auth-card" id="auth-card" data-view="login">
+      <div class="seg auth-seg" id="auth-seg" role="tablist" aria-label="Chọn Đăng nhập hoặc Đăng ký">
+        <span class="pill" id="auth-pill" aria-hidden="true"></span>
+        <button type="button" role="tab" id="auth-tab-login" data-view="login" aria-controls="login-form" aria-selected="true">Đăng nhập</button>
+        <button type="button" role="tab" id="auth-tab-register" data-view="register" aria-controls="register-form" aria-selected="false" tabindex="-1">Đăng ký</button>
+      </div>
+      <!-- Form Đăng nhập (Lucian #244 Form validation that takes you to errors) -->
+      <form id="login-form" class="ux u244" novalidate aria-label="Form đăng nhập">
+        <h2>Đăng nhập</h2>
+        <div class="u244-sm" id="login-u244-sm" role="alert">
+          <div>
+            <div class="u244-sb">
+              <b><i>!</i><span class="u244-ct" id="login-u244-ct"></span></b>
+              <ul id="login-u244-ul"></ul>
+            </div>
+          </div>
+        </div>
+        <div class="field u244-fd" id="fd-login-identity">
+          <label for="identity">Mã tài khoản / Tên đăng nhập</label>
+          <div class="u244-bx">
+            <input id="identity" class="u244-in" name="identity" autocomplete="username" placeholder="ID0001" aria-describedby="ms-login-identity" required>
+            <span class="u244-ok" aria-hidden="true"></span>
+          </div>
+          <div class="u244-ms"><div><span id="ms-login-identity">Vui lòng nhập Mã tài khoản hoặc Tên đăng nhập</span></div></div>
+        </div>
+        <div class="field u244-fd" id="fd-login-secret">
+          <label for="secret">Mật khẩu / OTP</label>
+          <div class="reg-pw-wrap u244-bx has-eye">
+            <input id="secret" class="u244-in" name="secret" type="password" autocomplete="current-password" placeholder="Mật khẩu" aria-describedby="ms-login-secret" required>
+            <span class="u244-ok" aria-hidden="true"></span>
+            <button type="button" class="reg-eye-btn" id="btn-eye-login" aria-label="Hiện/Ẩn mật khẩu" aria-pressed="false" tabindex="-1">
+              <svg class="eye-svg-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-svg-closed" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22"/></svg>
+            </button>
+          </div>
+          <div class="u244-ms"><div><span id="ms-login-secret">Vui lòng nhập mật khẩu hoặc mã OTP</span></div></div>
+        </div>
+        <div class="row">
+          <button type="button" class="link-btn" id="forgot">Quên mật khẩu?</button>
+        </div>
+        <button class="btn primary u244-go" type="submit" id="btn-login-submit">Đăng nhập</button>
+        <p class="form-msg" role="alert"></p>
+      </form>
+      <!-- Form Đăng ký (Wizard Stepper 3 Bước + Lucian #244) -->
+      <form id="register-form" class="ux u244" novalidate aria-label="Form đăng ký">
+        <h2>Đăng ký tài khoản</h2>
+
+        <!-- Thanh tiến trình Wizard Stepper bo góc tinh tế -->
+        <div class="reg-stepper" id="reg-stepper" aria-label="Tiến trình đăng ký">
+          <div class="reg-step-item active" data-step="1">
+            <span class="reg-step-badge">1</span>
+            <span class="reg-step-text">Thông tin</span>
+          </div>
+          <div class="reg-step-divider" data-line="1"></div>
+          <div class="reg-step-item" data-step="2">
+            <span class="reg-step-badge">2</span>
+            <span class="reg-step-text">Bảo mật</span>
+          </div>
+          <div class="reg-step-divider" data-line="2"></div>
+          <div class="reg-step-item" data-step="3">
+            <span class="reg-step-badge">3</span>
+            <span class="reg-step-text">Xác nhận</span>
+          </div>
+        </div>
+        <div class="u244-sm" id="reg-u244-sm" role="alert">
+          <div>
+            <div class="u244-sb">
+              <b><i>!</i><span class="u244-ct" id="reg-u244-ct"></span></b>
+              <ul id="reg-u244-ul"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- BƯỚC 1: Thông tin học sinh -->
+        <div class="reg-pane active" id="pane-1">
+          <div class="field u244-fd" id="fd-reg-fullname">
+            <label for="reg-fullname">Họ và tên <span class="req-star">*</span></label>
+            <div class="u244-bx">
+              <input id="reg-fullname" class="u244-in" name="fullname" autocomplete="name" placeholder="Nguyễn Văn An" aria-describedby="ms-reg-fullname" required>
+              <span class="u244-ok" aria-hidden="true"></span>
+            </div>
+            <div class="u244-ms"><div><span id="ms-reg-fullname">Vui lòng nhập họ và tên đầy đủ (tối thiểu 2 ký tự)</span></div></div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="field">
+              <label for="reg-grade">Khối lớp <span class="req-star">*</span></label>
+              <select id="reg-grade" name="grade" required>
+                <option value="6">Khối 6</option>
+                <option value="7">Khối 7</option>
+                <option value="8">Khối 8</option>
+                <option value="9" selected>Khối 9</option>
+                <option value="10">Khối 10</option>
+                <option value="11">Khối 11</option>
+                <option value="12">Khối 12</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="reg-class-no">Lớp</label>
+              <div class="stepper" id="reg-class-stepper" style="height: 40px;">
+                <button type="button" id="btn-class-dec" aria-label="Giảm lớp">−</button>
+                <input id="reg-class-no" name="class_no" type="number" min="1" max="20" value="1" aria-label="Số thứ tự lớp" style="font-weight: 600;">
+                <button type="button" id="btn-class-inc" aria-label="Tăng lớp">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field u244-fd" id="fd-reg-phone">
+            <label for="reg-phone">Số điện thoại (Tùy chọn — Zalo nhận OTP)</label>
+            <div class="u244-bx">
+              <input id="reg-phone" class="u244-in" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxx (có thể bỏ trống)" aria-describedby="ms-reg-phone">
+              <span class="u244-ok" aria-hidden="true"></span>
+            </div>
+            <div class="u244-ms"><div><span id="ms-reg-phone">Nếu nhập SĐT Việt Nam (VD: 0978033152), hệ thống sẽ gửi OTP qua Zalo</span></div></div>
+          </div>
+
+          <div class="field u244-fd" id="fd-reg-passcode">
+            <label for="reg-passcode">Mã OTP (Tùy chọn)</label>
+            <div class="reg-pw-wrap u244-bx has-eye">
+              <input id="reg-passcode" class="u244-in" name="passcode" type="password" inputmode="numeric" placeholder="Mã OTP (nếu có)" maxlength="8" aria-describedby="ms-reg-passcode">
+              <span class="u244-ok" aria-hidden="true"></span>
+              <button type="button" class="reg-eye-btn" id="btn-eye-otp" aria-label="Hiện/Ẩn mã OTP" aria-pressed="false" tabindex="-1">
+                <svg class="eye-svg-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-svg-closed" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22"/></svg>
+              </button>
+            </div>
+            <div class="u244-ms"><div><span id="ms-reg-passcode">Mã OTP gồm 4 đến 8 chữ số (hoặc để trống nếu không có)</span></div></div>
+            <small style="display: block; margin-top: 4px; color: #8fa0be; font-size: 12px;">Phương thức đăng nhập nhanh / dự phòng.</small>
+          </div>
+
+          <button type="button" class="u244-ag" id="reg-agree-tos" role="checkbox" aria-checked="false">
+            <i aria-hidden="true"></i>
+            <span>Tôi đồng ý với Điều khoản dịch vụ &amp; Thỏa thuận (ToS / EULA)</span>
+          </button>
+
+          <p class="form-msg" id="msg-step-1" role="alert"></p>
+          <div class="reg-btn-single">
+            <button type="button" class="btn primary" id="btn-next-step1">
+              <span>Tiếp tục</span>
+              <span class="btn-arrow" style="margin-left: 6px;">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BƯỚC 2: Thiết lập bảo mật (Cụm Password UX 3-trong-1 + Lucian #244) -->
+        <div class="reg-pane" id="pane-2">
+          <!-- Ô nhập mật khẩu chính (Field 1) -->
+          <div class="reg-pw-main-box" id="reg-pw-main-box">
+            <div class="field u244-fd" id="fd-reg-password">
+              <label for="reg-password">Mật khẩu <span class="req-star">*</span></label>
+              <div class="reg-pw-wrap u244-bx has-eye">
+                <input id="reg-password" class="u244-in" name="password" type="password" autocomplete="new-password" placeholder="Tối thiểu 6 ký tự" aria-describedby="ms-reg-password" required>
+                <span class="u244-ok" aria-hidden="true"></span>
+                <button type="button" class="reg-eye-btn" id="btn-eye-1" aria-label="Hiện/Ẩn mật khẩu" tabindex="-1">
+                  <svg class="eye-svg-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="eye-svg-closed" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22"/></svg>
+                </button>
+              </div>
+              <div class="u244-ms"><div><span id="ms-reg-password">Mật khẩu phải có tối thiểu 6 ký tự</span></div></div>
+            </div>
+
+            <!-- Strength Meter (Thanh đo độ mạnh) -->
+            <div class="reg-meter" id="reg-meter">
+              <div class="reg-meter-track">
+                <div class="reg-meter-bar" id="reg-meter-bar"></div>
+              </div>
+              <div class="reg-meter-labels">
+                <span class="reg-meter-text" id="reg-meter-text">Chưa nhập</span>
+                <span class="reg-meter-rule" id="reg-meter-rule">Tối thiểu 6 ký tự</span>
+              </div>
+            </div>
+
+            <!-- Nút Xác nhận mật khẩu khi đạt chuẩn -->
+            <div class="reg-lock-row">
+              <button type="button" class="btn cyan sm" id="btn-lock-pw">
+                <span>Xác nhận mật khẩu</span>
+                <span class="btn-arrow" style="margin-left: 4px;">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Thẻ tóm tắt khi ô 1 thu gọn (Collapsed Card kèm nút Thay đổi) -->
+          <div class="reg-pw-card" id="reg-pw-card" style="display: none;">
+            <div class="reg-card-left">
+              <span style="font-size: 16px;">🔒</span>
+              <div>
+                <div class="reg-card-dots" id="reg-card-dots">••••••••</div>
+                <small class="reg-card-badge" id="reg-card-badge">Mật khẩu đạt chuẩn</small>
+              </div>
+            </div>
+            <button type="button" class="btn sm" id="btn-edit-pw">Thay đổi</button>
+          </div>
+
+          <!-- Ô Nhập lại mật khẩu (Slide Reveal) -->
+          <div class="reg-confirm-box" id="reg-confirm-box" style="display: none;">
+            <div class="field u244-fd" id="fd-reg-confirm-pw">
+              <label for="reg-confirm-pw">Nhập lại mật khẩu <span class="req-star">*</span></label>
+              <div class="reg-pw-wrap reg-confirm-neon u244-bx has-eye" id="reg-confirm-neon">
+                <input id="reg-confirm-pw" class="u244-in" name="confirmPw" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu" aria-describedby="ms-reg-confirm-pw" required>
+                <span class="u244-ok" aria-hidden="true"></span>
+                <button type="button" class="reg-eye-btn" id="btn-eye-2" aria-label="Hiện/Ẩn mật khẩu xác nhận" tabindex="-1">
+                  <svg class="eye-svg-open" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="eye-svg-closed" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22"/></svg>
+                </button>
+                <span class="reg-match-check" id="reg-match-check" style="display: none;">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#00f2fe" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+              </div>
+              <div class="u244-ms"><div><span id="ms-reg-confirm-pw">Mật khẩu xác nhận chưa khớp với mật khẩu đã đặt</span></div></div>
+              <div class="reg-match-msg" id="reg-match-msg"></div>
+            </div>
+          </div>
+
+          <p class="form-msg" id="msg-step-2" role="alert"></p>
+          <div class="reg-btn-dual">
+            <button type="button" class="reg-back-btn" id="btn-back-step1">← Quay lại</button>
+            <button type="button" class="btn primary" id="btn-next-step2">
+              <span>Tiếp tục</span>
+              <span class="btn-arrow" style="margin-left: 6px;">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- BƯỚC 3: Hoàn tất & Xác nhận -->
+        <div class="reg-pane" id="pane-3">
+          <div class="reg-review-card">
+            <div class="reg-review-user">
+              <img src="/Data/default_avatar.png" id="sum-ava-img" class="reg-review-ava" alt="Avatar mặc định" onerror="this.onerror=null;this.src='/Data/default_avatar.png';">
+              <div>
+                <b id="sum-fullname" style="font-size: 15px; display: block; color: #fff;">Nguyễn Văn An</b>
+                <span class="reg-review-tag">Avatar mặc định đã cấp</span>
+              </div>
+            </div>
+            <div class="reg-review-grid">
+              <div class="reg-review-item">
+                <small>Lớp học</small>
+                <b id="sum-class" style="color: #75b7ff;">Khối 9 - Lớp 9A1 (9/1)</b>
+              </div>
+              <div class="reg-review-item">
+                <small>Số điện thoại (Zalo)</small>
+                <b id="sum-phone" style="color: #75b7ff;">09xxxxxxxx</b>
+              </div>
+              <div class="reg-review-item">
+                <small>Mã OTP</small>
+                <b id="sum-passcode" style="color: #34d399;">•••• (Đã kích hoạt)</b>
+              </div>
+              <div class="reg-review-item">
+                <small>Tên đăng nhập tự động</small>
+                <b id="sum-username" style="color: #75b7ff;">@username</b>
+              </div>
+              <div class="reg-review-item">
+                <small>Thiết lập bảo mật</small>
+                <b id="sum-pw-mask">•••••••• (Bảo mật tối ưu)</b>
+              </div>
+              <div class="reg-review-item" style="grid-column: 1 / -1;">
+                <small>Không gian dữ liệu</small>
+                <b style="color: #34d399;">Khởi tạo Workspace cá nhân riêng biệt</b>
+              </div>
+            </div>
+          </div>
+
+          <div class="reg-otp-card" id="reg-otp-card">
+            <div class="reg-otp-head">
+              <div>
+                <strong>Xác thực số điện thoại qua Zalo</strong>
+                <small>Mã OTP 6 chữ số sẽ gửi tới Zalo số <b id="otp-target-phone">09xxxxxxxx</b></small>
+              </div>
+              <span class="reg-otp-badge" id="otp-status-badge">Chưa xác minh</span>
+            </div>
+
+            <div class="reg-otp-actions">
+              <button type="button" class="btn cyan sm" id="btn-generate-otp">Generate Code</button>
+              <span class="reg-otp-timer" id="otp-timer" aria-live="polite"></span>
+            </div>
+
+            <div class="field u244-fd reg-otp-field" id="fd-reg-otp">
+              <label for="reg-otp-code">Mã OTP xác nhận <span class="req-star">*</span></label>
+              <div class="reg-otp-input-row">
+                <div class="u244-bx">
+                  <input id="reg-otp-code" class="u244-in" name="otp_code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Nhập 6 chữ số OTP" maxlength="6" aria-describedby="ms-reg-otp">
+                  <span class="u244-ok" aria-hidden="true"></span>
+                </div>
+                <button type="button" class="btn sm" id="btn-verify-otp">Xác nhận OTP</button>
+              </div>
+              <div class="u244-ms"><div><span id="ms-reg-otp">Vui lòng bấm Generate Code và nhập đủ 6 chữ số mã OTP</span></div></div>
+            </div>
+            <p class="form-msg" id="msg-otp" role="alert"></p>
+          </div>
+
+          <p class="form-msg" id="msg-step-3" role="alert"></p>
+          <div class="reg-btn-dual">
+            <button type="button" class="reg-back-btn" id="btn-back-step2">← Sửa lại</button>
+            <button type="submit" class="btn primary reg-submit-btn u244-go" id="btn-submit-reg">
+              <span>Tạo tài khoản</span>
+              <span style="margin-left: 6px;">✨</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </main>
+    <a href="/">← Về trang chủ</a>
+    <!-- Khung chân trang điều khoản & thỏa thuận -->
+    <footer class="site-footer" style="margin-top: 24px; width: 100%; max-width: 440px; box-sizing: border-box;">
+      <div class="footer-inner" style="justify-content: center; gap: 8px; text-align: center;">
+        <a href="/terms" class="footer-link">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          <span>Điều khoản dịch vụ &amp; Thỏa thuận (ToS / EULA)</span>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="/app.js"></script>
+  <script src="/floating-nav.js"></script>
+  <script>
+    // Tab chuyển đổi thống nhất Đăng nhập / Đăng ký (cả PC và Mobile)
+    const card = $("#auth-card");
+    const authSeg = $("#auth-seg");
+    const authPill = $("#auth-pill");
+    const authTabs = $$("[role=tab]", authSeg);
+
+    function placeAuthPill(animate = true) {
+      const activeTab = authTabs.find((t) => t.dataset.view === card.dataset.view) || authTabs[0];
+      if (!activeTab || !authPill) return;
+      if (animate && typeof morphPill === "function") {
+        morphPill(authPill, activeTab);
+      } else {
+        authPill.style.width = activeTab.offsetWidth + "px";
+        authPill.style.transform = `translateX(${activeTab.offsetLeft}px)`;
+      }
+    }
+
+    function setView(view, animate = true) {
+      const next = view === "register" ? "register" : "login";
+      const prev = card.dataset.view || "login";
+      const dir = next === "register" ? 1 : -1;
+
+      card.dataset.view = next;
+      authTabs.forEach((t) => {
+        const on = t.dataset.view === next;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      placeAuthPill(animate && prev !== next);
+
+      if (animate && prev !== next && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        $(next === "login" ? "#login-form" : "#register-form").animate(
+          [{ opacity: 0, transform: `translateX(${26 * dir}px)` }, { opacity: 1, transform: "none" }],
+          { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" }
+        );
+      }
+    }
+
+    authTabs.forEach((t, k) => {
+      t.addEventListener("click", () => setView(t.dataset.view, true));
+      t.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        const n = (k + (e.key === "ArrowRight" ? 1 : -1) + authTabs.length) % authTabs.length;
+        setView(authTabs[n].dataset.view, true);
+        authTabs[n].focus();
+      });
+    });
+
+    const authParams = new URLSearchParams(location.search);
+    if (location.hash === "#register" || authParams.get("tab") === "register") {
+      setView("register", false);
+    } else {
+      setView("login", false);
+    }
+    requestAnimationFrame(() => placeAuthPill(false));
+    document.fonts && document.fonts.ready.then(() => placeAuthPill(false));
+    addEventListener("resize", () => {
+      if (authPill) authPill.getAnimations().forEach((a) => a.cancel());
+      placeAuthPill(false);
+    });
+
+    const say = (formOrMsgEl, text) => {
+      const el = formOrMsgEl.classList && formOrMsgEl.classList.contains("form-msg") ? formOrMsgEl : $(".form-msg", formOrMsgEl);
+      if (el) el.textContent = text || "";
+    };
+
+    // Đăng nhập thành công: lưu currentUser rồi về trang chủ (hoặc workspace dashboard)
+    async function signIn(user) {
+      const accId = user.account_id || user.uid || user.id;
+      store.set("currentUser", {
+        account_id: accId,
+        uid: accId,
+        id: accId,
+        username: user.username,
+        fullname: user.fullname,
+        class: user.class,
+        role: user.role || "Học sinh",
+        token: user.token
+      });
+      if (user.mustChangePassword) await askNewPassword();
+      location.href = "/";
+    }
+
+    const rm244 = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function u244Shake(el) {
+      if (!el) return;
+      el.classList.remove("is-shake");
+      void el.offsetWidth;
+      el.classList.add("is-shake");
+    }
+    function u244GoTo(el, fn) {
+      if (!el) { if (fn) fn(); return; }
+      const sc = document.scrollingElement || document.documentElement;
+      const rect = el.getBoundingClientRect();
+      const y = Math.max(0, sc.scrollTop + rect.top - 110);
+      const y0 = sc.scrollTop, t0 = performance.now(), ms = rm244 ? 0 : 420;
+      (function f(now) {
+        const k = ms ? Math.min(1, (now - t0) / ms) : 1;
+        const e = 1 - Math.pow(1 - k, 3);
+        sc.scrollTop = y0 + (y - y0) * e;
+        if (k < 1) requestAnimationFrame(f);
+        else if (fn) fn();
+      })(t0);
+    }
+    $("#forgot").addEventListener("click", () => say($("#login-form"), "Tính năng khôi phục mật khẩu đang được phát triển."));
+    // ---------- LUCIAN #244 VALIDATION CHO FORM ĐĂNG NHẬP ----------
+    const loginForm = $("#login-form");
+    const loginUl = $("#login-u244-ul");
+    const loginCt = $("#login-u244-ct");
+    const loginBtn = $("#btn-login-submit");
+    const loginFields = [
+      { label: "Mã tài khoản / Tên đăng nhập", el: $("#fd-login-identity"), inp: $("#identity"), rule: (v) => v.trim().length > 0 },
+      { label: "Mật khẩu / OTP", el: $("#fd-login-secret"), inp: $("#secret"), rule: (v) => v.length > 0 }
+    ];
+    let loginTried = false;
+
+    function loginBad() {
+      const b = [];
+      loginFields.forEach((f, i) => { if (!f.rule(f.inp.value)) b.push(i); });
+      return b;
+    }
+
+    function loginState() {
+      const b = loginBad();
+      loginFields.forEach((f, i) => {
+        const wrong = b.indexOf(i) >= 0;
+        f.el.classList.toggle("is-bad", wrong);
+        f.el.classList.toggle("is-good", !wrong && f.inp.value.length > 0);
+        f.inp.setAttribute("aria-invalid", String(wrong));
+      });
+      Array.prototype.forEach.call(loginUl.children, (li) => {
+        if (li.dataset.i !== undefined) {
+          li.classList.toggle("is-fixed", b.indexOf(+li.dataset.i) < 0);
+        }
+      });
+      loginCt.textContent = b.length + " mục cần kiểm tra lại";
+      loginForm.classList.toggle("is-err", b.length > 0);
+      return b;
+    }
+
+    loginFields.forEach((f) => {
+      f.inp.addEventListener("input", () => {
+        if (loginTried) loginState();
+        else f.el.classList.toggle("is-good", f.rule(f.inp.value));
+      });
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (loginBtn.classList.contains("is-done")) return;
+      const f = e.target;
+      say(f, "");
+      loginTried = true;
+      const b = loginState();
+      if (b.length) {
+        loginUl.innerHTML = "";
+        b.forEach((i) => {
+          const li = document.createElement("li");
+          li.dataset.i = i;
+          const a = document.createElement("a");
+          a.href = "#";
+          a.textContent = loginFields[i].label;
+          a.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            u244GoTo(loginFields[i].el, () => loginFields[i].inp.focus({ preventScroll: true }));
+          });
+          li.appendChild(a);
+          loginUl.appendChild(li);
+        });
+        b.forEach((i) => u244Shake(loginFields[i].el));
+        const first = b[0];
+        setTimeout(() => {
+          u244GoTo(loginFields[first].el, () => loginFields[first].inp.focus({ preventScroll: true }));
+        }, rm244 ? 0 : 180);
+        return;
+      }
+
+      try {
+        const user = await postJSON("/api/login", { identity: f.identity.value.trim(), secret: f.secret.value });
+        loginBtn.classList.add("is-done");
+        loginBtn.textContent = "Đăng nhập thành công! Chào mừng bạn";
+        await signIn(user);
+      } catch (err) {
+        say(f, err.message);
+        loginCt.textContent = err.message || "Thông tin đăng nhập chưa chính xác";
+        loginUl.innerHTML = "";
+        loginFields.forEach((fld, idx) => {
+          fld.el.classList.remove("is-good");
+          fld.el.classList.add("is-bad");
+          u244Shake(fld.el);
+          const li = document.createElement("li");
+          li.dataset.i = idx;
+          const a = document.createElement("a");
+          a.href = "#";
+          a.textContent = fld.label;
+          a.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            u244GoTo(fld.el, () => fld.inp.focus({ preventScroll: true }));
+          });
+          li.appendChild(a);
+          loginUl.appendChild(li);
+        });
+        loginForm.classList.add("is-err");
+      }
+    });
+
+    /* =====================================================================
+       WIZARD STEPPER & 3-IN-1 PASSWORD UX + LUCIAN #244 REGISTRATION LOGIC
+       ===================================================================== */
+    const regForm = $("#register-form");
+    const regUl = $("#reg-u244-ul");
+    const regCt = $("#reg-u244-ct");
+    const regAgree = $("#reg-agree-tos");
+    const wizardState = {
+      step: 1,
+      fullname: "",
+      grade: 9,
+      class_no: 1,
+      class_name: "9/1",
+      phone: "",
+      passcode: "",
+      password: "",
+      username: "",
+      otpVerified: false,
+      verificationToken: ""
+    };
+
+    function normalizeVnPhone(raw) {
+      let s = String(raw || "").trim().replace(/[\s.\-()]+/g, "");
+      if (s.startsWith("+84") && s.length >= 12) {
+        s = "0" + s.slice(3);
+      } else if (s.startsWith("84") && s.length >= 11 && /[35789]/.test(s[2])) {
+        s = "0" + s.slice(2);
+      }
+      return s;
+    }
+
+    function isValidVnPhone(raw) {
+      return /^0(3|5|7|8|9)\d{8}$/.test(normalizeVnPhone(raw));
+    }
+
+    // Helper: chuyển họ tên có dấu sang slug ASCII không dấu
+    function toAsciiSlug(str) {
+      if (!str) return "user";
+      return str
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .replace(/đ/g, "d").replace(/Đ/g, "D")
+        .replace(/[^a-zA-Z0-9]/g, "")
+        .toLowerCase();
+    }
+
+    function updateStepperUI(step) {
+      wizardState.step = step;
+      $$(".reg-step-item").forEach((el) => {
+        const s = parseInt(el.dataset.step, 10);
+        el.classList.remove("active", "completed");
+        const badge = $(".reg-step-badge", el);
+        if (s < step) {
+          el.classList.add("completed");
+          badge.textContent = "✓";
+        } else if (s === step) {
+          el.classList.add("active");
+          badge.textContent = s;
+        } else {
+          badge.textContent = s;
+        }
+      });
+      const l1 = $("[data-line='1']");
+      const l2 = $("[data-line='2']");
+      if (l1) l1.classList.toggle("filled", step > 1);
+      if (l2) l2.classList.toggle("filled", step > 2);
+    }
+
+    function goToStep(targetStep) {
+      const currentPane = $(`#pane-${wizardState.step}`);
+      const targetPane = $(`#pane-${targetStep}`);
+      if (!targetPane || wizardState.step === targetStep) return;
+
+      regForm.classList.remove("is-err");
+      currentPane.classList.remove("active");
+      targetPane.classList.add("active");
+      updateStepperUI(targetStep);
+    }
+
+    // ---------- STEP 1: THÔNG TIN HỌC SINH (Họ tên, Khối, Lớp, SĐT, OTP, Điều khoản) ----------
+    const inpFullname = $("#reg-fullname");
+    const fdFullname = $("#fd-reg-fullname");
+    const selGrade = $("#reg-grade");
+    const inpClassNo = $("#reg-class-no");
+    const btnClassDec = $("#btn-class-dec");
+    const btnClassInc = $("#btn-class-inc");
+    const inpPhone = $("#reg-phone");
+    const fdPhone = $("#fd-reg-phone");
+    const inpPasscode = $("#reg-passcode");
+    const fdPasscode = $("#fd-reg-passcode");
+    const msgStep1 = $("#msg-step-1");
+    const btnNextStep1 = $("#btn-next-step1");
+    let step1Tried = false;
+
+    const step1Items = [
+      { label: "Họ và tên", el: fdFullname, inp: inpFullname, rule: () => inpFullname.value.trim().length >= 2 },
+      { label: "Số điện thoại", el: fdPhone, inp: inpPhone, rule: () => !inpPhone.value.trim() || isValidVnPhone(inpPhone.value) },
+      { label: "Mã OTP", el: fdPasscode, inp: inpPasscode, rule: () => !inpPasscode.value.trim() || /^\d{4,8}$/.test(inpPasscode.value.trim()) },
+      { label: "Điều khoản dịch vụ", el: regAgree, inp: regAgree, isAg: true, rule: () => regAgree.getAttribute("aria-checked") === "true" }
+    ];
+
+    function step1Bad() {
+      const b = [];
+      step1Items.forEach((it, idx) => { if (!it.rule()) b.push(idx); });
+      return b;
+    }
+
+    function step1State() {
+      const b = step1Bad();
+      step1Items.forEach((it, idx) => {
+        const wrong = b.indexOf(idx) >= 0;
+        if (it.isAg) {
+          it.el.classList.toggle("is-bad", wrong);
+        } else {
+          it.el.classList.toggle("is-bad", wrong);
+          it.el.classList.toggle("is-good", !wrong && it.inp.value.trim().length > 0);
+          it.inp.setAttribute("aria-invalid", String(wrong));
+        }
+      });
+      Array.prototype.forEach.call(regUl.children, (li) => {
+        if (li.dataset.i !== undefined) {
+          li.classList.toggle("is-fixed", b.indexOf(+li.dataset.i) < 0);
+        }
+      });
+      regCt.textContent = b.length + " mục cần kiểm tra lại";
+      regForm.classList.toggle("is-err", b.length > 0);
+      return b;
+    }
+
+    inpFullname.addEventListener("input", () => {
+      if (step1Tried) step1State();
+      else fdFullname.classList.toggle("is-good", inpFullname.value.trim().length >= 2);
+    });
+    inpPhone.addEventListener("input", () => {
+      if (step1Tried) step1State();
+      else {
+        const v = inpPhone.value.trim();
+        fdPhone.classList.toggle("is-good", v.length > 0 && isValidVnPhone(v));
+      }
+    });
+    inpPasscode.addEventListener("input", () => {
+      if (step1Tried) step1State();
+      else {
+        const v = inpPasscode.value.trim();
+        fdPasscode.classList.toggle("is-good", v.length > 0 && /^\d{4,8}$/.test(v));
+      }
+    });
+    regAgree.addEventListener("click", () => {
+      const next = regAgree.getAttribute("aria-checked") !== "true";
+      regAgree.setAttribute("aria-checked", String(next));
+      if (step1Tried) step1State();
+    });
+
+    // Xử lý bộ nút Stepper [-] [+] cho Lớp (1 -> 20)
+    function setClassValue(val) {
+      if (!inpClassNo) return;
+      let num = parseInt(val, 10);
+      if (isNaN(num)) num = 1;
+      num = Math.max(1, Math.min(20, num));
+      inpClassNo.value = num;
+    }
+
+    if (btnClassDec && btnClassInc && inpClassNo) {
+      btnClassDec.addEventListener("click", () => {
+        setClassValue((parseInt(inpClassNo.value, 10) || 1) - 1);
+      });
+      btnClassInc.addEventListener("click", () => {
+        setClassValue((parseInt(inpClassNo.value, 10) || 1) + 1);
+      });
+      inpClassNo.addEventListener("change", () => {
+        setClassValue(inpClassNo.value);
+      });
+      inpClassNo.addEventListener("blur", () => {
+        setClassValue(inpClassNo.value);
+      });
+    }
+
+    btnNextStep1.addEventListener("click", () => {
+      const fn = inpFullname.value.trim();
+      const grade = parseInt(selGrade.value, 10) || 9;
+      const classNo = Math.max(1, Math.min(20, parseInt(inpClassNo.value, 10) || 1));
+      const passcode = inpPasscode.value.trim();
+      say(msgStep1, "");
+
+      step1Tried = true;
+      const b = step1State();
+      if (b.length) {
+        regUl.innerHTML = "";
+        b.forEach((i) => {
+          const li = document.createElement("li");
+          li.dataset.i = i;
+          const a = document.createElement("a");
+          a.href = "#";
+          a.textContent = step1Items[i].label;
+          a.addEventListener("click", (ev) => {
+            ev.preventDefault();
+            u244GoTo(step1Items[i].el, () => step1Items[i].inp.focus({ preventScroll: true }));
+          });
+          li.appendChild(a);
+          regUl.appendChild(li);
+        });
+        b.forEach((i) => u244Shake(step1Items[i].el));
+        const first = b[0];
+        setTimeout(() => {
+          u244GoTo(step1Items[first].el, () => step1Items[first].inp.focus({ preventScroll: true }));
+        }, rm244 ? 0 : 180);
+        return;
+      }
+
+      // Lưu trữ toàn bộ dữ liệu vào state (định dạng Lớp: grade/class_no ví dụ: 9/1)
+      const rawPhone = inpPhone.value.trim();
+      const nextPhone = rawPhone ? normalizeVnPhone(rawPhone) : "";
+      if (wizardState.phone !== nextPhone) {
+        wizardState.otpVerified = false;
+        wizardState.verificationToken = "";
+        if (typeof resetOtpUI === "function") resetOtpUI();
+      }
+      wizardState.fullname = fn;
+      wizardState.grade = grade;
+      wizardState.class_no = classNo;
+      wizardState.class_name = `${grade}/${classNo}`;
+      wizardState.phone = nextPhone;
+      wizardState.passcode = passcode;
+
+      goToStep(2);
+      setTimeout(() => $("#reg-password").focus(), 80);
+    });
+
+    // Cho phép ấn Enter ở Step 1 để sang Step 2
+    [inpFullname, inpPhone, inpPasscode].forEach((input) => {
+      if (!input) return;
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          btnNextStep1.click();
+        }
+      });
+    });
+    // ---------- STEP 2: 3-IN-1 PASSWORD UX + LUCIAN #244 ----------
+    const inpPassword = $("#reg-password");
+    const fdPassword = $("#fd-reg-password");
+    const inpConfirmPw = $("#reg-confirm-pw");
+    const fdConfirmPw = $("#fd-reg-confirm-pw");
+    const pwMainBox = $("#reg-pw-main-box");
+    const pwSummaryChip = $("#reg-pw-card");
+    const pwRevealBox = $("#reg-confirm-box");
+    const btnLockPw = $("#btn-lock-pw");
+    const btnEditPw = $("#btn-edit-pw");
+    const confirmNeon = $("#reg-confirm-neon");
+    const matchCheck = $("#reg-match-check");
+    const matchMsg = $("#reg-match-msg");
+    const btnNextStep2 = $("#btn-next-step2");
+    const msgStep2 = $("#msg-step-2");
+    let step2Tried = false;
+
+    const step2Items = [
+      { label: "Mật khẩu", el: fdPassword, inp: inpPassword, rule: () => inpPassword.value.length >= 6 },
+      { label: "Nhập lại mật khẩu", el: fdConfirmPw, inp: inpConfirmPw, rule: () => inpConfirmPw.value.length >= 6 && inpConfirmPw.value === inpPassword.value }
+    ];
+
+    function step2Bad(onlyFirst = false) {
+      const b = [];
+      if (!step2Items[0].rule()) b.push(0);
+      if (!onlyFirst && !step2Items[1].rule()) b.push(1);
+      return b;
+    }
+
+    function step2State(onlyFirst = false) {
+      const b = step2Bad(onlyFirst);
+      step2Items.forEach((it, idx) => {
+        if (onlyFirst && idx === 1) return;
+        const wrong = b.indexOf(idx) >= 0;
+        it.el.classList.toggle("is-bad", wrong);
+        it.el.classList.toggle("is-good", !wrong && it.inp.value.length > 0);
+        it.inp.setAttribute("aria-invalid", String(wrong));
+      });
+      Array.prototype.forEach.call(regUl.children, (li) => {
+        if (li.dataset.i !== undefined) {
+          li.classList.toggle("is-fixed", b.indexOf(+li.dataset.i) < 0);
+        }
+      });
+      regCt.textContent = b.length + " mục cần kiểm tra lại";
+      regForm.classList.toggle("is-err", b.length > 0);
+      return b;
+    }
+
+    function showStep2Errors(onlyFirst = false) {
+      step2Tried = true;
+      const b = step2State(onlyFirst);
+      if (!b.length) return false;
+      regUl.innerHTML = "";
+      b.forEach((i) => {
+        const li = document.createElement("li");
+        li.dataset.i = i;
+        const a = document.createElement("a");
+        a.href = "#";
+        a.textContent = step2Items[i].label;
+        a.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          if (i === 0 && pwMainBox.style.display === "none") btnEditPw.click();
+          u244GoTo(step2Items[i].el, () => step2Items[i].inp.focus({ preventScroll: true }));
+        });
+        li.appendChild(a);
+        regUl.appendChild(li);
+      });
+      b.forEach((i) => u244Shake(step2Items[i].el));
+      const first = b[0];
+      setTimeout(() => {
+        u244GoTo(step2Items[first].el, () => step2Items[first].inp.focus({ preventScroll: true }));
+      }, rm244 ? 0 : 180);
+      return true;
+    }
+
+    // Toggle Eye Buttons (dùng chung cho Đăng nhập, OTP & Đăng ký)
+    function setupEye(btnId, inputEl) {
+      const btn = $(btnId);
+      if (!btn || !inputEl) return;
+      btn.addEventListener("click", () => {
+        const isPw = inputEl.type === "password";
+        inputEl.type = isPw ? "text" : "password";
+        btn.setAttribute("aria-pressed", String(isPw));
+        $(".eye-svg-open", btn).style.display = isPw ? "none" : "";
+        $(".eye-svg-closed", btn).style.display = isPw ? "" : "none";
+      });
+    }
+
+    setupEye("#btn-eye-login", $("#secret"));
+    setupEye("#btn-eye-otp", inpPasscode);
+    setupEye("#btn-eye-1", inpPassword);
+    setupEye("#btn-eye-2", inpConfirmPw);
+
+    // Password Strength Meter
+    function evaluateStrength(pw) {
+      if (!pw) return { score: 0, text: "Chưa nhập", color: "#8fa0be", rule: "Tối thiểu 6 ký tự" };
+      if (pw.length < 6) return { score: 20, text: "Quá ngắn", color: "#ef4444", rule: "Tối thiểu 6 ký tự" };
+
+      let s = 40;
+      if (/[0-9]/.test(pw)) s += 20;
+      if (/[A-Z]/.test(pw)) s += 20;
+      if (/[^A-Za-z0-9]/.test(pw)) s += 20;
+      if (pw.length >= 8) s = Math.min(100, s + 10);
+
+      if (s <= 40) return { score: 45, text: "Trung bình", color: "#f59e0b", rule: "Nên có chữ số hoặc ký tự đặc biệt" };
+      if (s <= 80) return { score: 75, text: "Mạnh", color: "#38bdf8", rule: "Mật khẩu an toàn" };
+      return { score: 100, text: "Rất mạnh", color: "#10b981", rule: "Bảo mật tối ưu" };
+    }
+
+    inpPassword.addEventListener("input", () => {
+      say(msgStep2, "");
+      const pw = inpPassword.value;
+      const res = evaluateStrength(pw);
+      const bar = $("#reg-meter-bar");
+      const txt = $("#reg-meter-text");
+      const rule = $("#reg-meter-rule");
+
+      bar.style.width = res.score + "%";
+      bar.style.backgroundColor = res.color;
+      bar.style.boxShadow = res.score >= 75 ? `0 0 10px ${res.color}88` : "none";
+      txt.textContent = res.text;
+      txt.style.color = res.color;
+      rule.textContent = res.rule;
+
+      if (step2Tried) {
+        step2State(pwRevealBox.style.display === "none");
+      } else {
+        fdPassword.classList.toggle("is-good", pw.length >= 6);
+      }
+
+      if (inpConfirmPw.value) checkConfirmMatch();
+    });
+
+    function lockAndRevealConfirm() {
+      const pw = inpPassword.value;
+      if (pw.length < 6) {
+        showStep2Errors(true);
+        return;
+      }
+      say(msgStep2, "");
+      regForm.classList.remove("is-err");
+      wizardState.password = pw;
+
+      // 1. Thu gọn ô 1 thành thẻ tóm tắt
+      pwMainBox.style.display = "none";
+      pwSummaryChip.style.display = "flex";
+      $("#reg-card-dots").textContent = "•".repeat(Math.min(12, pw.length));
+      const str = evaluateStrength(pw);
+      $("#reg-card-badge").textContent = `Mật khẩu ${str.text.toLowerCase()}`;
+      $("#reg-card-badge").style.color = str.color;
+
+      // 2. Trượt xuống ô nhập lại mật khẩu (Slide Reveal)
+      pwRevealBox.style.display = "block";
+      inpConfirmPw.focus();
+      checkConfirmMatch();
+    }
+
+    btnLockPw.addEventListener("click", lockAndRevealConfirm);
+    inpPassword.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        lockAndRevealConfirm();
+      }
+    });
+
+    btnEditPw.addEventListener("click", () => {
+      pwSummaryChip.style.display = "none";
+      pwRevealBox.style.display = "none";
+      pwMainBox.style.display = "block";
+      confirmNeon.classList.remove("is-matched");
+      matchCheck.style.display = "none";
+      matchMsg.innerHTML = "";
+      regForm.classList.remove("is-err");
+      inpPassword.focus();
+    });
+
+    // Live Match Neon Glow on Confirm Password
+    function checkConfirmMatch() {
+      const pw = inpPassword.value;
+      const cp = inpConfirmPw.value;
+
+      if (!cp) {
+        confirmNeon.classList.remove("is-matched");
+        matchCheck.style.display = "none";
+        matchMsg.innerHTML = "";
+        fdConfirmPw.classList.remove("is-good");
+        if (step2Tried) step2State(false);
+        return;
+      }
+
+      if (cp === pw && pw.length >= 6) {
+        confirmNeon.classList.add("is-matched");
+        matchCheck.style.display = "inline-flex";
+        matchMsg.className = "reg-match-msg matched";
+        matchMsg.innerHTML = "<span>✓ Mật khẩu hoàn toàn trùng khớp</span>";
+        fdConfirmPw.classList.remove("is-bad");
+        fdConfirmPw.classList.add("is-good");
+        say(msgStep2, "");
+        if (step2Tried) step2State(false);
+      } else {
+        confirmNeon.classList.remove("is-matched");
+        matchCheck.style.display = "none";
+        matchMsg.className = "reg-match-msg mismatch";
+        matchMsg.textContent = "Mật khẩu xác nhận chưa khớp.";
+        fdConfirmPw.classList.remove("is-good");
+        if (step2Tried) step2State(false);
+      }
+    }
+
+    inpConfirmPw.addEventListener("input", checkConfirmMatch);
+    inpConfirmPw.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        btnNextStep2.click();
+      }
+    });
+
+    $("#btn-back-step1").addEventListener("click", () => {
+      goToStep(1);
+    });
+
+    btnNextStep2.addEventListener("click", () => {
+      if (pwRevealBox.style.display === "none" && inpPassword.value.length >= 6) {
+        lockAndRevealConfirm();
+        return;
+      }
+      if (showStep2Errors(false)) {
+        return;
+      }
+      wizardState.password = inpPassword.value;
+
+      // Điền thông tin vào Step 3
+      const hasPhone = Boolean(wizardState.phone);
+      $("#sum-fullname").textContent = wizardState.fullname;
+      $("#sum-class").textContent = `Khối ${wizardState.grade} - Lớp ${wizardState.class_name}`;
+      $("#sum-phone").textContent = hasPhone ? wizardState.phone : "Không cung cấp";
+      $("#otp-target-phone").textContent = hasPhone ? wizardState.phone : "";
+      const otpCard = $("#reg-otp-card");
+      if (otpCard) otpCard.style.display = hasPhone ? "" : "none";
+      $("#sum-passcode").textContent = wizardState.passcode ? ("•".repeat(Math.min(8, wizardState.passcode.length)) + " (Đã thiết lập)") : "Không thiết lập OTP";
+
+      // Tạo username tự động từ họ tên + khối/lớp
+      const baseSlug = toAsciiSlug(wizardState.fullname);
+      const safeUser = (baseSlug.length >= 3 ? baseSlug : ("hs_" + (baseSlug || "user"))).slice(0, 18);
+      wizardState.username = `${safeUser}_${wizardState.grade}a${wizardState.class_no}`;
+      $("#sum-username").textContent = "@" + wizardState.username;
+      $("#sum-pw-mask").textContent = "•".repeat(Math.min(10, wizardState.password.length)) + " (Bảo mật tối ưu)";
+
+      goToStep(3);
+    });
+
+    // ---------- STEP 3: ZALO OTP & SUBMIT ----------
+    const btnGenOtp = $("#btn-generate-otp");
+    const btnVerifyOtp = $("#btn-verify-otp");
+    const inpOtpCode = $("#reg-otp-code");
+    const fdOtpCode = $("#fd-reg-otp");
+    const otpBadge = $("#otp-status-badge");
+    const otpTimerEl = $("#otp-timer");
+    const msgOtp = $("#msg-otp");
+    let otpCooldownId = null;
+
+    function setOtpMsg(text, ok = false) {
+      if (!msgOtp) return;
+      msgOtp.className = ok ? "form-msg is-ok" : "form-msg";
+      msgOtp.textContent = text || "";
+    }
+
+    function resetOtpUI() {
+      wizardState.otpVerified = false;
+      wizardState.verificationToken = "";
+      if (otpBadge) {
+        otpBadge.textContent = "Chưa xác minh";
+        otpBadge.classList.remove("is-verified");
+      }
+      if (fdOtpCode) fdOtpCode.classList.remove("is-good", "is-bad");
+      if (inpOtpCode) inpOtpCode.value = "";
+      if (btnVerifyOtp) btnVerifyOtp.disabled = false;
+      setOtpMsg("");
+    }
+
+    function startOtpCooldown(seconds = 30) {
+      if (otpCooldownId) clearInterval(otpCooldownId);
+      let left = seconds;
+      btnGenOtp.disabled = true;
+      otpTimerEl.textContent = `Có thể gửi lại sau ${left}s`;
+      otpCooldownId = setInterval(() => {
+        left -= 1;
+        if (left <= 0) {
+          clearInterval(otpCooldownId);
+          otpCooldownId = null;
+          btnGenOtp.disabled = false;
+          otpTimerEl.textContent = "";
+        } else {
+          otpTimerEl.textContent = `Có thể gửi lại sau ${left}s`;
+        }
+      }, 1000);
+    }
+
+    inpOtpCode.addEventListener("input", () => {
+      inpOtpCode.value = inpOtpCode.value.replace(/\D/g, "").slice(0, 6);
+      fdOtpCode.classList.remove("is-bad");
+      setOtpMsg("");
+      if (wizardState.otpVerified) {
+        wizardState.otpVerified = false;
+        wizardState.verificationToken = "";
+        otpBadge.textContent = "Chưa xác minh";
+        otpBadge.classList.remove("is-verified");
+        fdOtpCode.classList.remove("is-good");
+      }
+    });
+
+    btnGenOtp.addEventListener("click", async () => {
+      if (!isValidVnPhone(wizardState.phone)) {
+        setOtpMsg("Số điện thoại không hợp lệ. Vui lòng quay lại Bước 1 để kiểm tra.");
+        return;
+      }
+      setOtpMsg("");
+      say($("#msg-step-3"), "");
+      btnGenOtp.disabled = true;
+      btnGenOtp.textContent = "Đang gửi Zalo...";
+      try {
+        const res = await postJSON("/api/otp/generate", { phone: wizardState.phone });
+        wizardState.otpVerified = false;
+        wizardState.verificationToken = "";
+        otpBadge.textContent = "Chờ nhập mã";
+        otpBadge.classList.remove("is-verified");
+        fdOtpCode.classList.remove("is-good", "is-bad");
+        setOtpMsg(res.message || `Đã gửi mã OTP 6 chữ số qua Zalo tới ${wizardState.phone}.`, true);
+        startOtpCooldown(30);
+        inpOtpCode.focus();
+      } catch (err) {
+        setOtpMsg(err.message || "Không thể gửi mã OTP qua Zalo PC.");
+        btnGenOtp.disabled = false;
+      } finally {
+        btnGenOtp.textContent = "Generate Code";
+      }
+    });
+
+    btnVerifyOtp.addEventListener("click", async () => {
+      const code = inpOtpCode.value.trim();
+      setOtpMsg("");
+      say($("#msg-step-3"), "");
+      if (!/^\d{6}$/.test(code)) {
+        fdOtpCode.classList.remove("is-good");
+        fdOtpCode.classList.add("is-bad");
+        u244Shake(fdOtpCode);
+        setOtpMsg("Vui lòng nhập đủ 6 chữ số mã OTP đã nhận trên Zalo.");
+        inpOtpCode.focus();
+        return;
+      }
+      btnVerifyOtp.disabled = true;
+      btnVerifyOtp.textContent = "Đang kiểm tra...";
+      try {
+        const res = await postJSON("/api/otp/verify", { phone: wizardState.phone, code });
+        wizardState.otpVerified = true;
+        wizardState.verificationToken = res.verificationToken || "";
+        fdOtpCode.classList.remove("is-bad");
+        fdOtpCode.classList.add("is-good");
+        otpBadge.textContent = "Đã xác minh ✓";
+        otpBadge.classList.add("is-verified");
+        setOtpMsg(res.message || "Xác minh OTP Zalo thành công!", true);
+      } catch (err) {
+        wizardState.otpVerified = false;
+        wizardState.verificationToken = "";
+        fdOtpCode.classList.remove("is-good");
+        fdOtpCode.classList.add("is-bad");
+        u244Shake(fdOtpCode);
+        setOtpMsg(err.message || "Mã OTP không chính xác.");
+      } finally {
+        btnVerifyOtp.disabled = false;
+        btnVerifyOtp.textContent = "Xác nhận OTP";
+      }
+    });
+
+    $("#btn-back-step2").addEventListener("click", () => {
+      goToStep(2);
+    });
+
+    $("#register-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = $("#msg-step-3");
+      const btn = $("#btn-submit-reg");
+      if (btn.classList.contains("is-done")) return;
+      say(msg, "");
+
+      const otpCode = inpOtpCode.value.trim();
+      if (wizardState.phone && !wizardState.otpVerified && !/^\d{6}$/.test(otpCode)) {
+        fdOtpCode.classList.add("is-bad");
+        u244Shake(fdOtpCode);
+        say(msg, 'Vui lòng bấm "Generate Code" và nhập đúng mã OTP 6 chữ số gửi qua Zalo.');
+        inpOtpCode.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = `<span>Đang tạo tài khoản...</span>`;
+
+      try {
+        const payload = {
+          fullname: wizardState.fullname,
+          email: "",
+          username: wizardState.username,
+          password: wizardState.password,
+          grade: wizardState.grade,
+          class_no: wizardState.class_no,
+          phone: wizardState.phone,
+          passcode: wizardState.passcode,
+          otp_code: otpCode,
+          verification_token: wizardState.verificationToken
+        };
+        const res = await postJSON("/api/register", payload);
+        btn.classList.add("is-done");
+        btn.innerHTML = `<span>Tạo tài khoản thành công! Chào mừng bạn ✨</span>`;
+        await signIn(res);
+      } catch (err) {
+        say(msg, err.message || "Đăng ký không thành công. Vui lòng thử lại.");
+        btn.disabled = false;
+        btn.innerHTML = `<span>Tạo tài khoản</span><span style="margin-left: 6px;">✨</span>`;
+      }
+    });
+  </script>
+</body>
+</html>

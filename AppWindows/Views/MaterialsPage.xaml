@@ -1,0 +1,694 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Kho_Học_Liệu.Views.MaterialsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Kho_Học_Liệu.Views"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    KeyDown="MaterialsPage_KeyDown"
+    NavigationCacheMode="Enabled">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Padding="32,26,32,32" Spacing="20" MaxWidth="1180">
+
+            <!-- 1. HEADER & FILTER BAR -->
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Spacing="3">
+                    <TextBlock
+                        Text="Thư viện tài liệu"
+                        Style="{ThemeResource CaptionTextBlockStyle}"
+                        Foreground="{ThemeResource BrandAccentTextBrush}"
+                        FontWeight="SemiBold" />
+                    <TextBlock
+                        Text="Kho Học Liệu"
+                        Style="{ThemeResource TitleTextBlockStyle}"
+                        FontWeight="SemiBold" />
+                </StackPanel>
+
+                <!-- Print Cart Status Pill -->
+                <Border
+                    Grid.Column="1"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="12,7"
+                    VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <FontIcon Glyph="&#xE749;" FontSize="14" Foreground="{ThemeResource BrandAccentTextBrush}" />
+                        <TextBlock
+                            x:Name="PrintCartCountText"
+                            Text="Giỏ thuê in: 0 tài liệu"
+                            Style="{ThemeResource CaptionTextBlockStyle}"
+                            FontWeight="SemiBold" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Segmented Type Filter: Tất cả / NB / CS -->
+                <Border
+                    Grid.Column="2"
+                    Background="{ThemeResource LayerFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Padding="4"
+                    VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <Button
+                            x:Name="FilterAllButton"
+                            Content="Tất cả"
+                            Tag="all"
+                            CornerRadius="4"
+                            BorderThickness="0"
+                            Padding="12,6"
+                            Click="FilterButton_Click" />
+                        <Button
+                            x:Name="FilterNbButton"
+                            Content="Nguyên bản (NB)"
+                            Tag="NB"
+                            CornerRadius="4"
+                            BorderThickness="0"
+                            Padding="12,6"
+                            Click="FilterButton_Click" />
+                        <Button
+                            x:Name="FilterCsButton"
+                            Content="Chỉnh sửa (CS)"
+                            Tag="CS"
+                            CornerRadius="4"
+                            BorderThickness="0"
+                            Padding="12,6"
+                            Click="FilterButton_Click" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Status / Feedback Banner -->
+            <InfoBar
+                x:Name="MaterialsInfoBar"
+                IsOpen="False"
+                IsClosable="True"
+                CornerRadius="4" />
+
+            <!-- 2. FEATURED DOCS: TÀI LIỆU HOT & ÔN THI CẤP TỐC -->
+            <Border
+                x:Name="FeaturedSectionBorder"
+                Visibility="Collapsed"
+                Style="{StaticResource Win11CardStyle}"
+                Padding="18">
+                <StackPanel Spacing="12">
+                    <Grid>
+                        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                            <FontIcon Glyph="&#xE945;" FontSize="16" Foreground="{ThemeResource StatusWarningForegroundBrush}" />
+                            <TextBlock
+                                Text="Tài liệu Hot &amp; Ôn thi cấp tốc"
+                                Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                        </StackPanel>
+                        <TextBlock
+                            x:Name="FeaturedCountText"
+                            Text="0 tài liệu ưu tiên"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Style="{ThemeResource CaptionTextBlockStyle}"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </Grid>
+
+                    <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                        <ItemsControl x:Name="FeaturedItemsControl">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" Spacing="12" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border
+                                        Width="310"
+                                        Background="{ThemeResource LayerFillColorDefaultBrush}"
+                                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Padding="14">
+                                        <StackPanel Spacing="10">
+                                            <Border
+                                                HorizontalAlignment="Left"
+                                                CornerRadius="4"
+                                                Padding="8,3"
+                                                BorderThickness="1"
+                                                Background="{Binding BadgeBgBrush}"
+                                                BorderBrush="{Binding BadgeBorderBrush}">
+                                                <StackPanel Orientation="Horizontal" Spacing="5">
+                                                    <FontIcon Glyph="{Binding BadgeGlyph}" FontSize="11" Foreground="{Binding BadgeFgBrush}" />
+                                                    <TextBlock Text="{Binding BadgeLabel}" Style="{ThemeResource CaptionTextBlockStyle}" FontWeight="SemiBold" Foreground="{Binding BadgeFgBrush}" />
+                                                </StackPanel>
+                                            </Border>
+
+                                            <TextBlock
+                                                Text="{Binding Entry.Name}"
+                                                FontWeight="SemiBold"
+                                                MaxLines="2"
+                                                TextTrimming="CharacterEllipsis"
+                                                TextWrapping="Wrap"
+                                                Height="38" />
+
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <Button
+                                                    CornerRadius="4"
+                                                    Padding="8,5"
+                                                    ToolTipService.ToolTip="Xem trước"
+                                                    Click="FeaturedPreview_Click">
+                                                    <StackPanel Orientation="Horizontal" Spacing="5">
+                                                        <FontIcon Glyph="&#xE8A0;" FontSize="12" />
+                                                        <TextBlock Text="Xem" FontSize="12" />
+                                                    </StackPanel>
+                                                </Button>
+
+                                                <Button
+                                                    CornerRadius="4"
+                                                    Padding="8,5"
+                                                    ToolTipService.ToolTip="Lưu / Bỏ lưu"
+                                                    Click="FeaturedSave_Click">
+                                                    <StackPanel Orientation="Horizontal" Spacing="5">
+                                                        <FontIcon Glyph="{Binding SaveGlyph}" FontSize="12" Foreground="{Binding SaveBrush}" />
+                                                        <TextBlock Text="{Binding SaveText}" FontSize="12" />
+                                                    </StackPanel>
+                                                </Button>
+
+                                                <Button
+                                                    CornerRadius="4"
+                                                    Padding="8,5"
+                                                    ToolTipService.ToolTip="Tải về"
+                                                    Click="FeaturedDownload_Click">
+                                                    <StackPanel Orientation="Horizontal" Spacing="5">
+                                                        <FontIcon Glyph="&#xE896;" FontSize="12" />
+                                                        <TextBlock Text="Tải về" FontSize="12" />
+                                                    </StackPanel>
+                                                </Button>
+
+                                                <Button
+                                                    Style="{StaticResource AccentButtonStyle}"
+                                                    CornerRadius="4"
+                                                    Padding="8,5"
+                                                    ToolTipService.ToolTip="Thêm vào thuê in"
+                                                    Click="FeaturedAddPrint_Click">
+                                                    <FontIcon Glyph="&#xE749;" FontSize="12" />
+                                                </Button>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </StackPanel>
+            </Border>
+
+            <!-- 3. WINDOWS 11 FILE EXPLORER SHELL -->
+            <Border
+                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                BorderThickness="1"
+                CornerRadius="8">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="490" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Row 0: Navigation, Breadcrumb & Vietnamese Diacritic-Free Search -->
+                    <Border
+                        Grid.Row="0"
+                        Background="{ThemeResource LayerFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="0,0,0,1"
+                        CornerRadius="8,8,0,0"
+                        Padding="12,10">
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="260" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Back / Forward / Up / Refresh -->
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="4">
+                                <Button
+                                    x:Name="NavBackButton"
+                                    Width="34"
+                                    Height="32"
+                                    Padding="0"
+                                    CornerRadius="4"
+                                    IsEnabled="False"
+                                    ToolTipService.ToolTip="Quay lại (Alt + Left)"
+                                    Click="NavBackButton_Click">
+                                    <FontIcon Glyph="&#xE72B;" FontSize="13" />
+                                </Button>
+                                <Button
+                                    x:Name="NavForwardButton"
+                                    Width="34"
+                                    Height="32"
+                                    Padding="0"
+                                    CornerRadius="4"
+                                    IsEnabled="False"
+                                    ToolTipService.ToolTip="Tiến tới (Alt + Right)"
+                                    Click="NavForwardButton_Click">
+                                    <FontIcon Glyph="&#xE72A;" FontSize="13" />
+                                </Button>
+                                <Button
+                                    x:Name="NavUpButton"
+                                    Width="34"
+                                    Height="32"
+                                    Padding="0"
+                                    CornerRadius="4"
+                                    IsEnabled="False"
+                                    ToolTipService.ToolTip="Lên thư mục cha (Backspace)"
+                                    Click="NavUpButton_Click">
+                                    <FontIcon Glyph="&#xE74A;" FontSize="13" />
+                                </Button>
+                                <Button
+                                    x:Name="NavRefreshButton"
+                                    Width="34"
+                                    Height="32"
+                                    Padding="0"
+                                    CornerRadius="4"
+                                    ToolTipService.ToolTip="Làm mới (F5)"
+                                    Click="NavRefreshButton_Click">
+                                    <FontIcon Glyph="&#xE72C;" FontSize="13" />
+                                </Button>
+                            </StackPanel>
+
+                            <!-- Breadcrumb Address Bar -->
+                            <Border
+                                Grid.Column="1"
+                                Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="8,0"
+                                Height="32">
+                                <ScrollViewer
+                                    HorizontalScrollBarVisibility="Auto"
+                                    VerticalScrollBarVisibility="Disabled">
+                                    <StackPanel
+                                        x:Name="BreadcrumbPanel"
+                                        Orientation="Horizontal"
+                                        Spacing="2"
+                                        VerticalAlignment="Center" />
+                                </ScrollViewer>
+                            </Border>
+
+                            <!-- Instant Search Box -->
+                            <Grid Grid.Column="2">
+                                <TextBox
+                                    x:Name="SearchBox"
+                                    PlaceholderText="Tìm tên tệp (bỏ dấu) — phím /"
+                                    Height="32"
+                                    Padding="10,5,32,5"
+                                    CornerRadius="4"
+                                    TextChanged="SearchBox_TextChanged" />
+                                <Button
+                                    x:Name="ClearSearchButton"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Width="28"
+                                    Height="28"
+                                    Padding="0"
+                                    Margin="0,0,2,0"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Visibility="Collapsed"
+                                    ToolTipService.ToolTip="Xóa tìm kiếm"
+                                    Click="ClearSearchButton_Click">
+                                    <FontIcon Glyph="&#xE711;" FontSize="11" />
+                                </Button>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <!-- Row 1: Command Bar with 3 Mandatory Action Buttons + Preview -->
+                    <Border
+                        Grid.Row="1"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="0,0,0,1"
+                        Padding="12,8">
+                        <Grid ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
+                                <Button
+                                    x:Name="CmdPreviewButton"
+                                    CornerRadius="4"
+                                    IsEnabled="False"
+                                    Click="CmdPreviewButton_Click">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <FontIcon Glyph="&#xE8A0;" FontSize="14" />
+                                        <TextBlock Text="Xem trước" />
+                                    </StackPanel>
+                                </Button>
+
+                                <Button
+                                    x:Name="CmdSaveButton"
+                                    CornerRadius="4"
+                                    IsEnabled="False"
+                                    Click="CmdSaveButton_Click">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <FontIcon x:Name="CmdSaveIcon" Glyph="&#xE734;" FontSize="14" />
+                                        <TextBlock x:Name="CmdSaveLabel" Text="Lưu" />
+                                    </StackPanel>
+                                </Button>
+
+                                <Button
+                                    x:Name="CmdDownloadButton"
+                                    CornerRadius="4"
+                                    IsEnabled="False"
+                                    Click="CmdDownloadButton_Click">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <FontIcon Glyph="&#xE896;" FontSize="14" />
+                                        <TextBlock Text="Tải về" />
+                                    </StackPanel>
+                                </Button>
+
+                                <Button
+                                    x:Name="CmdAddPrintButton"
+                                    Style="{StaticResource AccentButtonStyle}"
+                                    CornerRadius="4"
+                                    IsEnabled="False"
+                                    Click="CmdAddPrintButton_Click">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <FontIcon Glyph="&#xE749;" FontSize="14" />
+                                        <TextBlock x:Name="CmdAddPrintLabel" Text="Thêm vào thuê in" />
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+
+                            <TextBlock
+                                x:Name="CommandHintText"
+                                Grid.Column="1"
+                                Text="Chọn một tệp để thao tác hoặc bấm đúp để mở"
+                                Style="{ThemeResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Center"
+                                TextTrimming="CharacterEllipsis" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Row 2: 2-Column Split Workspace (Recursive TreeView + Sortable Table) -->
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="248" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Left Pane: Recursive Folder TreeView -->
+                        <Border
+                            Grid.Column="0"
+                            Background="{ThemeResource LayerFillColorDefaultBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="0,0,1,0"
+                            Padding="6,8">
+                            <TreeView
+                                x:Name="FolderTreeView"
+                                ItemsSource="{x:Bind TreeRoots}"
+                                SelectionMode="Single"
+                                Expanding="FolderTreeView_Expanding"
+                                ItemInvoked="FolderTreeView_ItemInvoked">
+                                <TreeView.ItemTemplate>
+                                    <DataTemplate x:DataType="local:FolderTreeNodeData">
+                                        <TreeViewItem
+                                            ItemsSource="{x:Bind Children}"
+                                            HasUnrealizedChildren="{x:Bind HasUnrealizedChildren, Mode=OneWay}"
+                                            IsExpanded="{x:Bind IsExpanded, Mode=TwoWay}">
+                                            <StackPanel Orientation="Horizontal" Spacing="8" Padding="2,4">
+                                                <FontIcon Glyph="&#xE8B7;" FontSize="15" Foreground="{ThemeResource DocFolderBrush}" />
+                                                <TextBlock Text="{x:Bind Name}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                            </StackPanel>
+                                        </TreeViewItem>
+                                    </DataTemplate>
+                                </TreeView.ItemTemplate>
+                            </TreeView>
+                        </Border>
+
+                        <!-- Right Pane: 2-Way Sortable File Table + Row Action Buttons -->
+                        <Grid Grid.Column="1">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <!-- Sortable Column Header: Name — Date — 3 Button -->
+                            <Border
+                                Grid.Row="0"
+                                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                                BorderThickness="0,0,0,1"
+                                Padding="14,6">
+                                <Grid ColumnSpacing="10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="136" />
+                                        <ColumnDefinition Width="260" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Button
+                                        x:Name="SortNameButton"
+                                        Grid.Column="0"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Left"
+                                        Padding="4,4"
+                                        CornerRadius="4"
+                                        Click="SortNameButton_Click">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <TextBlock Text="Name" FontWeight="SemiBold" Style="{ThemeResource CaptionTextBlockStyle}" />
+                                            <FontIcon x:Name="SortNameArrowIcon" Glyph="&#xE70E;" FontSize="10" Visibility="Visible" Foreground="{ThemeResource BrandAccentTextBrush}" />
+                                        </StackPanel>
+                                    </Button>
+
+                                    <Button
+                                        x:Name="SortDateButton"
+                                        Grid.Column="1"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        HorizontalAlignment="Stretch"
+                                        HorizontalContentAlignment="Left"
+                                        Padding="4,4"
+                                        CornerRadius="4"
+                                        Click="SortDateButton_Click">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <TextBlock Text="Date" FontWeight="SemiBold" Style="{ThemeResource CaptionTextBlockStyle}" />
+                                            <FontIcon x:Name="SortDateArrowIcon" Glyph="&#xE70D;" FontSize="10" Visibility="Collapsed" Foreground="{ThemeResource BrandAccentTextBrush}" />
+                                        </StackPanel>
+                                    </Button>
+
+                                    <TextBlock
+                                        Grid.Column="2"
+                                        Text="Thao tác"
+                                        Style="{ThemeResource CaptionTextBlockStyle}"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        VerticalAlignment="Center"
+                                        HorizontalAlignment="Right"
+                                        Margin="0,0,4,0" />
+                                </Grid>
+                            </Border>
+
+                            <!-- File ListView: Name — Date — 3 Buttons -->
+                            <ListView
+                                x:Name="FilesListView"
+                                Grid.Row="1"
+                                SelectionMode="Single"
+                                IsDoubleTapEnabled="True"
+                                SelectionChanged="FilesListView_SelectionChanged"
+                                DoubleTapped="FilesListView_DoubleTapped">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Padding="4,6" ColumnSpacing="10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="136" />
+                                                <ColumnDefinition Width="260" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- Column 1: Name (No redundant "Thư mục" text) -->
+                                            <Grid Grid.Column="0" ColumnSpacing="10">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+
+                                                <FontIcon
+                                                    Grid.Column="0"
+                                                    Glyph="{Binding IconGlyph}"
+                                                    FontSize="17"
+                                                    Foreground="{Binding IconBrush}"
+                                                    VerticalAlignment="Center" />
+
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                                                    <TextBlock
+                                                        Text="{Binding Entry.Name}"
+                                                        TextTrimming="CharacterEllipsis" />
+                                                    <TextBlock
+                                                        Text="{Binding Entry.FormattedSize}"
+                                                        Visibility="{Binding FileActionsVisibility}"
+                                                        Style="{ThemeResource CaptionTextBlockStyle}"
+                                                        Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                                </StackPanel>
+
+                                                <FontIcon
+                                                    Grid.Column="2"
+                                                    Glyph="&#xE735;"
+                                                    FontSize="12"
+                                                    Foreground="{ThemeResource StatusWarningForegroundBrush}"
+                                                    Visibility="{Binding SavedStarVisibility}"
+                                                    VerticalAlignment="Center"
+                                                    ToolTipService.ToolTip="Đã lưu" />
+                                            </Grid>
+
+                                            <!-- Column 2: Date -->
+                                            <TextBlock
+                                                Grid.Column="1"
+                                                Text="{Binding Entry.FormattedDate}"
+                                                Style="{ThemeResource CaptionTextBlockStyle}"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                VerticalAlignment="Center" />
+
+                                            <!-- Column 3: 3 Action Buttons (Lưu, Tải về, Thêm vào thuê in) -->
+                                            <StackPanel
+                                                Grid.Column="2"
+                                                Orientation="Horizontal"
+                                                Spacing="6"
+                                                HorizontalAlignment="Right"
+                                                VerticalAlignment="Center"
+                                                Visibility="{Binding FileActionsVisibility}">
+                                                <Button
+                                                    CornerRadius="4"
+                                                    Padding="8,4"
+                                                    ToolTipService.ToolTip="Lưu tài liệu"
+                                                    Click="RowSaveButton_Click">
+                                                    <StackPanel Orientation="Horizontal" Spacing="4">
+                                                        <FontIcon Glyph="{Binding SaveGlyph}" FontSize="12" Foreground="{Binding SaveBrush}" />
+                                                        <TextBlock Text="{Binding SaveText}" FontSize="11" />
+                                                    </StackPanel>
+                                                </Button>
+
+                                                <Button
+                                                    CornerRadius="4"
+                                                    Padding="8,4"
+                                                    ToolTipService.ToolTip="Tải về máy"
+                                                    Click="RowDownloadButton_Click">
+                                                    <StackPanel Orientation="Horizontal" Spacing="4">
+                                                        <FontIcon Glyph="&#xE896;" FontSize="12" />
+                                                        <TextBlock Text="Tải về" FontSize="11" />
+                                                    </StackPanel>
+                                                </Button>
+
+                                                <Button
+                                                    CornerRadius="4"
+                                                    Padding="8,4"
+                                                    ToolTipService.ToolTip="Thêm vào thuê in"
+                                                    Click="RowAddPrintButton_Click">
+                                                    <StackPanel Orientation="Horizontal" Spacing="4">
+                                                        <FontIcon Glyph="&#xE749;" FontSize="12" Foreground="{Binding PrintBrush}" />
+                                                        <TextBlock Text="{Binding PrintText}" FontSize="11" />
+                                                    </StackPanel>
+                                                </Button>
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+
+                            <!-- Loading & Empty Overlay -->
+                            <StackPanel
+                                x:Name="ExplorerLoadingPanel"
+                                Grid.Row="1"
+                                Visibility="Collapsed"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Spacing="10">
+                                <ProgressRing IsActive="True" Width="32" Height="32" />
+                                <TextBlock
+                                    Text="Đang tải danh sách tài liệu..."
+                                    Style="{ThemeResource CaptionTextBlockStyle}"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
+
+                            <StackPanel
+                                x:Name="ExplorerEmptyPanel"
+                                Grid.Row="1"
+                                Visibility="Collapsed"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Spacing="8">
+                                <FontIcon Glyph="&#xE8B7;" FontSize="28" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                <TextBlock
+                                    x:Name="ExplorerEmptyText"
+                                    Text="Thư mục này trống."
+                                    Style="{ThemeResource BodyTextBlockStyle}"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+
+                    <!-- Row 3: Bottom Status Bar -->
+                    <Border
+                        Grid.Row="3"
+                        Background="{ThemeResource LayerFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="0,1,0,0"
+                        CornerRadius="0,0,8,8"
+                        Padding="14,7">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock
+                                x:Name="StatusCountText"
+                                Grid.Column="0"
+                                Text="0 mục"
+                                Style="{ThemeResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                            <TextBlock
+                                x:Name="StatusSelectedText"
+                                Grid.Column="1"
+                                Text=""
+                                Style="{ThemeResource CaptionTextBlockStyle}"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                TextTrimming="CharacterEllipsis" />
+
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                <Ellipse
+                                    x:Name="SyncStatusDot"
+                                    Width="7"
+                                    Height="7"
+                                    Fill="{ThemeResource StatusSuccessForegroundBrush}" />
+                                <TextBlock
+                                    x:Name="SyncStatusText"
+                                    Text="Đồng bộ trực tiếp"
+                                    Style="{ThemeResource CaptionTextBlockStyle}"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

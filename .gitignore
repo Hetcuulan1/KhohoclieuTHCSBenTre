@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+
+# .NET / Visual Studio / WinUI
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+
+# Node / Web
+node_modules/
+dist/
+build/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# OS & Installer
+.DS_Store
+Thumbs.db
+AppInstaller/

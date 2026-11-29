@@ -1,0 +1,1017 @@
+<!-- Lucian UX/UI Prompt #250 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#250 -->
+<!-- Lucian UX/UI Prompt #269 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#269 -->
+<!-- Lucian UX/UI Prompt #003 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#003 -->
+<!-- Lucian UX/UI Prompt #010 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#010 -->
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#101114">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Dashboard Cá Nhân</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/pages.css">
+  <link rel="stylesheet" href="/floating-nav.css">
+  <link rel="stylesheet" href="/unslop.css">
+  <style>
+    .dash-wrap { width: min(960px, calc(100% - 28px)); margin: 0 auto; padding: 24px 0 64px; box-sizing: border-box; }
+    .dash-top-bar { display: flex; align-items: center; justify-content: space-between; margin: 0 0 20px; gap: 12px; }
+    .dash-back { display: inline-flex; align-items: center; gap: 8px; color: #c7c8ce; text-decoration: none; font-weight: 600; font-size: 13.5px; padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); transition: all .2s ease; }
+    .dash-back:hover { color: #fff; background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.2); }
+    #dash-logout-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; font-size: 13.5px; font-weight: 600; border-radius: 999px; cursor: pointer; transition: all .2s ease; }
+    
+    /* Header ID Card - min-height cố định chống giật khung hình */
+    .dash-id-card { min-height: 144px; box-sizing: border-box; padding: 22px 26px; border: 1px solid rgba(156, 199, 255, 0.28); border-radius: 20px; background: linear-gradient(135deg, #142862, #1f5eff 55%, #1898b8); box-shadow: 0 18px 48px rgba(31, 94, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4); position: relative; overflow: hidden; display: flex; align-items: center; }
+    .dash-main { display: flex; align-items: center; gap: 20px; width: 100%; }
+    .dash-ava-wrap { position: relative; width: 88px; height: 88px; flex: none; border-radius: 50%; overflow: hidden; border: 3px solid rgba(255, 255, 255, 0.7); box-shadow: 0 6px 20px rgba(0,0,0,0.4); background: rgba(255, 255, 255, 0.1); }
+    .dash-ava-img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity .25s ease; }
+    .dash-who { flex: 1; min-width: 0; }
+    .dash-who h2 { margin: 0 0 6px; font-size: 24px; font-weight: 700; color: #ffffff; letter-spacing: -0.02em; transition: color .2s ease; }
+    .dash-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+    .dash-badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(255, 255, 255, 0.2); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.3); transition: background .2s ease, color .2s ease, border-color .2s ease; }
+    .dash-badge.role { background: rgba(46, 204, 113, 0.25); border-color: rgba(46, 204, 113, 0.45); color: #d4fced; }
+    .dash-meta { color: rgba(255, 255, 255, 0.85); font-size: 13.5px; transition: color .2s ease; }
+
+    /* Skeleton Loader cho Banner */
+    @keyframes dash-shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .dash-id-card.is-loading .dash-ava-wrap { border-color: rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.15); }
+    .dash-id-card.is-loading .dash-ava-wrap::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent); animation: dash-shimmer 1.5s infinite; }
+    .dash-id-card.is-loading .dash-ava-img { opacity: 0 !important; }
+    .dash-id-card.is-loading .dash-badges .dash-badge { color: transparent !important; background: rgba(255, 255, 255, 0.18) !important; border-color: rgba(255, 255, 255, 0.12) !important; position: relative; overflow: hidden; user-select: none; }
+    .dash-id-card.is-loading .dash-badges .dash-badge::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent); animation: dash-shimmer 1.5s infinite; }
+    .dash-id-card.is-loading #dash-fullname { color: transparent !important; background: rgba(255, 255, 255, 0.18); border-radius: 6px; width: fit-content; min-width: 180px; position: relative; overflow: hidden; user-select: none; }
+    .dash-id-card.is-loading #dash-fullname::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent); animation: dash-shimmer 1.5s infinite; }
+    .dash-id-card.is-loading #dash-meta { color: transparent !important; background: rgba(255, 255, 255, 0.15); border-radius: 4px; width: fit-content; min-width: 140px; position: relative; overflow: hidden; user-select: none; margin-top: 4px; }
+    .dash-id-card.is-loading #dash-meta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent); animation: dash-shimmer 1.5s infinite; }
+
+    .dash-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 24px 0; }
+    .dash-stat { min-height: 72px; box-sizing: border-box; padding: 14px 16px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); display: flex; flex-direction: column; gap: 4px; }
+    .dash-stat small { color: #8fa0be; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+    .dash-stat b { font-size: 19px; color: #ffffff; font-weight: 700; }
+    .dash-section { margin-top: 24px; }
+    .dash-ava-edit { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; padding: 14px 16px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); }
+    @media (max-width: 640px) {
+      .dash-main { flex-direction: column; text-align: center; }
+      .dash-badges { justify-content: center; }
+      .dash-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body class="dashboard-page">
+  <div class="dash-wrap">
+    <!-- Thanh hành động cân đối: Quay lại trang chủ & Split Action (#010: Đăng xuất / Xóa tài khoản) -->
+    <div class="dash-top-bar">
+      <a href="/" class="dash-back">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <span>Quay lại Trang chủ</span>
+      </a>
+      <div class="ux u010" id="dash-u010" data-state="idle" data-open="0" data-mode="logout">
+        <div class="u010-grp">
+          <button class="u010-main" type="button" id="dash-logout-btn">
+            <span class="u010-ic" aria-hidden="true">
+              <svg class="u010-go" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+              <svg class="u010-spin" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 8 8"/></svg>
+              <svg class="u010-ok" viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg>
+            </span>
+            <span class="u010-labs"><span class="u010-lab">Đăng xuất</span></span>
+            <span class="u010-bar" aria-hidden="true"></span>
+          </button>
+          <span class="u010-div" aria-hidden="true"></span>
+          <button class="u010-caret" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Chọn hành động tài khoản">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg>
+          </button>
+        </div>
+        <ul class="u010-menu" role="menu" aria-label="Tùy chọn tài khoản">
+          <li role="none">
+            <button class="u010-opt" type="button" role="menuitemradio" aria-checked="true" data-action="logout" data-mode="Đăng xuất" data-busy="Đang đăng xuất..." data-done="Đã đăng xuất">
+              <span class="u010-oi is-logout" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></span>
+              <span><b>Đăng xuất</b><small>Thoát phiên đăng nhập hiện tại</small></span>
+              <span class="u010-chk" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2L9.5 3.6"/></svg></span>
+            </button>
+          </li>
+          <li role="none">
+            <button class="u010-opt" type="button" role="menuitemradio" aria-checked="false" data-action="delete" data-mode="Xóa tài khoản" data-busy="Đang mở..." data-done="Xác nhận xóa">
+              <span class="u010-oi is-delete" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M7 7l.8 12.2h8.4L17 7"/></svg></span>
+              <span><b>Xóa tài khoản</b><small>Xóa vĩnh viễn hồ sơ &amp; dữ liệu</small></span>
+              <span class="u010-chk" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2L9.5 3.6"/></svg></span>
+            </button>
+          </li>
+        </ul>
+        <span class="u010-live" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <!-- User Header Card (Fixed min-height & Skeleton Loader chống giật khung hình) -->
+    <div class="dash-id-card is-loading" id="dash-id-card">
+      <div class="dash-main">
+        <div class="dash-ava-wrap">
+          <img src="./avatar.png" id="dash-avatar" class="dash-ava-img" alt="Avatar">
+        </div>
+        <div class="dash-who">
+          <div class="dash-badges" id="dash-badges">
+            <span class="dash-badge role" id="dash-role">Học sinh</span>
+            <span class="dash-badge" id="dash-uid">U0000</span>
+          </div>
+          <h2 id="dash-fullname">Đang tải...</h2>
+          <div class="dash-meta" id="dash-meta">Lớp -- · @username</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stat Tiles -->
+    <div class="dash-stats">
+      <div class="dash-stat"><small>Đã quyên góp</small><b id="st-spent">0 đ</b></div>
+      <div class="dash-stat"><small>Đơn đã in</small><b id="st-done">0</b></div>
+      <div class="dash-stat"><small>Đang chờ in</small><b id="st-pending">0</b></div>
+      <div class="dash-stat"><small>Voucher</small><b id="st-voucher">0</b></div>
+    </div>
+
+    <!-- Profile Editor Card (Lucian #250 Unsaved changes bar) -->
+    <div class="card dash-section ux u250" id="dash-u250">
+      <div class="u250-br" id="u250-br" role="status">
+        <span class="u250-tx" id="u250-tx"></span>
+        <button type="button" class="u250-cx" id="u250-cx" tabindex="-1">Hủy bỏ</button>
+        <button type="button" class="u250-sv" id="u250-sv" tabindex="-1"><i aria-hidden="true"></i><b>Lưu</b></button>
+      </div>
+
+      <header>
+        <div class="eyebrow">Hồ sơ cá nhân</div>
+        <h2 style="margin: 4px 0 16px; font-size: 20px;">Chỉnh sửa thông tin tài khoản</h2>
+      </header>
+
+      <!-- Đổi Avatar -->
+      <div class="dash-ava-edit">
+        <button type="button" class="btn sm cyan" id="btn-pick-ava">📷 Tải ảnh đại diện mới</button>
+        <input type="file" id="dash-ava-input" accept=".png,.jpg,.jpeg,.webp" hidden>
+        <span class="muted" style="font-size: 13px;">Hỗ trợ ảnh PNG, JPG, WebP</span>
+      </div>
+
+      <form id="dash-profile-form" class="p-form u250-fm" style="position: static;">
+        <div class="field">
+          <label for="pf-username">Tên đăng nhập (Username)</label>
+          <input id="pf-username" class="u250-in" name="username" required maxlength="30" readonly style="opacity: 0.8; cursor: not-allowed;">
+        </div>
+
+        <div class="field">
+          <label for="pf-fullname">Họ tên</label>
+          <input id="pf-fullname" class="u250-in" name="fullname" required maxlength="60">
+        </div>
+
+        <div class="field">
+          <span class="lbl">Lớp</span>
+          <div class="class-grid">
+            <div>
+              <small>Khối lớp</small>
+              <div class="stepper" id="st-grade-box">
+                <button type="button" data-step="-1">−</button>
+                <input id="pf-grade" name="grade" type="number" min="1" max="12" value="9" required>
+                <button type="button" data-step="1">+</button>
+              </div>
+            </div>
+            <div>
+              <small>Số thứ tự lớp</small>
+              <div class="stepper" id="st-classno-box">
+                <button type="button" data-step="-1">−</button>
+                <input id="pf-classno" name="classNo" type="number" min="1" max="20" value="1" required>
+                <button type="button" data-step="1">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pf-phone">Số điện thoại</label>
+          <input id="pf-phone" class="u250-in" name="phone" type="tel">
+        </div>
+
+        <div class="field">
+          <label for="pf-email">Email</label>
+          <input id="pf-email" class="u250-in" name="email" type="email" required>
+        </div>
+
+        <div class="field">
+          <label for="pf-pw">Mật khẩu mới (để trống nếu giữ nguyên)</label>
+          <input id="pf-pw" class="u250-in" name="password" type="password" autocomplete="new-password" placeholder="Tối thiểu 6 ký tự...">
+        </div>
+
+        <div class="field">
+          <label for="pf-code">Passcode mới 4-8 số (để trống nếu giữ nguyên)</label>
+          <input id="pf-code" class="u250-in" name="passcode" type="password" inputmode="numeric" placeholder="4-8 chữ số...">
+        </div>
+
+        <div class="u250-rw">
+          <div>
+            <b>Thông báo tiến trình đơn in</b>
+            <small>Nhận thông báo khi đơn in hoàn tất và sẵn sàng nhận</small>
+          </div>
+          <button type="button" class="u250-sw" id="u250-sw" role="switch" aria-checked="true" aria-label="Thông báo tiến trình đơn in"></button>
+        </div>
+
+        <span class="u250-lb">Màu chủ đề thẻ cá nhân</span>
+        <div class="u250-cs" id="u250-cs" role="radiogroup" aria-label="Màu chủ đề thẻ cá nhân"></div>
+
+        <p class="form-msg" id="dash-msg"></p>
+
+        <div class="dlg-actions">
+          <button type="submit" class="btn primary" id="dash-save-btn">Lưu thay đổi</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Lucian UX/UI Prompt #269 · Xác nhận xóa tài khoản bằng cách nhập đúng Họ tên -->
+    <div class="ux u269 dash-section" id="dash-u269">
+      <div class="u269-pg">
+        <h3>Quản lý tài khoản</h3>
+        <div class="u269-pc" id="u269-pc">
+          <i aria-hidden="true"></i>
+          <div>
+            <b id="u269-card-name">Người dùng</b>
+            <small id="u269-card-meta">Tài khoản đang hoạt động</small>
+          </div>
+        </div>
+        <div class="u269-dg">
+          <b>Vùng nguy hiểm · Xóa tài khoản</b>
+          <div>
+            <span>Xóa vĩnh viễn tài khoản, hồ sơ cá nhân và toàn bộ dữ liệu liên quan</span>
+            <button type="button" class="u269-dz" id="u269-dz">Xóa tài khoản</button>
+          </div>
+        </div>
+      </div>
+      <div class="u269-em" aria-hidden="true">Tài khoản đang chờ xóa vĩnh viễn...</div>
+      <div class="u269-fr" id="u269-fr" aria-hidden="true"></div>
+      <div class="u269-dim" id="u269-dim" aria-hidden="true"></div>
+      <div class="u269-md" id="u269-md" role="alertdialog" aria-modal="true" aria-hidden="true">
+        <h4 class="u269-ht" id="u269-ht"><i aria-hidden="true">!</i>Xóa vĩnh viễn tài khoản?</h4>
+        <p>Hành động này không thể hoàn tác. Nhập chính xác <b>họ tên</b> của bạn bên dưới để mở khóa nút xóa.</p>
+        <div class="u269-nm" id="u269-nm" aria-hidden="true"></div>
+        <input class="u269-in" id="u269-in" aria-label="Nhập chính xác họ tên của bạn" autocomplete="off" spellcheck="false" placeholder="Nhập đúng họ tên của bạn...">
+        <div class="u269-bs">
+          <button type="button" class="u269-cx" id="u269-cx">Hủy</button>
+          <button type="button" class="u269-go" id="u269-go" disabled>Xóa vĩnh viễn</button>
+        </div>
+      </div>
+      <div class="u269-tt" id="u269-tt" role="status">
+        <span>Đã đánh dấu xóa tài khoản</span>
+        <button type="button" class="u269-un" id="u269-un" tabindex="-1">Hoàn tác</button>
+        <i aria-hidden="true"></i>
+      </div>
+    </div>
+
+    <!-- Lucian UX/UI Prompt #003 · Hold to delete (Bước 1 trước khi nhập lại tên #269) -->
+    <div class="u003-overlay" id="dash-u003-overlay" aria-hidden="true">
+      <div class="ux u003" id="dash-u003" role="dialog" aria-modal="true" aria-labelledby="u003-title">
+        <div class="u003-head">
+          <h4 id="u003-title">Xác nhận giữ để xóa tài khoản</h4>
+          <p>Nhấn giữ nút bên dưới 1,2 giây để mở bước nhập tên xác nhận</p>
+        </div>
+        <div class="u003-file">
+          <span class="u003-ic" aria-hidden="true"></span>
+          <span><b id="u003-card-name">Người dùng</b><small id="u003-card-meta">Tài khoản đang hoạt động</small></span>
+        </div>
+        <div class="u003-row">
+          <button class="u003-btn" type="button" aria-label="Giữ để xóa tài khoản">
+            <span class="u003-lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M7 7l.8 12.2h8.4L17 7"/></svg>Giữ để xóa tài khoản</span>
+            <span class="u003-lab u003-fill" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M7 7l.8 12.2h8.4L17 7"/></svg>Giữ để xóa tài khoản</span>
+          </button>
+          <div class="u003-done" role="status">
+            <span>Đã xác nhận giữ</span>
+            <button class="u003-undo" type="button">Hoàn tác</button>
+          </div>
+        </div>
+        <button type="button" class="u003-cancel" id="u003-cancel">Đóng</button>
+      </div>
+    </div>
+
+    <!-- Khung chân trang điều khoản & thỏa thuận -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>© 2026 Kho Học Liệu &amp; Thuê In · THCS Bến Tre</span>
+        <a href="/terms" class="footer-link">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          <span>Điều khoản dịch vụ &amp; Thỏa thuận (ToS / EULA)</span>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+  <script src="/floating-nav.js"></script>
+  <script>
+    const fmtMoney = (n) => Number(n || 0).toLocaleString("vi-VN") + " đ";
+    let currentUserData = null;
+
+    // Đọc trực tiếp từ file user_data.json nằm cùng cấp thư mục
+    async function loadLocalUserData() {
+      try {
+        const res = await fetch("./user_data.json?t=" + Date.now(), { cache: "no-cache" });
+        if (!res.ok) throw new Error("Không thể đọc user_data.json");
+        const u = await res.json();
+        currentUserData = u;
+        renderData(u);
+      } catch (err) {
+        console.warn("Lỗi đọc user_data.json trực tiếp:", err);
+        // Fallback đọc qua API nếu cần
+        try {
+          const me = await api("/api/me");
+          currentUserData = me;
+          renderData(me);
+        } catch (e) {
+          $("#dash-fullname").textContent = "Chưa đăng nhập";
+          const card = $("#dash-id-card");
+          if (card) card.classList.remove("is-loading");
+          const ava = $("#dash-avatar");
+          if (ava) {
+            ava.onerror = null;
+            ava.src = "/Data/default_avatar.png";
+            ava.style.opacity = "1";
+          }
+        }
+      }
+    }
+
+    /* ========== LUCIAN #250 UNSAVED CHANGES BAR CONTROLLER ========== */
+    const u250Root = $("#dash-u250");
+    const u250Br = $("#u250-br");
+    const u250Tx = $("#u250-tx");
+    const u250Cx = $("#u250-cx");
+    const u250Sv = $("#u250-sv");
+    const u250Sw = $("#u250-sw");
+    const u250Cs = $("#u250-cs");
+    const COL = ["#1f5eff", "#10B981", "#F59E0B", "#E11D48"];
+    const COL_GRADS = [
+      "linear-gradient(135deg, #142862, #1f5eff 55%, #1898b8)",
+      "linear-gradient(135deg, #064e3b, #10b981 55%, #0d9488)",
+      "linear-gradient(135deg, #78350f, #f59e0b 55%, #ea580c)",
+      "linear-gradient(135deg, #881337, #e11d48 55%, #9333ea)"
+    ];
+    const COL_NAMES = ["Xanh đại dương", "Xanh ngọc lục bảo", "Vàng hổ phách", "Đỏ hồng ngọc"];
+
+    let saved = {
+      fullname: "",
+      grade: "9",
+      classNo: "1",
+      phone: "",
+      email: "",
+      password: "",
+      passcode: "",
+      alert: store.get("dashOrderAlert", true) !== false,
+      color: Number(store.get("dashCardColor", 0)) || 0
+    };
+    let now = { ...saved };
+
+    const C = COL.map(function (c, i) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "u250-cl";
+      b.setAttribute("role", "radio");
+      b.style.background = c;
+      b.setAttribute("aria-label", "Màu " + COL_NAMES[i]);
+      b.addEventListener("click", function () {
+        now.color = i;
+        paintU250();
+        diffU250();
+      });
+      u250Cs.appendChild(b);
+      return b;
+    });
+
+    function applyCardTheme(colorIdx) {
+      const card = $("#dash-id-card");
+      if (card) card.style.background = COL_GRADS[colorIdx] || COL_GRADS[0];
+    }
+
+    function paintU250() {
+      $("#pf-fullname").value = now.fullname;
+      $("#pf-grade").value = now.grade;
+      $("#pf-classno").value = now.classNo;
+      $("#pf-phone").value = now.phone;
+      $("#pf-email").value = now.email;
+      $("#pf-pw").value = now.password;
+      $("#pf-code").value = now.passcode;
+      u250Sw.setAttribute("aria-checked", String(Boolean(now.alert)));
+      C.forEach(function (b, i) {
+        b.setAttribute("aria-checked", String(i === now.color));
+      });
+      applyCardTheme(now.color);
+    }
+
+    const TRACKED_KEYS = ["fullname", "grade", "classNo", "phone", "email", "password", "passcode", "alert", "color"];
+    function changedU250() {
+      return TRACKED_KEYS.filter(function (k) {
+        return String(now[k] ?? "") !== String(saved[k] ?? "");
+      });
+    }
+
+    function diffU250() {
+      const n = changedU250().length;
+      u250Br.classList.remove("is-ok", "is-warn");
+      u250Tx.textContent = "Thay đổi chưa lưu: " + n;
+      u250Root.classList.toggle("is-dirty", n > 0);
+      u250Cx.tabIndex = u250Sv.tabIndex = n ? 0 : -1;
+    }
+
+    function readInputsToNow() {
+      now.fullname = $("#pf-fullname").value;
+      now.grade = String($("#pf-grade").value || "9");
+      now.classNo = String($("#pf-classno").value || "1");
+      now.phone = $("#pf-phone").value;
+      now.email = $("#pf-email").value;
+      now.password = $("#pf-pw").value;
+      now.passcode = $("#pf-code").value;
+      diffU250();
+    }
+
+    ["#pf-fullname", "#pf-grade", "#pf-classno", "#pf-phone", "#pf-email", "#pf-pw", "#pf-code"].forEach(function (sel) {
+      const el = $(sel);
+      if (!el) return;
+      el.addEventListener("input", readInputsToNow);
+      el.addEventListener("change", readInputsToNow);
+    });
+    $$(".stepper button[data-step]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setTimeout(readInputsToNow, 0);
+      });
+    });
+    u250Sw.addEventListener("click", function () {
+      now.alert = !now.alert;
+      paintU250();
+      diffU250();
+    });
+
+    function warnUnsaved(e) {
+      if (!changedU250().length) return false;
+      if (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
+      u250Tx.textContent = "Vui lòng Lưu hoặc Hủy thay đổi trước";
+      u250Br.classList.remove("is-warn");
+      void u250Br.offsetWidth;
+      u250Br.classList.add("is-warn");
+      setTimeout(function () {
+        if (u250Br.classList.contains("is-warn")) diffU250();
+      }, 1600);
+      u250Sv.focus({ preventScroll: true });
+      return true;
+    }
+
+    $$(".dash-back, .footer-link").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        if (warnUnsaved(e)) return;
+      });
+    });
+
+    function fieldElForKey(k) {
+      if (k === "fullname") return $("#pf-fullname");
+      if (k === "grade") return $("#st-grade-box");
+      if (k === "classNo") return $("#st-classno-box");
+      if (k === "phone") return $("#pf-phone");
+      if (k === "email") return $("#pf-email");
+      if (k === "password") return $("#pf-pw");
+      if (k === "passcode") return $("#pf-code");
+      if (k === "alert") return u250Sw;
+      if (k === "color") return C[now.color];
+      return null;
+    }
+
+    u250Cx.addEventListener("click", function () {
+      const ch = changedU250();
+      now = { ...saved };
+      paintU250();
+      $("#dash-msg").textContent = "";
+      ch.forEach(function (k) {
+        const el = fieldElForKey(k);
+        if (!el) return;
+        el.classList.remove("is-flash");
+        void el.offsetWidth;
+        el.classList.add("is-flash");
+      });
+      diffU250();
+    });
+
+    u250Sv.addEventListener("click", function () {
+      if (u250Sv.classList.contains("is-busy")) return;
+      $("#dash-profile-form").requestSubmit();
+    });
+
+    function renderData(u) {
+      const card = $("#dash-id-card");
+      const avaImg = $("#dash-avatar");
+
+      const fullName = (u && u.fullname && u.fullname.trim()) || (u && u.username) || "Người dùng";
+      $("#dash-fullname").textContent = fullName;
+
+      const roleText = (u.role === "admin" || u.isAdmin) ? "Quản trị viên" : (u.role || "Học sinh");
+      $("#dash-role").textContent = roleText;
+      $("#dash-uid").textContent = u.account_id || u.uid || u.id || "ID";
+
+      const className = u.class || (u.grade ? `${u.grade}/${u.class_no || 1}` : "");
+      const userMeta = u.username ? `@${u.username}` : "";
+      const metaParts = [];
+      if (className) metaParts.push(`Lớp ${className}`);
+      if (userMeta) metaParts.push(userMeta);
+      $("#dash-meta").textContent = metaParts.join(" · ") || "Học sinh";
+
+      $("#st-spent").textContent = fmtMoney(u.spent ?? u.totalDonated ?? 0);
+      $("#st-done").textContent = String(u.ordersDone ?? 0);
+      $("#st-pending").textContent = String(u.ordersPending ?? 0);
+      $("#st-voucher").textContent = String(u.voucher ?? 0);
+
+      // Điền form & đồng bộ trạng thái gốc của #250
+      $("#pf-username").value = u.username || "";
+      const [g, c] = String(u.class || "9/1").split("/");
+      saved = {
+        fullname: (u.fullname && u.fullname.trim()) || "",
+        grade: String(u.grade || parseInt(g, 10) || 9),
+        classNo: String(u.class_no || parseInt(c, 10) || 1),
+        phone: u.phone || "",
+        email: u.email || "",
+        password: "",
+        passcode: "",
+        alert: store.get("dashOrderAlert", true) !== false,
+        color: Number(store.get("dashCardColor", 0)) || 0
+      };
+      now = { ...saved };
+      paintU250();
+      diffU250();
+      if (typeof syncU269TargetName === "function") {
+        syncU269TargetName(fullName, metaParts.join(" · ") || "Học sinh");
+      }
+
+      // Avatar với fallback an toàn
+      avaImg.onerror = () => {
+        avaImg.onerror = null;
+        avaImg.src = "/Data/default_avatar.png";
+        avaImg.style.opacity = "1";
+      };
+      avaImg.onload = () => {
+        avaImg.style.opacity = "1";
+      };
+      if (avaImg.complete && avaImg.naturalWidth > 0) {
+        avaImg.style.opacity = "1";
+      } else {
+        avaImg.src = "./avatar.png?t=" + Date.now();
+      }
+
+      // Xóa class is-loading để hiển thị dữ liệu chính thức
+      if (card) {
+        card.classList.remove("is-loading");
+      }
+    }
+
+    loadLocalUserData();
+
+    // Xử lý đổi avatar
+    const pickBtn = $("#btn-pick-ava");
+    const avaInput = $("#dash-ava-input");
+    pickBtn.addEventListener("click", () => avaInput.click());
+
+    avaInput.addEventListener("change", async () => {
+      const file = avaInput.files && avaInput.files[0];
+      if (!file) return;
+      pickBtn.disabled = true;
+      pickBtn.textContent = "Đang tải ảnh lên...";
+      const msg = $("#dash-msg");
+      msg.textContent = "";
+      try {
+        const fd = new FormData();
+        fd.append("file", file, file.name);
+        const res = await api("/api/me/avatar", { method: "POST", body: fd });
+        $("#dash-avatar").src = "./avatar.png?t=" + Date.now();
+        msg.className = "form-msg ok";
+        msg.textContent = "Đã cập nhật ảnh đại diện thành công!";
+        loadLocalUserData();
+      } catch (err) {
+        msg.className = "form-msg";
+        msg.textContent = err.message || "Không thể tải ảnh lên.";
+      } finally {
+        pickBtn.disabled = false;
+        pickBtn.textContent = "📷 Tải ảnh đại diện mới";
+        avaInput.value = "";
+      }
+    });
+
+    // Lưu form chỉnh sửa thông tin (tích hợp Lucian #250 Save Bar animation)
+    $("#dash-profile-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (u250Sv.classList.contains("is-busy")) return;
+      const msg = $("#dash-msg");
+      const btn = $("#dash-save-btn");
+      const f = e.target;
+      const v = (n) => f.elements[n].value.trim();
+
+      if (v("phone") && !/^[0-9+\s]{8,15}$/.test(v("phone"))) {
+        msg.className = "form-msg";
+        msg.textContent = "Số điện thoại không hợp lệ.";
+        u250Tx.textContent = "Số điện thoại không hợp lệ";
+        u250Br.classList.remove("is-warn"); void u250Br.offsetWidth; u250Br.classList.add("is-warn");
+        return;
+      }
+      if (v("password") && v("password").length < 6) {
+        msg.className = "form-msg";
+        msg.textContent = "Mật khẩu mới tối thiểu 6 ký tự.";
+        u250Tx.textContent = "Mật khẩu tối thiểu 6 ký tự";
+        u250Br.classList.remove("is-warn"); void u250Br.offsetWidth; u250Br.classList.add("is-warn");
+        return;
+      }
+      if (v("passcode") && !/^\d{4,8}$/.test(v("passcode"))) {
+        msg.className = "form-msg";
+        msg.textContent = "Passcode mới phải gồm 4-8 chữ số.";
+        u250Tx.textContent = "Passcode phải gồm 4-8 chữ số";
+        u250Br.classList.remove("is-warn"); void u250Br.offsetWidth; u250Br.classList.add("is-warn");
+        return;
+      }
+
+      btn.disabled = true;
+      u250Sv.classList.add("is-busy");
+      msg.textContent = "";
+
+      const finishSaveUI = () => {
+        store.set("dashOrderAlert", Boolean(now.alert));
+        store.set("dashCardColor", Number(now.color) || 0);
+        now.password = "";
+        now.passcode = "";
+        $("#pf-pw").value = "";
+        $("#pf-code").value = "";
+        saved = { ...now };
+        u250Sv.classList.remove("is-busy");
+        u250Br.classList.remove("is-warn");
+        u250Br.classList.add("is-ok");
+        u250Tx.textContent = "Đã lưu thay đổi";
+        $("#dash-fullname").textContent = saved.fullname || $("#pf-username").value || "Người dùng";
+        $("#dash-meta").textContent = `Lớp ${saved.grade}/${saved.classNo} · @${$("#pf-username").value || "user"}`;
+        if (typeof syncU269TargetName === "function") {
+          syncU269TargetName(
+            saved.fullname || $("#pf-username").value || "Người dùng",
+            `Lớp ${saved.grade}/${saved.classNo} · @${$("#pf-username").value || "user"}`
+          );
+        }
+        msg.className = "form-msg ok";
+        msg.textContent = "Đã lưu thay đổi thông tin thành công!";
+        setTimeout(function () {
+          u250Root.classList.remove("is-dirty");
+          u250Cx.tabIndex = u250Sv.tabIndex = -1;
+        }, 900);
+      };
+
+      try {
+        await postJSON("/api/me/profile", {
+          username: v("username"),
+          fullname: v("fullname"),
+          grade: parseInt(v("grade"), 10),
+          class_no: parseInt(v("classNo"), 10),
+          email: v("email"),
+          phone: v("phone"),
+          password: v("password"),
+          passcode: v("passcode")
+        });
+        finishSaveUI();
+        loadLocalUserData();
+      } catch (err) {
+        // Nếu mở trực tiếp dashboard tĩnh chưa có token phiên đăng nhập thì vẫn hoàn tất hiệu ứng lưu cục bộ trên UI
+        if (!isUserLoggedIn()) {
+          setTimeout(finishSaveUI, 450);
+        } else {
+          u250Sv.classList.remove("is-busy");
+          msg.className = "form-msg";
+          msg.textContent = err.message || "Lỗi lưu thông tin.";
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Lucian #010 Split Action Button (Đăng xuất & Xóa tài khoản chung 1 ô pill)
+    (function initDashU010() {
+      const root = $("#dash-u010");
+      if (!root) return;
+      const main = root.querySelector(".u010-main");
+      const labs = root.querySelector(".u010-labs");
+      const caret = root.querySelector(".u010-caret");
+      const live = root.querySelector(".u010-live");
+      const opts = Array.prototype.slice.call(root.querySelectorAll(".u010-opt"));
+      const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let cur = opts[0];
+      let timers = [];
+      function later(fn, ms) { timers.push(setTimeout(function () { if (root.isConnected) fn(); }, ms)); }
+
+      function roll(text) {
+        const old = labs.lastElementChild;
+        if (old.textContent === text) return;
+        const s = document.createElement("span");
+        s.textContent = text;
+        s.style.position = "absolute"; s.style.left = "0"; s.style.top = "0";
+        s.style.transform = "translateY(100%)"; s.style.opacity = "0";
+        labs.appendChild(s);
+        void s.offsetWidth;
+        s.style.transform = "none"; s.style.opacity = "1";
+        old.style.transform = "translateY(-100%)"; old.style.opacity = "0";
+        setTimeout(function () { old.remove(); s.style.position = ""; }, rm ? 0 : 520);
+      }
+
+      function setOpen(v, focusFirst) {
+        root.dataset.open = v ? "1" : "0";
+        caret.setAttribute("aria-expanded", String(v));
+        opts.forEach(function (o) { o.tabIndex = v ? 0 : -1; });
+        if (v && focusFirst) setTimeout(function () { cur.focus({ preventScroll: true }); }, 30);
+      }
+      setOpen(false);
+
+      caret.addEventListener("click", function () { setOpen(root.dataset.open !== "1", true); });
+      opts.forEach(function (o, i) {
+        o.addEventListener("click", function () {
+          cur = o;
+          root.dataset.mode = o.dataset.action || "logout";
+          opts.forEach(function (x) { x.setAttribute("aria-checked", String(x === o)); });
+          roll(o.dataset.mode);
+          setOpen(false);
+          caret.focus({ preventScroll: true });
+        });
+        o.addEventListener("keydown", function (e) {
+          const d = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0;
+          if (d) { e.preventDefault(); opts[(i + d + opts.length) % opts.length].focus(); }
+        });
+      });
+
+      root.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && root.dataset.open === "1") { e.preventDefault(); setOpen(false); caret.focus({ preventScroll: true }); }
+      });
+      document.addEventListener("pointerdown", function (e) {
+        if (root.dataset.open === "1" && root.isConnected && !root.contains(e.target)) setOpen(false);
+      });
+
+      main.addEventListener("click", function () {
+        if (root.dataset.state !== "idle") return;
+        setOpen(false);
+        const action = cur.dataset.action || "logout";
+        root.dataset.state = "busy";
+        roll(cur.dataset.busy);
+        live.textContent = cur.dataset.busy;
+        later(function () {
+          root.dataset.state = "done";
+          roll(cur.dataset.done);
+          live.textContent = cur.dataset.done;
+          if (action === "delete") {
+            if (typeof openU003Modal === "function") openU003Modal();
+          } else {
+            confirmLogout({
+              onConfirm: () => {
+                postJSON("/api/logout", {}).catch(() => {});
+                localStorage.removeItem("currentUser");
+                location.href = "/";
+              }
+            });
+          }
+        }, rm ? 60 : 520);
+        later(function () {
+          root.dataset.state = "idle";
+          roll(cur.dataset.mode);
+          live.textContent = "";
+        }, rm ? 400 : 1700);
+      });
+    })();
+
+    /* ========== LUCIAN #003 HOLD TO DELETE -> LUCIAN #269 TYPE-THE-NAME ========== */
+    const u003Overlay = $("#dash-u003-overlay");
+    const u003Root = $("#dash-u003");
+    const u003Btn = u003Root ? u003Root.querySelector(".u003-btn") : null;
+    const u003File = u003Root ? u003Root.querySelector(".u003-file") : null;
+    const u003Done = u003Root ? u003Root.querySelector(".u003-done") : null;
+    const u003Undo = u003Root ? u003Root.querySelector(".u003-undo") : null;
+    const u003Cancel = $("#u003-cancel");
+    const rm003 = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let u003P = 0, u003Raf = 0, u003Last = 0, u003Holding = false, u003Finished = false, u003NextTimer = 0;
+
+    function setU003Progress(v) {
+      u003P = v;
+      if (u003Btn) u003Btn.style.setProperty("--p", v.toFixed(4));
+    }
+    function restoreU003() {
+      clearTimeout(u003NextTimer);
+      u003Holding = false;
+      u003Finished = false;
+      cancelAnimationFrame(u003Raf);
+      u003Raf = 0;
+      u003Last = 0;
+      setU003Progress(0);
+      if (u003File) u003File.classList.remove("is-gone");
+      if (u003Btn) {
+        u003Btn.classList.remove("is-gone", "is-holding");
+        u003Btn.removeAttribute("tabindex");
+      }
+      if (u003Done) u003Done.classList.remove("is-on");
+    }
+    function openU003Modal() {
+      if (!u003Overlay || u269Root.classList.contains("is-gone")) return;
+      restoreU003();
+      u003Overlay.classList.add("is-open");
+      u003Overlay.setAttribute("aria-hidden", "false");
+      if (u003Btn) setTimeout(function () { u003Btn.focus({ preventScroll: true }); }, rm003 ? 0 : 120);
+    }
+    function closeU003Modal() {
+      if (!u003Overlay) return;
+      restoreU003();
+      u003Overlay.classList.remove("is-open");
+      u003Overlay.setAttribute("aria-hidden", "true");
+    }
+    if (u003Root && u003Btn) {
+      const HOLD = 1200;
+      const tick003 = (nowTs) => {
+        if (!u003Root.isConnected) return;
+        const dt = nowTs - (u003Last || nowTs);
+        u003Last = nowTs;
+        if (u003Holding) setU003Progress(Math.min(1, u003P + dt / HOLD));
+        else setU003Progress(Math.max(0, u003P - dt / (HOLD / 2.4)));
+        u003Btn.style.setProperty("--shake", u003Holding && u003P > 0.55 && !rm003 ? "running" : "paused");
+        if (u003P >= 1 && u003Holding) {
+          u003Holding = false; u003Finished = true; u003Raf = 0; u003Last = 0;
+          u003Btn.classList.remove("is-holding");
+          u003File.classList.add("is-gone");
+          u003Btn.classList.add("is-gone");
+          u003Btn.setAttribute("tabindex", "-1");
+          u003Done.classList.add("is-on");
+          u003Undo.focus({ preventScroll: true });
+          clearTimeout(u003NextTimer);
+          u003NextTimer = setTimeout(function () {
+            closeU003Modal();
+            openU269Modal(true);
+          }, rm003 ? 120 : 750);
+          return;
+        }
+        if (u003Holding || u003P > 0) u003Raf = requestAnimationFrame(tick003);
+        else { u003Raf = 0; u003Last = 0; }
+      };
+      const start003 = () => {
+        if (u003Finished) return;
+        u003Holding = true;
+        u003Btn.classList.add("is-holding");
+        if (!u003Raf) { u003Last = 0; u003Raf = requestAnimationFrame(tick003); }
+      };
+      const stop003 = () => {
+        u003Holding = false;
+        u003Btn.classList.remove("is-holding");
+        if (!u003Raf && u003P > 0) u003Raf = requestAnimationFrame(tick003);
+      };
+      u003Btn.addEventListener("pointerdown", function (e) { if (e.button === 0) { u003Btn.setPointerCapture(e.pointerId); start003(); } });
+      u003Btn.addEventListener("pointerup", stop003);
+      u003Btn.addEventListener("pointercancel", stop003);
+      u003Btn.addEventListener("lostpointercapture", stop003);
+      u003Btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      u003Btn.addEventListener("keydown", function (e) {
+        if (e.key === " " || e.key === "Enter") { e.preventDefault(); if (!e.repeat) start003(); }
+      });
+      u003Btn.addEventListener("keyup", function (e) { if (e.key === " " || e.key === "Enter") stop003(); });
+      u003Btn.addEventListener("blur", stop003);
+      u003Btn.addEventListener("click", function (e) { e.preventDefault(); });
+      u003Undo.addEventListener("click", function () { restoreU003(); u003Btn.focus({ preventScroll: true }); });
+      if (u003Cancel) u003Cancel.addEventListener("click", closeU003Modal);
+      u003Overlay.addEventListener("click", function (e) { if (e.target === u003Overlay) closeU003Modal(); });
+      u003Overlay.addEventListener("keydown", function (e) { if (e.key === "Escape") closeU003Modal(); });
+    }
+
+    /* ========== LUCIAN #269 TYPE-THE-NAME DELETE CONFIRMATION (XÓA TÀI KHOẢN BẰNG HỌ TÊN) ========== */
+    const u269Root = $("#dash-u269");
+    const u269Dz = $("#u269-dz");
+    const u269Md = $("#u269-md");
+    const u269Nm = $("#u269-nm");
+    const u269In = $("#u269-in");
+    const u269Go = $("#u269-go");
+    const u269Cx = $("#u269-cx");
+    const u269Fr = $("#u269-fr");
+    const u269Tt = $("#u269-tt");
+    const u269Bar = u269Tt ? u269Tt.querySelector("i") : null;
+    const u269Un = $("#u269-un");
+    const u269Dim = $("#u269-dim");
+    const rm269 = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    u269Md.setAttribute("aria-labelledby", "u269-ht");
+
+    let u269Name = "Người dùng";
+    let u269Spans = [];
+    let u269LastLen = 0;
+
+    function syncU269TargetName(nameStr, metaStr) {
+      u269Name = (nameStr && nameStr.trim()) || "Người dùng";
+      $("#u269-card-name").textContent = u269Name;
+      if (metaStr) $("#u269-card-meta").textContent = metaStr;
+      if ($("#u003-card-name")) $("#u003-card-name").textContent = u269Name;
+      if (metaStr && $("#u003-card-meta")) $("#u003-card-meta").textContent = metaStr;
+      u269Nm.innerHTML = "";
+      u269Spans = u269Name.split("").map(function (ch) {
+        const s = document.createElement("span");
+        s.textContent = ch;
+        u269Nm.appendChild(s);
+        return s;
+      });
+      syncU269Input();
+    }
+
+    function syncU269Input() {
+      const v = u269In.value;
+      let k = 0;
+      while (k < v.length && v[k] === u269Name[k]) k++;
+      u269Spans.forEach(function (s, i) { s.classList.toggle("is-ok", i < k); });
+      if (v.length > u269LastLen && k < v.length && !rm269) {
+        u269In.classList.remove("is-shake");
+        void u269In.offsetWidth;
+        u269In.classList.add("is-shake");
+      }
+      u269LastLen = v.length;
+      u269Go.disabled = v !== u269Name;
+    }
+
+    function openU269Modal(v) {
+      u269Root.classList.toggle("is-m", v);
+      u269Md.setAttribute("aria-hidden", String(!v));
+      if (v) {
+        u269In.value = "";
+        u269LastLen = 0;
+        syncU269Input();
+        setTimeout(function () { u269In.focus({ preventScroll: true }); }, rm269 ? 0 : 180);
+      } else {
+        u269Dz.focus({ preventScroll: true });
+      }
+    }
+
+    function shatterU269() {
+      u269Fr.innerHTML = "";
+      if (rm269) return;
+      for (let y = 0; y < 66; y += 11) {
+        for (let x = 0; x < 304; x += 16) {
+          const s = document.createElement("span");
+          s.style.cssText = "left:" + x + "px;top:" + y + "px;width:16px;height:11px";
+          u269Fr.appendChild(s);
+          if (s.animate) {
+            s.animate(
+              [
+                { transform: "none", opacity: 1 },
+                {
+                  transform:
+                    "translate(" + ((Math.random() - 0.3) * 90).toFixed(0) + "px," +
+                    (40 + Math.random() * 120).toFixed(0) + "px) rotate(" +
+                    ((Math.random() - 0.5) * 200).toFixed(0) + "deg) scale(.4)",
+                  opacity: 0
+                }
+              ],
+              { duration: 700 + Math.random() * 300, delay: (x / 304) * 220 + Math.random() * 80, easing: "cubic-bezier(.5,0,.8,.6)", fill: "forwards" }
+            );
+          }
+        }
+      }
+      setTimeout(function () { u269Fr.innerHTML = ""; }, 1400);
+    }
+
+    let u269Tm = 0, u269Anim = null;
+    u269Go.addEventListener("click", function () {
+      if (u269Go.disabled) return;
+      openU269Modal(false);
+      shatterU269();
+      u269Root.classList.add("is-gone");
+      u269Tt.classList.add("is-on");
+      u269Un.tabIndex = 0;
+      if (u269Anim) u269Anim.cancel();
+      if (u269Bar && u269Bar.animate) {
+        u269Anim = u269Bar.animate([{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }], { duration: 6000, fill: "forwards" });
+      }
+      clearTimeout(u269Tm);
+      u269Tm = setTimeout(async function () {
+        u269Tt.classList.remove("is-on");
+        u269Un.tabIndex = -1;
+        try {
+          await api("/api/me", { method: "DELETE" });
+        } catch (err) {}
+        localStorage.removeItem("currentUser");
+        location.href = "/";
+      }, 6000);
+    });
+
+    u269Un.addEventListener("click", function () {
+      clearTimeout(u269Tm);
+      if (u269Anim) u269Anim.cancel();
+      u269Tt.classList.remove("is-on");
+      u269Un.tabIndex = -1;
+      u269Root.classList.remove("is-gone");
+      u269Dz.focus({ preventScroll: true });
+    });
+
+    u269Dz.addEventListener("click", function () {
+      if (!u269Root.classList.contains("is-gone")) openU003Modal();
+    });
+    u269Cx.addEventListener("click", function () { openU269Modal(false); });
+    u269Dim.addEventListener("click", function () { openU269Modal(false); });
+    u269Root.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && u269Root.classList.contains("is-m")) openU269Modal(false);
+      if (e.key === "Enter" && document.activeElement === u269In && !u269Go.disabled) u269Go.click();
+    });
+    u269In.addEventListener("input", syncU269Input);
+    syncU269TargetName("Người dùng", "Học sinh");
+  </script>
+</body>
+</html>

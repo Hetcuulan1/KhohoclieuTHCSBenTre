@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#101114">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <title>Tải xuống ứng dụng · Kho Học Liệu &amp; Thuê In</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/pages.css">
+  <link rel="stylesheet" href="/floating-nav.css">
+  <link rel="stylesheet" href="/unslop.css">
+  <style>
+    .dl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+    @media (max-width: 720px) {
+      .dl-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .dl-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 26px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: var(--us-card, #19191b);
+      box-shadow: var(--us-top, inset 0 1px 0 rgba(255, 255, 255, 0.06));
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .dl-card:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    .dl-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .dl-plat-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .dl-ico {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.05);
+      color: #75b7ff;
+    }
+    .dl-ico.android {
+      color: #62c997;
+    }
+    .dl-ico svg {
+      width: 24px;
+      height: 24px;
+    }
+    .dl-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #f5f5f7;
+    }
+    .dl-sub {
+      margin-top: 3px;
+      font-size: 13px;
+      color: #a7a9b5;
+    }
+    .dl-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      border: 1px solid rgba(117, 183, 255, 0.28);
+      background: rgba(117, 183, 255, 0.12);
+      color: #75b7ff;
+    }
+    .dl-badge.dev {
+      border-color: rgba(255, 178, 107, 0.28);
+      background: rgba(255, 178, 107, 0.12);
+      color: #ffb26b;
+    }
+    .dl-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #c7c8ce;
+    }
+    .dl-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 13px;
+      color: #a7a9b5;
+      font-variant-numeric: tabular-nums;
+    }
+    .dl-meta span strong {
+      color: #f5f5f7;
+      font-weight: 600;
+    }
+    .dl-btn {
+      width: 100%;
+      min-height: 46px;
+      gap: 9px;
+      font-size: 14.5px;
+      font-weight: 600;
+      border-radius: 12px;
+      text-decoration: none;
+    }
+    .dl-btn svg {
+      width: 18px;
+      height: 18px;
+      flex: none;
+    }
+    .dl-note {
+      margin-top: 18px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #a7a9b5;
+    }
+    .dl-note strong {
+      color: #f5f5f7;
+    }
+
+    /* Light Theme */
+    html[data-theme="light"] .dl-card {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.1);
+      box-shadow: 0 8px 26px rgba(15, 23, 42, 0.05);
+    }
+    html[data-theme="light"] .dl-card:hover {
+      border-color: rgba(15, 23, 42, 0.18);
+    }
+    html[data-theme="light"] .dl-ico {
+      background: #f0f3fa;
+      border-color: rgba(15, 23, 42, 0.08);
+      color: #1f5eff;
+    }
+    html[data-theme="light"] .dl-ico.android {
+      background: #ecf9f3;
+      color: #119c72;
+    }
+    html[data-theme="light"] .dl-title,
+    html[data-theme="light"] .dl-meta span strong,
+    html[data-theme="light"] .dl-note strong {
+      color: #101114;
+    }
+    html[data-theme="light"] .dl-sub,
+    html[data-theme="light"] .dl-meta,
+    html[data-theme="light"] .dl-note {
+      color: #555866;
+    }
+    html[data-theme="light"] .dl-desc {
+      color: #363945;
+    }
+    html[data-theme="light"] .dl-meta {
+      background: #f5f7fb;
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="light"] .dl-note {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.08);
+    }
+    html[data-theme="light"] .dl-badge {
+      background: rgba(31, 94, 255, 0.1);
+      border-color: rgba(31, 94, 255, 0.24);
+      color: #1f5eff;
+    }
+    html[data-theme="light"] .dl-badge.dev {
+      background: rgba(214, 115, 30, 0.1);
+      border-color: rgba(214, 115, 30, 0.24);
+      color: #c25e0a;
+    }
+  </style>
+</head>
+<body class="settings-page download-page">
+  <div class="shell">
+    <main>
+      <header class="page-head">
+        <div class="eyebrow">Ứng dụng chính thức</div>
+        <h1>Tải xuống</h1>
+        <p class="muted" style="margin:8px 0 0;font-size:14.5px">Cài đặt ứng dụng Kho Học Liệu &amp; Thuê In trên thiết bị của bạn để truy cập nhanh hơn.</p>
+      </header>
+
+      <section class="dl-grid" aria-label="Lựa chọn nền tảng tải xuống">
+        <!-- Windows -->
+        <article class="dl-card">
+          <div style="display:grid;gap:14px">
+            <div class="dl-card-head">
+              <div class="dl-plat-wrap">
+                <span class="dl-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 5.45 10.94 4.3v7.15H3V5.45Zm0 13.1V12.5h7.94v7.2L3 18.55Zm8.9-14.39L21 2.9v8.55h-9.1V4.16Zm0 15.68v-7.34H21v8.6l-9.1-1.26Z"/>
+                  </svg>
+                </span>
+                <div>
+                  <h2 class="dl-title">Windows</h2>
+                  <div class="dl-sub">Ứng dụng Desktop (WinUI 3)</div>
+                </div>
+              </div>
+              <span class="dl-badge" id="win-version">v1.0.0</span>
+            </div>
+
+            <p class="dl-desc">
+              Giao diện chuẩn Windows 11 Mica hiện đại, hỗ trợ xem trước PDF/DOCX mượt mà, đặt in nhanh chóng và đồng bộ trực tiếp với tài khoản web.
+            </p>
+
+            <div class="dl-meta">
+              <span>Định dạng: <strong id="win-filename">KhoHocLieu-Setup.msi</strong></span>
+              <span>Dung lượng: <strong id="win-size">Đang kiểm tra...</strong></span>
+              <span>Hỗ trợ: <strong>Windows 10 / 11 (64-bit)</strong></span>
+            </div>
+          </div>
+
+          <a href="/download/windows" download="KhoHocLieu-Setup.msi" class="btn primary dl-btn" id="btn-download-windows">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"/>
+              <path d="m7 11 5 5 5-5"/>
+              <path d="M4 19.5h16"/>
+            </svg>
+            <span>Tải xuống cho Windows</span>
+          </a>
+        </article>
+
+        <!-- Android -->
+        <article class="dl-card">
+          <div style="display:grid;gap:14px">
+            <div class="dl-card-head">
+              <div class="dl-plat-wrap">
+                <span class="dl-ico android" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/>
+                    <path d="M10.5 18.5h3"/>
+                  </svg>
+                </span>
+                <div>
+                  <h2 class="dl-title">Android</h2>
+                  <div class="dl-sub">Ứng dụng di động (.apk)</div>
+                </div>
+              </div>
+              <span class="dl-badge dev">Đang phát triển</span>
+            </div>
+
+            <p class="dl-desc">
+              Phiên bản ứng dụng riêng cho điện thoại Android đang được hoàn thiện. Trong lúc chờ đợi, bạn có thể dùng ngay phiên bản Web trên trình duyệt hoặc chọn <b>Thêm vào màn hình chính</b>.
+            </p>
+
+            <div class="dl-meta">
+              <span>Định dạng: <strong>APK</strong></span>
+              <span>Trạng thái: <strong>Đang phát triển</strong></span>
+            </div>
+          </div>
+
+          <button type="button" class="btn dl-btn" disabled aria-disabled="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7.5v4.8l3 1.7"/>
+            </svg>
+            <span>Android · Đang phát triển</span>
+          </button>
+        </article>
+      </section>
+
+      <div class="dl-note">
+        <strong>Lưu ý khi cài đặt trên Windows:</strong> Sau khi tải về tệp <code>KhoHocLieu-Setup.msi</code>, bạn mở tệp để cài đặt như phần mềm bình thường. Nếu Windows SmartScreen hiện cảnh báo tệp mới tải từ internet, hãy chọn <b>More info</b> → <b>Run anyway</b> để tiếp tục.
+      </div>
+
+      <!-- Khung chân trang điều khoản & thỏa thuận -->
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <span>© 2026 Kho Học Liệu &amp; Thuê In · THCS Bến Tre</span>
+          <a href="/terms" class="footer-link">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+            <span>Điều khoản dịch vụ &amp; Thỏa thuận (ToS / EULA)</span>
+          </a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+  <script src="/floating-nav.js"></script>
+  <script>
+    (async function loadDownloadInfo() {
+      const btnWin = document.getElementById("btn-download-windows");
+      const sizeEl = document.getElementById("win-size");
+      const nameEl = document.getElementById("win-filename");
+      const verEl = document.getElementById("win-version");
+
+      function fmtSize(bytes) {
+        if (!bytes) return "Chưa sẵn sàng";
+        const mb = bytes / (1024 * 1024);
+        return mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.round(bytes / 1024)} KB`;
+      }
+
+      try {
+        const res = await fetch("/api/app-download/info", {
+          headers: { "ngrok-skip-browser-warning": "true" }
+        });
+        if (!res.ok) throw new Error("fetch failed");
+        const data = await res.json();
+        const win = data && data.windows;
+        if (win) {
+          if (nameEl && win.filename) nameEl.textContent = win.filename;
+          if (verEl && win.version) verEl.textContent = `v${win.version}`;
+          if (win.available) {
+            if (sizeEl) sizeEl.textContent = fmtSize(win.size_bytes);
+          } else {
+            if (sizeEl) sizeEl.textContent = "Đang cập nhật";
+            if (btnWin) {
+              btnWin.setAttribute("aria-disabled", "true");
+              btnWin.classList.remove("primary");
+              btnWin.style.opacity = "0.55";
+              btnWin.style.pointerEvents = "none";
+              btnWin.querySelector("span").textContent = "Bộ cài Windows đang được cập nhật";
+            }
+          }
+        }
+      } catch {
+        if (sizeEl) sizeEl.textContent = "~51.2 MB";
+      }
+    })();
+  </script>
+</body>
+</html>

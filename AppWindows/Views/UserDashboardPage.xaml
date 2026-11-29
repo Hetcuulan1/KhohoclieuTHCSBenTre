@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="Kho_Học_Liệu.Views.UserDashboardPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    NavigationCacheMode="Enabled">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Padding="32,26,32,32" Spacing="20" MaxWidth="1040">
+
+            <!-- Header -->
+            <Grid>
+                <StackPanel Spacing="3">
+                    <TextBlock
+                        Text="Tài khoản cá nhân"
+                        Style="{ThemeResource CaptionTextBlockStyle}"
+                        Foreground="{ThemeResource BrandAccentTextBrush}"
+                        FontWeight="SemiBold" />
+                    <TextBlock
+                        Text="Quản lý tài khoản &amp; Hồ sơ"
+                        Style="{ThemeResource TitleTextBlockStyle}"
+                        FontWeight="SemiBold" />
+                </StackPanel>
+
+                <Button
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Center"
+                    CornerRadius="4"
+                    Click="RefreshProfileButton_Click">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE72C;" FontSize="13" />
+                        <TextBlock Text="Làm mới" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <InfoBar
+                x:Name="ProfileInfoBar"
+                IsOpen="False"
+                IsClosable="True"
+                CornerRadius="4" />
+
+            <!-- ID Card (Solid flat accent header strip, zero gradients) -->
+            <Border Style="{StaticResource Win11CardStyle}" Padding="24">
+                <Grid ColumnSpacing="20">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Avatar Circle -->
+                    <Grid Grid.Column="0" Width="76" Height="76" VerticalAlignment="Center">
+                        <Border
+                            x:Name="IdCardAccentCircle"
+                            CornerRadius="38"
+                            Background="{ThemeResource BrandAccentBrush}">
+                            <TextBlock
+                                x:Name="AvatarInitialsText"
+                                Text="HS"
+                                FontSize="26"
+                                FontWeight="SemiBold"
+                                Foreground="{ThemeResource BrandAccentInkBrush}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center" />
+                        </Border>
+                        <Ellipse x:Name="AvatarPhotoEllipse" Visibility="Collapsed">
+                            <Ellipse.Fill>
+                                <ImageBrush x:Name="AvatarPhotoBrush" Stretch="UniformToFill" />
+                            </Ellipse.Fill>
+                        </Ellipse>
+                    </Grid>
+
+                    <!-- Identity Metadata -->
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="6">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock x:Name="ProfileFullnameHeading" Text="Học sinh" Style="{ThemeResource SubtitleTextBlockStyle}" FontWeight="SemiBold" />
+                            <Border CornerRadius="4" Padding="8,2" VerticalAlignment="Center" Background="{ThemeResource BrandAccentSoftBrush}" BorderBrush="{ThemeResource BrandAccentTextBrush}" BorderThickness="1">
+                                <TextBlock x:Name="ProfileRoleBadge" Text="Học sinh" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource BrandAccentTextBrush}" />
+                            </Border>
+                            <Border CornerRadius="4" Padding="8,2" VerticalAlignment="Center" Background="{ThemeResource LayerFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                                <TextBlock x:Name="ProfileUidBadge" Text="U0000" Style="{ThemeResource CaptionTextBlockStyle}" />
+                            </Border>
+                        </StackPanel>
+                        <TextBlock x:Name="ProfileMetaLineText" Text="Lớp 9/1 · @username" Style="{ThemeResource BodyTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+
+                        <!-- Flat Color Theme Swatches for ID Card -->
+                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                            <TextBlock Text="Màu thẻ:" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center" />
+                            <Button Width="22" Height="22" Padding="0" CornerRadius="11" Background="#1F5EFF" Tag="0" ToolTipService.ToolTip="Xanh đại dương" Click="CardColorSwatch_Click" />
+                            <Button Width="22" Height="22" Padding="0" CornerRadius="11" Background="#10B981" Tag="1" ToolTipService.ToolTip="Xanh ngọc" Click="CardColorSwatch_Click" />
+                            <Button Width="22" Height="22" Padding="0" CornerRadius="11" Background="#F59E0B" Tag="2" ToolTipService.ToolTip="Vàng hổ phách" Click="CardColorSwatch_Click" />
+                            <Button Width="22" Height="22" Padding="0" CornerRadius="11" Background="#E11D48" Tag="3" ToolTipService.ToolTip="Đỏ hồng ngọc" Click="CardColorSwatch_Click" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Avatar Actions -->
+                    <StackPanel Grid.Column="2" Spacing="8" VerticalAlignment="Center">
+                        <Button CornerRadius="4" HorizontalAlignment="Stretch" Click="UploadAvatarButton_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE898;" FontSize="13" />
+                                <TextBlock Text="Tải ảnh đại diện" />
+                            </StackPanel>
+                        </Button>
+                        <Button CornerRadius="4" HorizontalAlignment="Stretch" Click="ResetAvatarButton_Click">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE74D;" FontSize="13" />
+                                <TextBlock Text="Khôi phục ảnh mặc định" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- 4 KPI Stats -->
+            <Grid ColumnSpacing="14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource Win11CompactCardStyle}" Padding="16">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Đã quyên góp" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock x:Name="KpiSpentText" Text="0 đ" Style="{ThemeResource TitleTextBlockStyle}" FontWeight="SemiBold" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Win11CompactCardStyle}" Padding="16">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Đơn đã in" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock x:Name="KpiDoneText" Text="0" Style="{ThemeResource TitleTextBlockStyle}" FontWeight="SemiBold" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource Win11CompactCardStyle}" Padding="16">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Đang chờ in" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock x:Name="KpiPendingText" Text="0" Style="{ThemeResource TitleTextBlockStyle}" FontWeight="SemiBold" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="3" Style="{StaticResource Win11CompactCardStyle}" Padding="16">
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Voucher hiện có" Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                        <TextBlock x:Name="KpiVoucherText" Text="0" Style="{ThemeResource TitleTextBlockStyle}" FontWeight="SemiBold" Foreground="{ThemeResource StatusSuccessForegroundBrush}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Edit Profile Form -->
+            <Border Style="{StaticResource Win11CardStyle}" Padding="24">
+                <StackPanel Spacing="16">
+                    <TextBlock Text="Chỉnh sửa thông tin hồ sơ" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+
+                    <Grid ColumnSpacing="14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="EditUsernameBox" Grid.Column="0" Header="Tên đăng nhập (Username)" CornerRadius="4" />
+                        <TextBox x:Name="EditFullnameBox" Grid.Column="1" Header="Họ và tên *" CornerRadius="4" />
+                    </Grid>
+
+                    <Grid ColumnSpacing="14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <NumberBox x:Name="EditGradeBox" Grid.Column="0" Header="Khối" Minimum="1" Maximum="12" Value="9" SpinButtonPlacementMode="Inline" CornerRadius="4" />
+                        <NumberBox x:Name="EditClassNoBox" Grid.Column="1" Header="Lớp" Minimum="1" Maximum="20" Value="1" SpinButtonPlacementMode="Inline" CornerRadius="4" />
+                        <TextBox x:Name="EditPhoneBox" Grid.Column="2" Header="Số điện thoại (Tùy chọn)" PlaceholderText="Không bắt buộc" CornerRadius="4" />
+                    </Grid>
+
+                    <TextBox x:Name="EditEmailBox" Header="Email (Tùy chọn)" PlaceholderText="email@example.com" CornerRadius="4" />
+
+                    <Grid ColumnSpacing="14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <PasswordBox x:Name="EditNewPasswordBox" Grid.Column="0" Header="Mật khẩu mới (để trống nếu giữ nguyên)" PlaceholderText="Tối thiểu 8 ký tự..." CornerRadius="4" />
+                        <PasswordBox x:Name="EditNewPasscodeBox" Grid.Column="1" Header="Passcode mới (4-8 chữ số, tùy chọn)" MaxLength="8" CornerRadius="4" />
+                    </Grid>
+
+                    <Grid>
+                        <ToggleSwitch
+                            x:Name="OrderAlertSwitch"
+                            Header="Thông báo tiến trình đơn in"
+                            OnContent="Bật"
+                            OffContent="Tắt" />
+                        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                            <Button Content="Hoàn tác" CornerRadius="4" Click="RevertFormButton_Click" />
+                            <Button Style="{StaticResource AccentButtonStyle}" Content="Lưu thay đổi" CornerRadius="4" Padding="20,0" Height="36" Click="SaveProfileButton_Click" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Account Security & Danger Zone -->
+            <Border Style="{StaticResource Win11CardStyle}" Padding="24">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Spacing="3" VerticalAlignment="Center">
+                        <TextBlock Text="Quản lý phiên &amp; Xóa tài khoản" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="Đăng xuất khỏi thiết bị này hoặc xóa vĩnh viễn tài khoản của bạn." Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Content="Đăng xuất" CornerRadius="4" VerticalAlignment="Center" Click="LogoutButton_Click" />
+                    <Button Grid.Column="2" Content="Xóa tài khoản" CornerRadius="4" VerticalAlignment="Center" Foreground="{ThemeResource StatusErrorForegroundBrush}" Click="DeleteAccountButton_Click" />
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,159 @@
+/* ==========================================================================
+   unslop pass Â· Kho há»c liá»‡u & ThuÃª in
+   Direction: gá»n, rÃµ, hÆ¡i áº¥m Â· giáº¥y vÃ  má»±c Â· ná»n xÃ¡m than trung tÃ­nh
+   Náº¡p sau pages.css vÃ  floating-nav.css, chá»‰ ghi Ä‘Ã¨, khÃ´ng sá»­a file cÅ©.
+   unslop by Damir Sokolovsky (@heydamir), CC BY 4.0
+   ========================================================================== */
+
+/* ---------- Tokens: má»™t ramp trung tÃ­nh, má»™t accent Ä‘áº·c ---------- */
+:root {
+  --grad: #2b63e8;
+  --us-accent: #2b63e8;
+  --us-accent-hover: #3a71f2;
+  --us-page: #141415;
+  --us-card: #19191b;
+  --us-raised: #232325;
+  --us-hair: rgba(255, 255, 255, 0.08);
+  --us-hair-strong: rgba(255, 255, 255, 0.14);
+  --us-top: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --us-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- 1. MÃ u: bá» radial wash vÃ  gradient bá» máº·t (chá»‰ giao diá»‡n tá»‘i) ---------- */
+html:not([data-theme="light"]) body.home-page,
+html:not([data-theme="light"]) body.library-page,
+html:not([data-theme="light"]) body.print-page,
+html:not([data-theme="light"]) body.settings-page,
+html:not([data-theme="light"]) body.admin-page,
+html:not([data-theme="light"]) body.auth-page,
+html:not([data-theme="light"]) body.dashboard-page,
+html:not([data-theme="light"]) body.terms-page {
+  background: var(--us-page);
+}
+
+html:not([data-theme="light"]) .card,
+html:not([data-theme="light"]) .destination,
+html:not([data-theme="light"]) .cutoff-banner,
+html:not([data-theme="light"]) .active-orders-banner {
+  background: var(--us-card);
+  border-color: var(--us-hair);
+  box-shadow: var(--us-top);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+html:not([data-theme="light"]) .card:hover {
+  border-color: var(--us-hair-strong);
+  box-shadow: var(--us-top);
+}
+html:not([data-theme="light"]) .destination:hover {
+  border-color: var(--us-hair-strong);
+  background: var(--us-raised);
+  box-shadow: var(--us-top);
+}
+
+/* NÃºt chÃ­nh vÃ  tab Ä‘ang chá»n: accent Ä‘áº·c, khÃ´ng glow */
+.btn.primary,
+.btn.cyan,
+.btn.send,
+.print {
+  background: var(--us-accent);
+  border-color: transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: background-color 0.16s var(--us-ease), transform 0.16s var(--us-ease);
+}
+.btn.primary:hover,
+.btn.cyan:hover,
+.btn.send:hover,
+.print:hover {
+  background: var(--us-accent-hover);
+  filter: none;
+  transform: none;
+}
+.btn.primary:active,
+.btn.cyan:active,
+.btn.send:active,
+.print:active {
+  transform: scale(0.98);
+}
+.pill,
+.nav-pill,
+html[data-theme="light"] .seg .pill {
+  background: var(--us-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+html[data-theme="light"] .seg .pill {
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.btn.send,
+html[data-theme="light"] .btn.send {
+  background: var(--us-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.lp-action .btn.send {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* ÄÄƒng nháº­p (Auth) */
+.auth-card .btn.primary,
+.auth-card button[type="submit"] {
+  background: var(--us-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* ---------- 4/5. Chá»¯: nhÃ£n nhá» viáº¿t thÆ°á»ng, khÃ´ng tracking rá»™ng ---------- */
+.eyebrow,
+.s-row.head,
+.s-row.head span,
+.m-sec h3,
+.p-title {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* ---------- 3. Icon: emoji â†’ line icon cÃ¹ng bá»™ ---------- */
+.bm-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  color: var(--ux-ink-3, #85858b);
+  filter: none;
+  text-shadow: none;
+}
+.bm-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- 9. Motion: má»™t Ä‘Æ°á»ng cong, khÃ´ng spring náº£y á»Ÿ stepper ---------- */
+body.print-page .u018-b {
+  transition: transform 0.16s var(--us-ease), background-color 0.16s var(--us-ease), opacity 0.16s var(--us-ease);
+}
+body.print-page .u018-col {
+  transition: transform 0.32s var(--us-ease), width 0.24s var(--us-ease), opacity 0.2s var(--us-ease);
+}
+
+/* HÃ ng danh sÃ¡ch vÃ  cÃ i Ä‘áº·t: bá» radial wash xanh theo chuá»™t, giá»¯ surface Ä‘áº·c */
+html:not([data-theme="light"]) .setting,
+html:not([data-theme="light"]) .s-row:not(.head),
+html:not([data-theme="light"]) .item,
+html:not([data-theme="light"]) .order,
+html:not([data-theme="light"]) .file-card {
+  background-image: none;
+  background-color: var(--us-card);
+}
+html:not([data-theme="light"]) .setting:hover,
+html:not([data-theme="light"]) .item:hover {
+  background-color: var(--us-raised);
+}
+html:not([data-theme="light"]) .seg {
+  box-shadow: var(--us-top);
+}

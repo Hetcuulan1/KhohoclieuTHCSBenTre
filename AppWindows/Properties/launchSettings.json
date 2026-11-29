@@ -1,0 +1,10 @@
+﻿{
+  "profiles": {
+    "Kho Học Liệu (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Kho Học Liệu (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

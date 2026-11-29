@@ -1,0 +1,173 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Application
+    x:Class="Kho_Học_Liệu.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Kho_Học_Liệu">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <ResourceDictionary.ThemeDictionaries>
+                <!-- Dark Theme (Default) -->
+                <ResourceDictionary x:Key="Default">
+                    <Color x:Key="SystemAccentColor">#2B63E8</Color>
+                    <Color x:Key="SystemAccentColorLight1">#3A71F2</Color>
+                    <Color x:Key="SystemAccentColorLight2">#75B7FF</Color>
+                    <Color x:Key="SystemAccentColorLight3">#A8D0FF</Color>
+                    <Color x:Key="SystemAccentColorDark1">#1F5EFF</Color>
+                    <Color x:Key="SystemAccentColorDark2">#1749CC</Color>
+                    <Color x:Key="SystemAccentColorDark3">#103599</Color>
+
+                    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#2B63E8" />
+                    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#3A71F2" />
+                    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#1F5EFF" />
+                    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#75B7FF" />
+                    <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#A8D0FF" />
+                    <SolidColorBrush x:Key="AccentTextFillColorTertiaryBrush" Color="#75B7FF" />
+
+                    <SolidColorBrush x:Key="BrandAccentBrush" Color="#2B63E8" />
+                    <SolidColorBrush x:Key="BrandAccentHoverBrush" Color="#3A71F2" />
+                    <SolidColorBrush x:Key="BrandAccentTextBrush" Color="#75B7FF" />
+                    <SolidColorBrush x:Key="BrandAccentSoftBrush" Color="#2975B7FF" />
+                    <SolidColorBrush x:Key="BrandSecondaryCyanBrush" Color="#26C6E0" />
+                    <SolidColorBrush x:Key="BrandLinkBrush" Color="#8AB4F8" />
+                    <SolidColorBrush x:Key="BrandAccentInkBrush" Color="#FFFFFF" />
+
+                    <SolidColorBrush x:Key="StatusSuccessForegroundBrush" Color="#34D399" />
+                    <SolidColorBrush x:Key="StatusSuccessBackgroundBrush" Color="#2910B981" />
+                    <SolidColorBrush x:Key="StatusSuccessBorderBrush" Color="#5910B981" />
+
+                    <SolidColorBrush x:Key="StatusWarningForegroundBrush" Color="#FBBF24" />
+                    <SolidColorBrush x:Key="StatusWarningBackgroundBrush" Color="#29F59E0B" />
+                    <SolidColorBrush x:Key="StatusWarningBorderBrush" Color="#59F59E0B" />
+
+                    <SolidColorBrush x:Key="StatusErrorForegroundBrush" Color="#FF7D8C" />
+                    <SolidColorBrush x:Key="StatusErrorBackgroundBrush" Color="#29EF4444" />
+                    <SolidColorBrush x:Key="StatusErrorBorderBrush" Color="#59EF4444" />
+
+                    <SolidColorBrush x:Key="StatusTomorrowForegroundBrush" Color="#C4B5FD" />
+                    <SolidColorBrush x:Key="StatusTomorrowBackgroundBrush" Color="#298B5CF6" />
+                    <SolidColorBrush x:Key="StatusTomorrowBorderBrush" Color="#598B5CF6" />
+
+                    <SolidColorBrush x:Key="DocFolderBrush" Color="#F3C14B" />
+                    <SolidColorBrush x:Key="DocPdfBrush" Color="#DC2626" />
+                    <SolidColorBrush x:Key="DocWordBrush" Color="#185ABD" />
+                    <SolidColorBrush x:Key="DocOtherBrush" Color="#94A3B8" />
+                </ResourceDictionary>
+
+                <!-- Light Theme -->
+                <ResourceDictionary x:Key="Light">
+                    <Color x:Key="SystemAccentColor">#1F5EFF</Color>
+                    <Color x:Key="SystemAccentColorLight1">#3D8BFF</Color>
+                    <Color x:Key="SystemAccentColorLight2">#6CA8FF</Color>
+                    <Color x:Key="SystemAccentColorLight3">#A3C7FF</Color>
+                    <Color x:Key="SystemAccentColorDark1">#194ED6</Color>
+                    <Color x:Key="SystemAccentColorDark2">#143FA8</Color>
+                    <Color x:Key="SystemAccentColorDark3">#0E2E7A</Color>
+
+                    <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#1F5EFF" />
+                    <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#3D8BFF" />
+                    <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#194ED6" />
+                    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#1F5EFF" />
+                    <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#194ED6" />
+                    <SolidColorBrush x:Key="AccentTextFillColorTertiaryBrush" Color="#2563EB" />
+
+                    <SolidColorBrush x:Key="BrandAccentBrush" Color="#1F5EFF" />
+                    <SolidColorBrush x:Key="BrandAccentHoverBrush" Color="#3D8BFF" />
+                    <SolidColorBrush x:Key="BrandAccentTextBrush" Color="#1F5EFF" />
+                    <SolidColorBrush x:Key="BrandAccentSoftBrush" Color="#1F1F5EFF" />
+                    <SolidColorBrush x:Key="BrandSecondaryCyanBrush" Color="#1FB89A" />
+                    <SolidColorBrush x:Key="BrandLinkBrush" Color="#1F5EFF" />
+                    <SolidColorBrush x:Key="BrandAccentInkBrush" Color="#FFFFFF" />
+
+                    <SolidColorBrush x:Key="StatusSuccessForegroundBrush" Color="#059669" />
+                    <SolidColorBrush x:Key="StatusSuccessBackgroundBrush" Color="#D1FAE5" />
+                    <SolidColorBrush x:Key="StatusSuccessBorderBrush" Color="#6EE7B7" />
+
+                    <SolidColorBrush x:Key="StatusWarningForegroundBrush" Color="#B86B00" />
+                    <SolidColorBrush x:Key="StatusWarningBackgroundBrush" Color="#FEF3C7" />
+                    <SolidColorBrush x:Key="StatusWarningBorderBrush" Color="#FCD34D" />
+
+                    <SolidColorBrush x:Key="StatusErrorForegroundBrush" Color="#C53636" />
+                    <SolidColorBrush x:Key="StatusErrorBackgroundBrush" Color="#FEE2E2" />
+                    <SolidColorBrush x:Key="StatusErrorBorderBrush" Color="#FCA5A5" />
+
+                    <SolidColorBrush x:Key="StatusTomorrowForegroundBrush" Color="#5B21B6" />
+                    <SolidColorBrush x:Key="StatusTomorrowBackgroundBrush" Color="#EDE9FE" />
+                    <SolidColorBrush x:Key="StatusTomorrowBorderBrush" Color="#C4B5FD" />
+
+                    <SolidColorBrush x:Key="DocFolderBrush" Color="#D9A326" />
+                    <SolidColorBrush x:Key="DocPdfBrush" Color="#DC2626" />
+                    <SolidColorBrush x:Key="DocWordBrush" Color="#185ABD" />
+                    <SolidColorBrush x:Key="DocOtherBrush" Color="#64748B" />
+                </ResourceDictionary>
+
+                <!-- High Contrast Fallback -->
+                <ResourceDictionary x:Key="HighContrast">
+                    <SolidColorBrush x:Key="BrandAccentBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="BrandAccentHoverBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="BrandAccentTextBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="BrandAccentSoftBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="BrandSecondaryCyanBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="BrandLinkBrush" Color="{ThemeResource SystemColorHotlightColor}" />
+                    <SolidColorBrush x:Key="BrandAccentInkBrush" Color="{ThemeResource SystemColorHighlightTextColor}" />
+
+                    <SolidColorBrush x:Key="StatusSuccessForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="StatusSuccessBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="StatusSuccessBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+
+                    <SolidColorBrush x:Key="StatusWarningForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="StatusWarningBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="StatusWarningBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+
+                    <SolidColorBrush x:Key="StatusErrorForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="StatusErrorBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="StatusErrorBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+
+                    <SolidColorBrush x:Key="StatusTomorrowForegroundBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                    <SolidColorBrush x:Key="StatusTomorrowBackgroundBrush" Color="{ThemeResource SystemColorWindowColor}" />
+                    <SolidColorBrush x:Key="StatusTomorrowBorderBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+
+                    <SolidColorBrush x:Key="DocFolderBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="DocPdfBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="DocWordBrush" Color="{ThemeResource SystemColorHighlightColor}" />
+                    <SolidColorBrush x:Key="DocOtherBrush" Color="{ThemeResource SystemColorWindowTextColor}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+
+            <!-- Windows 11 standard radii & typography -->
+            <CornerRadius x:Key="ControlCornerRadius">4</CornerRadius>
+            <CornerRadius x:Key="OverlayCornerRadius">8</CornerRadius>
+            <CornerRadius x:Key="Win11CardCornerRadius">8</CornerRadius>
+            <x:Double x:Key="ContentDialogMaxWidth">1040</x:Double>
+            <FontFamily x:Key="ContentControlThemeFontFamily">Segoe UI Variable, Segoe UI</FontFamily>
+
+            <!-- Reusable flat Windows 11 Card styles (Strictly No Gradients) -->
+            <Style x:Key="Win11CardStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="Padding" Value="20" />
+            </Style>
+
+            <Style x:Key="Win11CompactCardStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="Padding" Value="14" />
+            </Style>
+
+            <Style x:Key="Win11LayerContainerStyle" TargetType="Border">
+                <Setter Property="Background" Value="{ThemeResource LayerFillColorDefaultBrush}" />
+                <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="CornerRadius" Value="8" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

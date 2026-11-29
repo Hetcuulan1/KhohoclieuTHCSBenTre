@@ -1,0 +1,685 @@
+﻿/* ==========================================================================
+   Floating Pill Left Navigation (Desktop Rail + Mobile Pill/Drawer)
+   ========================================================================== */
+
+:root {
+  --fnav-bg: rgba(20, 22, 29, 0.86);
+  --fnav-border: rgba(255, 255, 255, 0.12);
+  --fnav-shadow: 0 22px 54px -16px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --fnav-ink: #f4f5f7;
+  --fnav-ink-muted: rgba(244, 245, 247, 0.68);
+  --fnav-hover: rgba(255, 255, 255, 0.08);
+  --fnav-active-bg: rgba(255, 255, 255, 0.14);
+  --fnav-active-ring: rgba(255, 255, 255, 0.18);
+  --fnav-sep: rgba(255, 255, 255, 0.12);
+  --fnav-acc-bg: #2b63e8;
+  --fnav-acc-border: transparent;
+  --fnav-acc-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --fnav-tip-bg: #1f222d;
+  --fnav-tip-border: rgba(255, 255, 255, 0.14);
+}
+
+html[data-theme="light"],
+html.light,
+body.light {
+  --fnav-bg: rgba(255, 255, 255, 0.92);
+  --fnav-border: rgba(15, 23, 42, 0.1);
+  --fnav-shadow: 0 20px 48px -16px rgba(15, 23, 42, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --fnav-ink: #161922;
+  --fnav-ink-muted: #555c6e;
+  --fnav-hover: rgba(15, 23, 42, 0.06);
+  --fnav-active-bg: rgba(31, 94, 255, 0.11);
+  --fnav-active-ring: rgba(31, 94, 255, 0.24);
+  --fnav-sep: rgba(15, 23, 42, 0.1);
+  --fnav-acc-bg: #2b63e8;
+  --fnav-acc-border: transparent;
+  --fnav-acc-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --fnav-tip-bg: #ffffff;
+  --fnav-tip-border: rgba(15, 23, 42, 0.12);
+}
+
+/* áº¨n khi trang chá»§ Ä‘ang cháº¡y intro lá»i bÃ i hÃ¡t */
+body.home-page.pre .fnav,
+body.home-page.pre .fnav-backdrop {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fnav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1190;
+  background: rgba(8, 10, 16, 0.48);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.fnav {
+  position: fixed;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1200;
+  width: 62px;
+  height: 466px;
+  max-height: calc(100dvh - 32px);
+  padding: 10px 8px;
+  border-radius: 31px;
+  background: var(--fnav-bg);
+  border: 1px solid var(--fnav-border);
+  box-shadow: var(--fnav-shadow);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  color: var(--fnav-ink);
+  box-sizing: border-box;
+  overflow: visible;
+  transition:
+    width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.36s ease,
+    box-shadow 0.36s ease,
+    opacity 0.3s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.fnav[data-state="expand"] {
+  width: 288px;
+  height: calc(100dvh - 32px);
+  border-radius: 26px;
+  padding: 14px 12px;
+}
+
+.fnav-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+.fnav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+/* Header & nÃºt Expand / Collapse */
+.fnav-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  flex: none;
+}
+.fnav[data-state="expand"] .fnav-head {
+  justify-content: flex-end;
+}
+
+.fnav-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fnav-ink-muted);
+  white-space: nowrap;
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  transform: translateX(-6px);
+  transition: opacity 0.22s ease, transform 0.32s ease, width 0.32s ease, padding 0.32s ease;
+}
+.fnav[data-state="collapse"] .fnav-brand {
+  padding-left: 0;
+}
+.fnav[data-state="expand"] .fnav-brand {
+  opacity: 1;
+  width: auto;
+  flex: 1;
+  transform: translateX(0);
+}
+
+.fnav-toggle {
+  width: 44px;
+  height: 40px;
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fnav-ink-muted);
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.22s ease;
+}
+.fnav-toggle:hover {
+  background: var(--fnav-hover);
+  color: var(--fnav-ink);
+}
+.fnav-toggle:active {
+  transform: scale(0.92);
+}
+.fnav-toggle svg {
+  width: 19px;
+  height: 19px;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fnav[data-state="expand"] .fnav-toggle svg {
+  transform: rotate(180deg);
+}
+
+/* NhÃ³m Ä‘iá»u hÆ°á»›ng */
+.fnav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fnav-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: none;
+}
+
+.fnav-theme-btn {
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* Dropdown Thuê in (TLCS & IR thụt vào rìa bên phải icon) */
+.fnav-drop {
+  display: flex;
+  flex-direction: column;
+}
+.fnav-drop-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.fnav-drop-row .fnav-item {
+  flex: 1;
+  min-width: 0;
+}
+.fnav[data-state="expand"] .fnav-drop-row .fnav-item {
+  padding-right: 36px;
+}
+.fnav-drop-btn {
+  display: none;
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fnav-ink-muted);
+  cursor: pointer;
+  place-items: center;
+  padding: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s ease;
+}
+.fnav[data-state="expand"] .fnav-drop-btn {
+  display: grid;
+}
+.fnav-drop-btn:hover {
+  background: var(--fnav-hover);
+  color: var(--fnav-ink);
+}
+.fnav-drop-btn svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s ease;
+}
+.fnav-drop.is-open .fnav-drop-btn svg {
+  transform: rotate(180deg);
+}
+
+.fnav-submenu {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  padding-top: 0;
+  pointer-events: none;
+  transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, padding-top 0.28s ease;
+}
+.fnav[data-state="expand"] .fnav-drop.is-open .fnav-submenu {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  padding-top: 4px;
+  pointer-events: auto;
+}
+.fnav-submenu-inner {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.fnav-subitem {
+  display: flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 12px 0 44px;
+  border-radius: 10px;
+  color: var(--fnav-ink-muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.fnav-subitem:hover {
+  background: var(--fnav-hover);
+  color: var(--fnav-ink);
+}
+
+.fnav-divider {
+  display: block;
+  height: 1px;
+  width: 26px;
+  margin: 4px auto;
+  background: var(--fnav-sep);
+  border-radius: 1px;
+  flex: none;
+  transition: width 0.35s ease, margin 0.35s ease;
+}
+.fnav[data-state="expand"] .fnav-divider {
+  width: calc(100% - 8px);
+  margin: 6px 4px;
+}
+
+/* Má»¥c nav chuáº©n */
+.fnav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 0;
+  border-radius: 999px;
+  color: var(--fnav-ink-muted);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  box-sizing: border-box;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    border-radius 0.3s ease,
+    padding 0.3s ease,
+    height 0.32s ease,
+    transform 0.18s ease,
+    box-shadow 0.22s ease;
+}
+.fnav[data-state="expand"] .fnav-item {
+  border-radius: 14px;
+  padding-right: 12px;
+}
+.fnav-item:hover {
+  background: var(--fnav-hover);
+  color: var(--fnav-ink);
+}
+.fnav-item:active {
+  transform: scale(0.97);
+}
+.fnav-item.is-active {
+  background: var(--fnav-active-bg);
+  border-color: var(--fnav-active-ring);
+  color: var(--fnav-ink);
+}
+.fnav-item:focus-visible,
+.fnav-toggle:focus-visible {
+  outline: 2px solid #75b7ff;
+  outline-offset: 2px;
+}
+
+.fnav-ico {
+  width: 44px;
+  height: 42px;
+  flex: 0 0 44px;
+  display: grid;
+  place-items: center;
+}
+.fnav-ico svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fnav-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  width: 0;
+  transform: translateX(-6px);
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.32s ease, width 0.3s ease;
+}
+.fnav[data-state="expand"] .fnav-text {
+  opacity: 1;
+  width: auto;
+  flex: 1;
+  transform: translateX(0);
+}
+
+/* NÃºt TÃ i khoáº£n Â· MÃ u xanh dÆ°Æ¡ng + Thiáº¿t káº¿ dáº¡ng viÃªn thuá»‘c theo Sketch */
+.fnav-item.fnav-acc {
+  background: var(--fnav-acc-bg);
+  border-color: var(--fnav-acc-border);
+  box-shadow: var(--fnav-acc-shadow);
+  color: #ffffff;
+}
+.fnav-item.fnav-acc:hover {
+  background: var(--fnav-acc-bg);
+  filter: brightness(1.08);
+  color: #ffffff;
+}
+.fnav-item.fnav-acc.is-active {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5), var(--fnav-acc-shadow);
+}
+
+.fnav[data-state="collapse"] .fnav-item.fnav-acc {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto;
+  border-radius: 999px;
+  justify-content: center;
+}
+
+.fnav[data-state="expand"] .fnav-item.fnav-acc {
+  height: 62px;
+  padding: 8px 14px 8px 9px;
+  border-radius: 999px;
+  gap: 11px;
+}
+
+.fnav-acc-ava {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  transition: width 0.3s ease, height 0.3s ease, flex-basis 0.3s ease;
+}
+.fnav[data-state="expand"] .fnav-acc-ava {
+  width: 42px;
+  height: 42px;
+  flex-basis: 42px;
+}
+.fnav-acc-ava img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.fnav-acc-ava svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fnav-acc-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  gap: 2px;
+  transition: opacity 0.24s ease, width 0.3s ease;
+}
+.fnav[data-state="expand"] .fnav-acc-body {
+  width: auto;
+  flex: 1;
+  opacity: 1;
+}
+
+.fnav-acc-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+  min-width: 0;
+}
+.fnav-acc-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fnav-acc-sep {
+  opacity: 0.65;
+  font-weight: 400;
+  flex: none;
+}
+.fnav-acc-cls {
+  flex: none;
+  font-weight: 600;
+  opacity: 0.94;
+}
+.fnav-acc-sub {
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.88);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tooltip ná»•i khi thu gá»n trÃªn Desktop */
+.fnav-tip {
+  position: absolute;
+  left: calc(100% + 12px);
+  top: 0;
+  transform: translateY(-50%) translateX(-4px);
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: var(--fnav-tip-bg);
+  border: 1px solid var(--fnav-tip-border);
+  color: var(--fnav-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 12px 26px -10px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  z-index: 1210;
+}
+.fnav-tip.is-show {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+.fnav[data-state="expand"] .fnav-tip {
+  display: none;
+}
+
+/* Chá»«a lá» trÃ¡i an toÃ n á»Ÿ viewport desktop cá»¡ vá»«a Ä‘á»ƒ nav khÃ´ng che ná»™i dung */
+@media (min-width: 769px) and (max-width: 1160px) {
+  body.has-fnav {
+    padding-left: 86px;
+  }
+}
+
+/* ==========================================================================
+   Mobile (<= 768px): Thanh viÃªn thuá»‘c dÆ°á»›i cÃ¹ng khi thu gá»n -> Drawer trÃ¡i bo 4 gÃ³c khi má»Ÿ
+   ========================================================================== */
+@media (max-width: 768px) {
+  body.has-fnav {
+    padding-bottom: 86px !important;
+  }
+
+  .fnav-backdrop.is-on {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .fnav[data-state="collapse"] {
+    left: 50%;
+    top: calc(100dvh - 68px);
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100vw - 20px);
+    height: 56px;
+    border-radius: 999px;
+    padding: 6px 8px;
+  }
+
+  .fnav[data-state="collapse"] .fnav-inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    overflow: visible;
+  }
+
+  .fnav[data-state="collapse"] .fnav-head {
+    min-height: 0;
+    order: 99;
+  }
+
+  .fnav[data-state="collapse"] .fnav-toggle {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+  }
+  .fnav[data-state="collapse"] .fnav-toggle svg {
+    transform: rotate(-90deg);
+  }
+
+  .fnav[data-state="collapse"] .fnav-group,
+  .fnav[data-state="collapse"] .fnav-bottom {
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    margin-top: 0;
+  }
+
+  .fnav[data-state="collapse"] .fnav-divider {
+    width: 1px;
+    height: 22px;
+    margin: 0 2px;
+  }
+
+  .fnav[data-state="collapse"] .fnav-submenu {
+    display: none;
+  }
+
+  .fnav[data-state="collapse"] .fnav-item,
+  .fnav[data-state="collapse"] .fnav-item.fnav-acc {
+    width: 42px;
+    height: 42px;
+    margin: 0;
+    justify-content: center;
+  }
+
+  .fnav[data-state="collapse"] .fnav-ico {
+    width: 42px;
+    height: 40px;
+    flex: 0 0 42px;
+  }
+
+  .fnav[data-state="collapse"] .fnav-acc-ava {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+  }
+
+  .fnav[data-state="expand"] {
+    left: 12px;
+    top: 12px;
+    bottom: 12px;
+    transform: none;
+    width: min(296px, calc(100vw - 24px));
+    height: calc(100dvh - 24px);
+    max-height: calc(100dvh - 24px);
+    border-radius: 24px;
+    padding: 14px 12px;
+  }
+
+  .fnav-tip {
+    display: none !important;
+  }
+}
+
+@media (max-width: 430px) {
+  .fnav[data-state="collapse"] {
+    padding: 6px;
+  }
+  .fnav[data-state="collapse"] .fnav-item,
+  .fnav[data-state="collapse"] .fnav-item.fnav-acc,
+  .fnav[data-state="collapse"] .fnav-toggle {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+  }
+  .fnav[data-state="collapse"] .fnav-ico {
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+  }
+  .fnav[data-state="collapse"] .fnav-acc-ava {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fnav,
+  .fnav-backdrop,
+  .fnav-text,
+  .fnav-brand,
+  .fnav-item,
+  .fnav-toggle svg,
+  .fnav-acc-ava,
+  .fnav-acc-body,
+  .fnav-divider {
+    transition: none !important;
+  }
+}
