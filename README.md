@@ -41,21 +41,13 @@ Thay vì phải dùng hệ thống LMS, hệ thống này sẽ được cập nh
 1. Truy cập server [**Discord**](https://discord.gg/hAf8Nju4u) tại đây.
 2. Sau khi tham gia server, tại khu trò chuyện **notification**. Ở đây, mỗi khi có link server thì sẽ ưu tiên gửi vào đây trước, sau đó sẽ gửi lần lượt cho các cá nhân ở các nền tảng khác.
 
-### II. Phiên bản local Web (không khuyến khích)
-
-1. Tải Tailscale về máy tính, liên hệ [**Zalo**](https://zalo.me/0978033152) để lấy api key.
-2. Tải Source code WebCode từ Github để có dự án.
-3. Dùng Tailscale song song với web với địa chỉ `127.0.0.1:2342`.
-
-> **Lưu ý:** Cách II chưa được nghiên cứu và đưa vào sử dụng một cách hiệu quả. Nếu phương án này không hoạt động, người dùng nên chuyển qua dùng bản web hoặc Windows App.
-
-### III. Phiên bản Windows App
+### II. Phiên bản Windows App
 
 1. Truy cập mục [**Releases**](https://github.com/Hetcuulan1/KhohoclieuTHCSBenTre/releases/latest) để tải bản cài đặt mới nhất của **Kho Học Liệu Windows**.
 2. Sau khi tải file `.msi` về máy, tiến hành cài đặt như một ứng dụng bình thường.
 3. Mở app, đăng nhập và bắt đầu sử dụng.
 
-### IV. Phiên bản Android (beta)
+### III. Phiên bản Android (beta)
 
 1. Truy cập mục [**Releases**](https://github.com/Hetcuulan1/KhohoclieuTHCSBenTre/releases/latest) để tải bản cài đặt mới nhất của **Kho Học Liệu Android**.
 2. Khi cài đặt file `.apk`, tiến hành cài đặt như một ứng dụng apk bình thường.
