@@ -36,8 +36,30 @@ Thay vì phải dùng hệ thống LMS, hệ thống này sẽ được cập nh
 
 ## 📥 Tải về & Cài đặt
 
+### I. Phiên bản Web
+
+1. Truy cập server [**Discord**](https://discord.gg/hAf8Nju4u) tại đây.
+2. Sau khi tham gia server, tại khu trò chuyện **notification**. Ở đây, mỗi khi có link server thì sẽ ưu tiên gửi vào đây trước, sau đó sẽ gửi lần lượt cho các cá nhân ở các nền tảng khác.
+
+### II. Phiên bản local Web (không khuyến khích)
+
+1. Tải Tailscale về máy tính, liên hệ [**Zalo**](https://zalo.me/0978033152) để lấy api key.
+2. Tải Source code WebCode từ Github để có dự án.
+3. Dùng Tailscale song song với web với địa chỉ `127.0.0.1:2342`.
+
+> **Lưu ý:** Cách II chưa được nghiên cứu và đưa vào sử dụng một cách hiệu quả. Nếu phương án này không hoạt động, người dùng nên chuyển qua dùng bản web hoặc Windows App.
+
+### III. Phiên bản Windows App
+
 1. Truy cập mục [**Releases**](https://github.com/Hetcuulan1/KhohoclieuTHCSBenTre/releases/latest) để tải bản cài đặt mới nhất của **Kho Học Liệu Windows**.
-2. Giải nén (nếu là file `.zip`) và chạy tệp thực thi để bắt đầu sử dụng.
+2. Sau khi tải file `.msi` về máy, tiến hành cài đặt như một ứng dụng bình thường.
+3. Mở app, đăng nhập và bắt đầu sử dụng.
+
+### IV. Phiên bản Android (beta)
+
+1. Truy cập mục [**Releases**](https://github.com/Hetcuulan1/KhohoclieuTHCSBenTre/releases/latest) để tải bản cài đặt mới nhất của **Kho Học Liệu Android**.
+2. Khi cài đặt file `.apk`, tiến hành cài đặt như một ứng dụng apk bình thường.
+3. Mở app và bắt đầu sử dụng.
 
 ## 🏗️ Cấu trúc mã nguồn
 
@@ -47,3 +69,10 @@ KhohoclieuTHCSBenTre/
 ├── Web/CodeWeb/    # Mã nguồn nền tảng Web (Python / HTML / CSS / JS)
 ├── LICENSE         # Giấy phép mã nguồn mở MIT
 └── README.md       # Tài liệu hướng dẫn
+```
+
+## ⚖️ Bản quyền sản phẩm
+
+1. **Giấy phép sử dụng:** Dự án hoạt động phi lợi nhuận. Nếu sử dụng lại hoặc thương mại hóa các tệp tin từ dự án, bắt buộc ghi rõ `Copyright (c) 2026 Furinam-VN` ở cuối mỗi tệp.
+2. **Đóng góp & Xây dựng:** Mã nguồn ứng dụng/website có trên 95% được tạo bởi Trí tuệ nhân tạo (AI), trong khi 100% tệp tin học liệu được tác giả trực tiếp tinh chỉnh thủ công.
+3. **Bản quyền tài liệu:** Nội dung kiến thức thuộc bản quyền của giáo viên Trường THCS Bến Tre; phần thiết kế, định dạng tệp tin thuộc về Quản trị viên.
