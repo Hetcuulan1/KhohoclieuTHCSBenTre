@@ -27,4 +27,7 @@ build/
 # OS & Installer
 .DS_Store
 Thumbs.db
-AppInstaller/
+AppInstaller/Output/
+AppInstaller/PillDemo/
+AppInstaller/KHLInstaller/payload.zip
+*.exe

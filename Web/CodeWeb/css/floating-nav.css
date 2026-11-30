@@ -64,7 +64,7 @@ body.home-page.pre .fnav-backdrop {
   transform: translateY(-50%);
   z-index: 1200;
   width: 62px;
-  height: 466px;
+  height: 514px;
   max-height: calc(100dvh - 32px);
   padding: 10px 8px;
   border-radius: 31px;
@@ -111,37 +111,65 @@ body.home-page.pre .fnav-backdrop {
   display: none;
 }
 
-/* Header & nÃºt Expand / Collapse */
+/* Header & nút Expand / Collapse */
 .fnav-head {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   min-height: 40px;
   flex: none;
 }
 .fnav[data-state="expand"] .fnav-head {
-  justify-content: flex-end;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fnav-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--fnav-ink);
+  border-radius: 14px;
+  padding: 4px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.fnav-logo:hover {
+  background: var(--fnav-hover);
+}
+.fnav-logo img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex: 0 0 34px;
+  border-radius: 8px;
+}
+.fnav[data-state="expand"] .fnav-logo {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  padding: 4px 8px;
 }
 
 .fnav-brand {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding-left: 10px;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--fnav-ink-muted);
+  color: var(--fnav-ink);
   white-space: nowrap;
   opacity: 0;
   width: 0;
   overflow: hidden;
   transform: translateX(-6px);
-  transition: opacity 0.22s ease, transform 0.32s ease, width 0.32s ease, padding 0.32s ease;
-}
-.fnav[data-state="collapse"] .fnav-brand {
-  padding-left: 0;
+  transition: opacity 0.22s ease, transform 0.32s ease, width 0.32s ease;
 }
 .fnav[data-state="expand"] .fnav-brand {
   opacity: 1;
@@ -581,6 +609,9 @@ body.home-page.pre .fnav-backdrop {
   .fnav[data-state="collapse"] .fnav-head {
     min-height: 0;
     order: 99;
+  }
+  .fnav-logo {
+    display: none !important;
   }
 
   .fnav[data-state="collapse"] .fnav-toggle {
