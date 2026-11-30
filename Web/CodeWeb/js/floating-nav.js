@@ -121,12 +121,22 @@
 
   const inner = el("div", "fnav-inner");
 
-  // Header + Expand / Collapse Toggle (đã bỏ text "Điều hướng")
+  // Header + Logo dự án (ẩn trên mobile) + Expand / Collapse Toggle
   const head = el("div", "fnav-head");
+  const logoLink = el("a", "fnav-logo");
+  logoLink.href = "/";
+  logoLink.dataset.tip = "Kho học liệu";
+  logoLink.setAttribute("aria-label", "Kho học liệu");
+  const logoImg = document.createElement("img");
+  logoImg.src = "/assets/logo.png";
+  logoImg.alt = "Kho học liệu";
+  const brandSpan = el("span", "fnav-brand", "Kho học liệu");
+  logoLink.append(logoImg, brandSpan);
+
   const toggleBtn = el("button", "fnav-toggle");
   toggleBtn.type = "button";
   toggleBtn.innerHTML = ICONS.toggle;
-  head.append(toggleBtn);
+  head.append(logoLink, toggleBtn);
 
   // Nhóm 1: Home - KHL - Thuê in (kèm dropdown TLCS & IR)
   const g1 = el("div", "fnav-group");
@@ -332,7 +342,7 @@
     tip.classList.remove("is-show");
   }
 
-  [toggleBtn, ...nav.querySelectorAll(".fnav-item")].forEach((btn) => {
+  [logoLink, toggleBtn, ...nav.querySelectorAll(".fnav-item")].forEach((btn) => {
     btn.addEventListener("mouseenter", () => showTipFor(btn));
     btn.addEventListener("focus", () => showTipFor(btn));
     btn.addEventListener("mouseleave", hideTip);

@@ -28,6 +28,11 @@ public sealed partial class MainWindow : Window
 
         if (AppWindow is { } appWindow)
         {
+            var iconPath = System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "app.ico");
+            if (System.IO.File.Exists(iconPath))
+            {
+                appWindow.SetIcon(iconPath);
+            }
             appWindow.Resize(new SizeInt32(1240, 800));
             if (appWindow.Presenter is OverlappedPresenter presenter)
             {
